@@ -62,7 +62,19 @@ jobs:
       # Release APK-টি repo-তে কমিট করা signing/hscguide-release.p12 কী দিয়ে
       # সাইন হয় — v1.0.0 থেকে v6.0.0 পর্যন্ত সব রিলিজে একই সার্টিফিকেট।
       - name: Build debug + signed release APK
-        run: ./gradlew assembleDebug assembleRelease --no-daemon --stacktrace
+        run: ./gradlew assembleDebug assembleRelease --no-daemon --stacktrace 2>&1 | tee /tmp/gradle-build.log
+
+      # বিল্ড ফেল করলে Gradle-এর আসল এররটি job summary-তে দেখানো হয় — এতে
+      # মোবাইল/কম-ব্যান্ডউইথ থেকেও লগ না খুলে সমস্যা বোঝা যায়।
+      - name: Show build errors
+        if: failure()
+        run: |
+          {
+            echo "### ❌ Gradle build failed"
+            echo '```'
+            grep -n -E "^e: |error:|FAILURE:|What went wrong|Caused by|> Task .* FAILED|Execution failed" /tmp/gradle-build.log 2>/dev/null | head -60 || tail -80 /tmp/gradle-build.log 2>/dev/null
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       # Reads the version out of the built APK, fails the job if the release APK
       # is not correctly signed, compares it with the previous release (same key
