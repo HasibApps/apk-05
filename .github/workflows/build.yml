@@ -62,19 +62,23 @@ jobs:
       # Release APK-টি repo-তে কমিট করা signing/hscguide-release.p12 কী দিয়ে
       # সাইন হয় — v1.0.0 থেকে v6.0.0 পর্যন্ত সব রিলিজে একই সার্টিফিকেট।
       - name: Build debug + signed release APK
-        run: ./gradlew assembleDebug assembleRelease --no-daemon --stacktrace 2>&1 | tee /tmp/gradle-build.log
+        run: |
+          set -o pipefail
+          ./gradlew assembleDebug assembleRelease --no-daemon --stacktrace 2>&1 | tee /tmp/gradle-build.log
 
-      # বিল্ড ফেল করলে Gradle-এর আসল এররটি job summary-তে দেখানো হয় — এতে
-      # মোবাইল/কম-ব্যান্ডউইথ থেকেও লগ না খুলে সমস্যা বোঝা যায়।
-      - name: Show build errors
+      # বিল্ড ফেল করলে Gradle-এর আসল এররটি annotation হিসেবে দেখানো হয়
+      # (job summary + চেক-রানের annotation, দুটোই API থেকে পড়া যায়)।
+      - name: Diagnose build failure
         if: failure()
         run: |
           {
             echo "### ❌ Gradle build failed"
             echo '```'
-            grep -n -E "^e: |error:|FAILURE:|What went wrong|Caused by|> Task .* FAILED|Execution failed" /tmp/gradle-build.log 2>/dev/null | head -60 || tail -80 /tmp/gradle-build.log 2>/dev/null
+            grep -n -E "^e: |error:|FAILURE:|What went wrong|Caused by|> Task .* FAILED|Execution failed|^BUILD" /tmp/gradle-build.log 2>/dev/null | head -40
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+          MSG=$(grep -E "^e: |error:|FAILURE:|What went wrong|Caused by|> Task .* FAILED|Execution failed|^BUILD" /tmp/gradle-build.log 2>/dev/null | head -25 | tr '\n' '¦')
+          echo "::error title=Gradle diagnostics::${MSG:0:6000}"
 
       - name: Show build output
         if: always()
