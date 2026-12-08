@@ -11,6 +11,8 @@ plugins {
   id("org.jetbrains.kotlin.android")
 }
 
+import java.util.Properties
+
 // ---- Release signing ------------------------------------------------------
 // The keystore is read from, in order:
 //   1. signing.properties (repo root)  — storeFile / storePassword / keyAlias / keyPassword
@@ -20,7 +22,7 @@ plugins {
 // release (v1.0.0 … v5.0.0) is signed with this same key, so an APK built here
 // installs *over* the published v5.0.0 without uninstalling, and the user's
 // data (settings, admin links, downloaded PDFs) stays intact.
-val signingProps = java.util.Properties().apply {
+val signingProps = Properties().apply {
   val f = rootProject.file("signing.properties")
   if (f.exists()) f.inputStream().use { load(it) }
 }
