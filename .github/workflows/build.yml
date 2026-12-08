@@ -3,8 +3,12 @@ name: Build & Release APK
 on:
   push:
     branches: [ main, master, "arena/**" ]
+    # Documentation-only commits must not rebuild/re-publish the APK: every
+    # build produces a slightly different APK (and SHA-256), and the README
+    # documents the hash of the published artifact.
     paths-ignore:
       - "**.md"
+      - "docs/**"
   pull_request:
     branches: [ main, master ]
   workflow_dispatch:
