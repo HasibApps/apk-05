@@ -70,7 +70,7 @@ https://github.com/HasibApps/apk-05/releases/download/v6.0.0/HscGuide-v6.0.0-rel
 | **Package / Application ID** | `com.hasib.guide` |
 | **Release ফাইল** | `HscGuide-v6.0.0-release.apk` · 2,779,193 bytes (2.65 MB) |
 | **Debug ফাইল** | `HscGuide-v6.0.0-debug.apk` · 3,489,188 bytes (3.33 MB) |
-| **SHA-256 (release)** | `d02a607a19b5f18967008b004ed639d706423a1eaa53f3c0d224fac230c9c772` |
+| **SHA-256 (release)** | `b5a59175a2b73144cdefc65f6dc27bc5a3b7b2ae92f3deeb507c115392a92150` |
 | **সাইনিং** | ✅ `apksigner`-এ যাচাই করা — **v2 + v3** স্কিম (minSdk 26-এ v1-এর দরকার নেই) |
 | **সাইনিং সার্টিফিকেট** | `CN=HSC Guide, O=HasibApps, C=BD`<br>SHA-256: `4ca662acc8a1af9808848f8e685180cbe7ec37cf0e760c113f25ab6fd13a65a2` |
 | **কীস্টোর** | `signing/hscguide-release.p12` (PKCS#12, alias `hscguide`) — CI-তে একই কী দিয়ে সাইন হয় |
@@ -87,7 +87,7 @@ https://github.com/HasibApps/apk-05/releases/download/v6.0.0/HscGuide-v6.0.0-rel
 ```bash
 # 1) ডাউনলোড করা ফাইলের SHA-256 মিলিয়ে দেখুন
 sha256sum HscGuide-v6.0.0-release.apk
-# d02a607a19b5f18967008b004ed639d706423a1eaa53f3c0d224fac230c9c772
+# b5a59175a2b73144cdefc65f6dc27bc5a3b7b2ae92f3deeb507c115392a92150
 
 # 2) সিগনেচার ও সার্টিফিকেট যাচাই (Android SDK build-tools দরকার)
 apksigner verify --verbose --print-certs HscGuide-v6.0.0-release.apk
