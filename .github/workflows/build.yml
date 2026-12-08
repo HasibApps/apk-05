@@ -76,6 +76,20 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Show build output
+        if: always()
+        run: |
+          {
+            echo "### 🛠 Gradle tasks"
+            echo '```'
+            grep -E "^> Task |^BUILD |^FAILURE|error: |^e: " /tmp/gradle-build.log 2>/dev/null | tail -40 || echo "(no log)"
+            echo '```'
+            echo "### 📁 APK outputs"
+            echo '```'
+            find app/build/outputs -type f 2>/dev/null | head -30 || echo "(app/build/outputs missing)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       # Reads the version out of the built APK, fails the job if the release APK
       # is not correctly signed, compares it with the previous release (same key
       # + higher versionCode = installs over it without uninstalling) and copies
