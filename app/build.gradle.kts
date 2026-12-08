@@ -60,7 +60,7 @@ android {
 
   defaultConfig {
     applicationId = "com.hasib.guide"
-    // minSdk 26 (Android 8.0): v6 uses java.nio.file.Files APIs; প্রতিটি রিলিজে
+    // minSdk 26 (Android 8.0): v6-এর সোর্স ও UI Android 8+ কে লক্ষ্য করে লেখা;
     // একই সাইনিং কী থাকায় পুরোনো ভার্সন থেকে আপডেটে ডাটা অটুট থাকে।
     minSdk = 26
     targetSdk = 35
