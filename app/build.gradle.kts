@@ -1,23 +1,26 @@
-import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy
-import java.util.Properties
-
+// HSC গাইড — v6.0.0
+//
+// সোর্স: HscGuide_v6.zip (namespace com.hasib.guide; Activities .MainActivity,
+// .PdfActivity, .OnlinePdfActivity এই namespace-এর সাপেক্ষে ডিক্লেয়ার করা)।
+//
+// v6-এর কোডে Compose / KSP / Moshi / Firebase কিছুই ব্যবহার হয় না — পুরো UI
+// প্রোগ্রাম্যাটিক View দিয়ে তৈরি। তাই শুধু প্রয়োজনীয় লাইব্রেরিগুলোই রাখা হয়েছে;
+// এতে বিল্ড দ্রুত হয় এবং অপ্রয়োজনীয় প্লাগিন-জনিত বিল্ড ভাঙার ঝুঁকি থাকে না।
 plugins {
-  alias(libs.plugins.android.application)
-  // alias(libs.plugins.kotlin.compose)
-  alias(libs.plugins.google.devtools.ksp)
-  alias(libs.plugins.secrets)
-  alias(libs.plugins.google.services)
+  id("com.android.application")
+  id("org.jetbrains.kotlin.android")
 }
 
 // ---- Release signing ------------------------------------------------------
 // The keystore is read from, in order:
 //   1. signing.properties (repo root)  — storeFile / storePassword / keyAlias / keyPassword
 //   2. environment variables           — SIGNING_STORE_FILE, SIGNING_STORE_PASSWORD, ...
-//   3. the demo keystore committed at signing/hscguide-release.p12
-// GitHub Actions has no secrets configured, so it uses (3). Anyone cloning the
-// repo can build an APK that installs *over* the published releases, because
-// every published release is signed with this same key.
-val signingProps = Properties().apply {
+//   3. the keystore committed at signing/hscguide-release.p12
+// GitHub Actions has no secrets configured, so it uses (3). Every published
+// release (v1.0.0 … v5.0.0) is signed with this same key, so an APK built here
+// installs *over* the published v5.0.0 without uninstalling, and the user's
+// data (settings, admin links, downloaded PDFs) stays intact.
+val signingProps = java.util.Properties().apply {
   val f = rootProject.file("signing.properties")
   if (f.exists()) f.inputStream().use { load(it) }
 }
@@ -44,32 +47,28 @@ val keyPasswordValue =
 
 if (!canSign) {
   logger.warn(
-    "::warning::Release keystore not found at $keystorePath — the release build will be signed " +
+    "::warning::Release keystore not found at $keystorePath — the release APK will be signed " +
       "with the debug key instead of the release key."
   )
 }
 
 android {
-  // Namespace stays com.example: the Kotlin sources live in com.example and the
-  // manifest declares activities relative to it (.MainActivity).
-  namespace = "com.example"
-  compileSdk { version = release(36) { minorApiLevel = 1 } }
+  namespace = "com.hasib.guide"
+  compileSdk = 35
 
   defaultConfig {
     applicationId = "com.hasib.guide"
-    minSdk = 24
-    targetSdk = 36
-    versionCode = 5
-    versionName = "4.0.0"
-
-    testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    // minSdk 26 (Android 8.0): v6 uses java.nio.file.Files APIs; প্রতিটি রিলিজে
+    // একই সাইনিং কী থাকায় পুরোনো ভার্সন থেকে আপডেটে ডাটা অটুট থাকে।
+    minSdk = 26
+    targetSdk = 35
+    versionCode = 7
+    versionName = "6.0.0"
   }
 
-  // Release signing. Keep this block: the APK published on GitHub Releases is
-  // signed with it, and Android only installs an update when the signing key of
-  // the new APK matches the key of the installed one.
-  val debugKeystore = file("${rootDir}/debug.keystore")
-
+  // Release signing. এই ব্লকটা সরাবেন না: GitHub Releases-এ প্রকাশিত APK এই কী দিয়েই
+  // সাইন হয়, আর Android তখনই আপডেট ইনস্টল করে যখন নতুন APK-এর সাইনিং কী ইনস্টল করা
+  // অ্যাপের কী-এর সাথে মেলে।
   signingConfigs {
     create("release") {
       storeFile = keystore
@@ -83,118 +82,38 @@ android {
       enableV2Signing = true
       enableV3Signing = true
     }
-    // Optional: only used when a debug.keystore is committed. Otherwise Gradle
-    // falls back to the auto-generated ~/.android/debug.keystore.
-    if (debugKeystore.exists()) {
-      create("debugConfig") {
-        storeFile = debugKeystore
-        storePassword = "android"
-        keyAlias = "androiddebugkey"
-        keyPassword = "android"
-      }
-    }
   }
 
   buildTypes {
     release {
-      isCrunchPngs = false
+      // v6 একটি ছোট অ্যাপ; R8 বন্ধ রাখায় ডিবাগ করা সহজ ও কোনো রিফ্লেকশন ভাঙার ঝুঁকি নেই।
       isMinifyEnabled = false
+      isShrinkResources = false
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-      signingConfig = signingConfigs.getByName(if (canSign) "release" else "debugConfig")
-    }
-    debug {
-      if (debugKeystore.exists()) signingConfig = signingConfigs.getByName("debugConfig")
+      signingConfig = signingConfigs.getByName("release")
     }
   }
+
   compileOptions {
     sourceCompatibility = JavaVersion.VERSION_17
     targetCompatibility = JavaVersion.VERSION_17
   }
-  buildFeatures {
-    viewBinding = true
-    buildConfig = true
-  }
-  testOptions { unitTests { isIncludeAndroidResources = true } }
-  dependenciesInfo {
-    includeInApk = false
-    includeInBundle = true
-  }
+
   lint {
     abortOnError = false
     checkReleaseBuilds = false
   }
 }
 
-// Configure the Secrets Gradle Plugin to use .env and .env.example files
-// to match the convention used in Web projects.
-secrets {
-  propertiesFileName = ".env"
-  defaultPropertiesFileName = ".env.example"
-  ignoreList.add("FIREBASE_APPCHECK_DEBUG_TOKEN")
+kotlin {
+  compilerOptions {
+    jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+  }
 }
 
-googleServices { missingGoogleServicesStrategy = MissingGoogleServicesStrategy.WARN }
-
-// Some unused dependencies are commented out below instead of being removed.
-// This makes it easy to add them back in the future if needed.
 dependencies {
-  // implementation(platform(libs.androidx.compose.bom))
-  // implementation(platform(libs.firebase.bom))
-  // implementation(libs.accompanist.permissions)
-  // implementation(libs.androidx.activity.compose)
-  implementation(libs.androidx.activity.ktx)
-  implementation(libs.androidx.appcompat)
-  implementation(libs.androidx.constraintlayout)
-  implementation(libs.androidx.fragment.ktx)
-  implementation(libs.androidx.recyclerview)
-  implementation(libs.material)
-  // implementation(libs.androidx.camera.camera2)
-  // implementation(libs.androidx.camera.core)
-  // implementation(libs.androidx.camera.lifecycle)
-  // implementation(libs.androidx.camera.view)
-  // implementation(libs.androidx.compose.material.icons.core)
-  // implementation(libs.androidx.compose.material.icons.extended)
-  // implementation(libs.androidx.compose.material3)
-  // implementation(libs.androidx.compose.ui)
-  // implementation(libs.androidx.compose.ui.graphics)
-  // implementation(libs.androidx.compose.ui.tooling.preview)
-  implementation(libs.androidx.core.ktx)
-  // implementation(libs.androidx.datastore.preferences)
-  // implementation(libs.androidx.lifecycle.runtime.compose)
-  implementation(libs.androidx.lifecycle.runtime.ktx)
-  implementation(libs.androidx.lifecycle.viewmodel.ktx)
-  // implementation(libs.androidx.lifecycle.viewmodel.compose)
-  // implementation(libs.androidx.navigation.compose)
-  // implementation(libs.androidx.room.ktx)
-  // implementation(libs.androidx.room.runtime)
-  // implementation(libs.coil.compose)
-  // implementation(libs.converter.moshi)
-  // implementation(libs.firebase.ai)
-  // Uncomment to use Firestore:
-  // implementation(libs.firebase.firestore)
-
-  // Uncomment ALL FOUR of the following dependencies together to use Firebase Auth and Google
-  // Sign-In via Credential Manager:
-  // implementation(libs.firebase.auth)
-  // implementation(libs.androidx.credentials)
-  // implementation(libs.androidx.credentials.play.services)
-  // implementation(libs.googleid)
-  // implementation(libs.firebase.appcheck.recaptcha)
-  // implementation(libs.firebase.appcheck.debug)
-  implementation(libs.kotlinx.coroutines.android)
-  implementation(libs.kotlinx.coroutines.core)
-  implementation(libs.logging.interceptor)
-  implementation(libs.moshi.kotlin)
-  implementation(libs.okhttp)
-  // implementation(libs.play.services.location)
-  // implementation(libs.retrofit)
-  testImplementation(libs.androidx.core)
-  testImplementation(libs.androidx.junit)
-  testImplementation(libs.junit)
-  testImplementation(libs.kotlinx.coroutines.test)
-  testImplementation(libs.robolectric)
-  androidTestImplementation(libs.androidx.espresso.core)
-  androidTestImplementation(libs.androidx.junit)
-  androidTestImplementation(libs.androidx.runner)
-  "ksp"(libs.moshi.kotlin.codegen)
+  implementation("androidx.core:core-ktx:1.13.1")
+  implementation("androidx.appcompat:appcompat:1.7.0")
+  implementation("androidx.activity:activity-ktx:1.9.3")
+  implementation("androidx.recyclerview:recyclerview:1.3.2")
 }

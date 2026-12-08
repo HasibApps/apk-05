@@ -26,7 +26,7 @@ env:
 
 jobs:
   build:
-    name: Build APK
+    name: Build APK (v6.0.0)
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
@@ -46,32 +46,35 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x ./gradlew
 
-      # AGP 9.1.1 compiles against API 36.1; make sure the SDK packages are
-      # present even on runner images that ship them several revisions behind.
+      # AGP 8.7.3 / compileSdk 35: রানার ইমেজে সাধারণত আগে থেকেই থাকে,
+      # না থাকলে Gradle নিজেই SDK প্যাকেজ নামিয়ে নেয়।
       - name: Install Android SDK packages
         run: |
           SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
           [ -x "$SDKMANAGER" ] || SDKMANAGER=$(command -v sdkmanager || true)
           if [ -n "$SDKMANAGER" ] && [ -x "$SDKMANAGER" ]; then
-            yes | "$SDKMANAGER" --install "platforms;android-36.1" "build-tools;36.0.0" \
+            yes | "$SDKMANAGER" --install "platforms;android-35" "build-tools;35.0.0" \
               || echo "::warning title=SDK install::sdkmanager could not install the extra packages, Gradle will fetch them itself."
           else
             echo "::warning title=SDK install::sdkmanager not found, relying on Gradle's automatic SDK download."
           fi
 
+      # Release APK-টি repo-তে কমিট করা signing/hscguide-release.p12 কী দিয়ে
+      # সাইন হয় — v1.0.0 থেকে v6.0.0 পর্যন্ত সব রিলিজে একই সার্টিফিকেট।
       - name: Build debug + signed release APK
         run: ./gradlew assembleDebug assembleRelease --no-daemon --stacktrace
 
-      # Reads the version out of the built APK, fails if the release APK is not
-      # correctly signed, checks that it can update the previous release, and
-      # copies the APKs to dist/ under their release names.
+      # Reads the version out of the built APK, fails the job if the release APK
+      # is not correctly signed, compares it with the previous release (same key
+      # + higher versionCode = installs over it without uninstalling) and copies
+      # both APKs to dist/ under their release names.
       - name: Verify APK (signature, version, update from previous release)
         id: apk
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash .github/scripts/verify-apk.sh
 
-      # dist/release-notes.md = CHANGELOG.md section of this version + APK facts.
+      # dist/release-notes.md = CHANGELOG.md-এর এই ভার্সনের অংশ + APK তথ্য।
       - name: Write release notes
         run: bash .github/scripts/release-notes.sh
 
@@ -95,8 +98,8 @@ jobs:
       # "publish_release" enabled. Never from pull requests.
       #
       # The tag is "v<versionName>" as read from the APK, and it is created at
-      # the exact commit that was built (target_commitish), so the release can
-      # be verified from a branch before that branch is merged into main.
+      # the exact commit that was built (target_commitish), so a release can be
+      # verified from a branch before that branch is merged into main.
       # Re-running the same version later overwrites the APK assets of the tag.
       - name: Publish GitHub Release
         if: >-
