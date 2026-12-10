@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_md">12dp</dimen>
+    <dimen name="spacing_lg">16dp</dimen>
+    <dimen name="spacing_xl">24dp</dimen>
+
+    <dimen name="corner_sm">10dp</dimen>
+    <dimen name="corner_md">16dp</dimen>
+    <dimen name="corner_lg">20dp</dimen>
+    <dimen name="corner_pill">24dp</dimen>
+
+    <dimen name="touch_target_min">48dp</dimen>
+    <dimen name="pdf_cover_width">50dp</dimen>
+    <dimen name="pdf_cover_height">66dp</dimen>
+    <dimen name="pdf_card_radius">16dp</dimen>
+    <dimen name="pdf_cover_radius">9dp</dimen>
+    <dimen name="pdf_btn_radius">10dp</dimen>
+    <dimen name="pdf_action_height">30dp</dimen>
+    <dimen name="pdf_bookmark_size">30dp</dimen>
+    <dimen name="sheet_cover_width">64dp</dimen>
+    <dimen name="sheet_cover_height">86dp</dimen>
+    <dimen name="card_stroke_width">0dp</dimen>
+    <dimen name="wave_footer_height">32dp</dimen>
+    <dimen name="subject_card_margin">6dp</dimen>
+    <dimen name="header_divider_width">1dp</dimen>
+    <dimen name="header_divider_height">28dp</dimen>
+</resources>

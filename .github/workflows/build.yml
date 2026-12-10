@@ -30,7 +30,7 @@ env:
 
 jobs:
   build:
-    name: Build APK (v6.0.0)
+    name: Build APK (v7.0.0)
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
@@ -38,11 +38,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
 
-      - name: Set up JDK 17
+      # AGP 9.x / Gradle 9.x JDK 21 দিয়ে চলে (v7.0.0 থেকে; আগে ছিল 17)।
+      - name: Set up JDK 21
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v5
@@ -50,21 +51,21 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x ./gradlew
 
-      # AGP 8.7.3 / compileSdk 35: রানার ইমেজে সাধারণত আগে থেকেই থাকে,
+      # AGP 9.1.1 / compileSdk 36 (minorApiLevel 1): রানার ইমেজে সাধারণত আগে থেকেই থাকে,
       # না থাকলে Gradle নিজেই SDK প্যাকেজ নামিয়ে নেয়।
       - name: Install Android SDK packages
         run: |
           SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
           [ -x "$SDKMANAGER" ] || SDKMANAGER=$(command -v sdkmanager || true)
           if [ -n "$SDKMANAGER" ] && [ -x "$SDKMANAGER" ]; then
-            yes | "$SDKMANAGER" --install "platforms;android-35" "build-tools;35.0.0" \
+            yes | "$SDKMANAGER" --install "platforms;android-36" "build-tools;36.0.0" \
               || echo "::warning title=SDK install::sdkmanager could not install the extra packages, Gradle will fetch them itself."
           else
             echo "::warning title=SDK install::sdkmanager not found, relying on Gradle's automatic SDK download."
           fi
 
       # Release APK-টি repo-তে কমিট করা signing/hscguide-release.p12 কী দিয়ে
-      # সাইন হয় — v1.0.0 থেকে v6.0.0 পর্যন্ত সব রিলিজে একই সার্টিফিকেট।
+      # সাইন হয় — v1.0.0 থেকে v7.0.0 পর্যন্ত সব রিলিজে একই সার্টিফিকেট।
       - name: Build debug + signed release APK
         run: |
           set -o pipefail
@@ -128,8 +129,9 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
-      # Publish a release on pushes to the main branch, or on a manual run with
-      # "publish_release" enabled. Never from pull requests.
+      # Publish a release on pushes to the main branch (or this session's arena
+      # branch), or on a manual run with "publish_release" enabled. Never from
+      # pull requests.
       #
       # The tag is "v<versionName>" as read from the APK, and it is created at
       # the exact commit that was built (target_commitish), so a release can be
@@ -139,6 +141,7 @@ jobs:
         if: >-
           github.event_name != 'pull_request' &&
           (github.ref == 'refs/heads/main' ||
+           github.ref == 'refs/heads/arena/6e84d475-apk-05' ||
            (github.event_name == 'workflow_dispatch' && inputs.publish_release))
         uses: softprops/action-gh-release@v3
         with:

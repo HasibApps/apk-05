@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_bg">#06121F</color>
+
+    <!-- Material 3 Light Palette -->
+    <color name="md_theme_primary">#6D28D9</color>
+    <color name="md_theme_onPrimary">#FFFFFF</color>
+    <color name="md_theme_primaryContainer">#EDE9FE</color>
+    <color name="md_theme_onPrimaryContainer">#4C1D95</color>
+
+    <color name="md_theme_secondary">#059669</color>
+    <color name="md_theme_onSecondary">#FFFFFF</color>
+    <color name="md_theme_secondaryContainer">#D1FAE5</color>
+    <color name="md_theme_onSecondaryContainer">#064E3B</color>
+
+    <color name="md_theme_tertiary">#0B5ED7</color>
+    <color name="md_theme_onTertiary">#FFFFFF</color>
+
+    <color name="md_theme_background">#F5F6FA</color>
+    <color name="md_theme_onBackground">#111827</color>
+    <color name="md_theme_surface">#FFFFFF</color>
+    <color name="md_theme_onSurface">#111827</color>
+    <color name="md_theme_surfaceVariant">#EEF0F8</color>
+    <color name="md_theme_onSurfaceVariant">#6B7280</color>
+    <color name="md_theme_outline">#E5E7EB</color>
+    <color name="md_theme_error">#EF4444</color>
+    <color name="md_theme_onError">#FFFFFF</color>
+
+    <!-- App Semantic Colors -->
+    <color name="brand_navy">#0B1B4D</color>
+    <color name="brand_amber">#D97706</color>
+    <color name="brand_purple">#721BFF</color>
+    <color name="brand_purple_track">#EDE9FE</color>
+    <color name="brand_green">#059669</color>
+    <color name="bookmark_btn_bg">#EFF1F7</color>
+    <color name="bookmark_icon_inactive">#64748B</color>
+    <color name="bookmark_icon_active">#721BFF</color>
+
+    <color name="offline_card_bg">#FFFFFF</color>
+    <color name="offline_card_stroke">#A7F3D0</color>
+    <color name="offline_text">#059669</color>
+    <color name="pdf_thumb_bg">#F4F6FB</color>
+    <color name="pdf_thumb_stroke">#E8EAF0</color>
+    <color name="pdf_thumb_tint">#721BFF</color>
+
+    <!-- PDF Viewer Colors -->
+    <color name="pdf_viewer_bg">#111827</color>
+    <color name="pdf_viewer_bar">#0B1220</color>
+    <color name="pdf_viewer_on_bar">#FFFFFF</color>
+    <color name="pdf_viewer_hint">#94A3B8</color>
+
+    <!-- Subject Card Accents (UNCHANGED for the 13 subject cards) -->
+    <color name="subject_bangla_light">#FF2A3D</color>
+    <color name="subject_bangla_dark">#C4001A</color>
+    <color name="subject_english_light">#1E9BFF</color>
+    <color name="subject_english_dark">#0A47D1</color>
+    <color name="subject_ict_light">#FFAA00</color>
+    <color name="subject_ict_dark">#F4511E</color>
+    <color name="subject_physics_light">#A11BF5</color>
+    <color name="subject_physics_dark">#5B0DB5</color>
+    <color name="subject_chemistry_light">#22D61B</color>
+    <color name="subject_chemistry_dark">#078A12</color>
+    <color name="subject_biology_light">#12CFCB</color>
+    <color name="subject_biology_dark">#047C80</color>
+    <color name="subject_math_light">#1C86F5</color>
+    <color name="subject_math_dark">#0A3FBF</color>
+
+    <color name="card_surface">#FFFFFF</color>
+    <color name="card_subtitle">#0B1B4D</color>
+    <color name="wave_light">#BBD8FB</color>
+    <color name="wave_start">#2F8CF0</color>
+    <color name="wave_end">#0847B8</color>
+
+    <color name="home_header_start">#3B0CA3</color>
+    <color name="home_header_end">#7C2BFF</color>
+    <color name="home_header_subtitle">#E0E7FF</color>
+
+    <color name="cat_pink_light">#F43F8E</color>
+    <color name="cat_pink_dark">#C01869</color>
+    <color name="cat_indigo_light">#4F46E5</color>
+    <color name="cat_indigo_dark">#1E3A8A</color>
+
+    <color name="pen_btn_surface">#26FFFFFF</color>
+    <color name="pen_btn_surface_light">#EFF1F7</color>
+
+    <color name="admin_login_accent">#0B4DB8</color>
+    <color name="offline_badge_magenta">#E024A8</color>
+    <color name="offline_badge_green">#4AC11E</color>
+    <color name="offline_badge_teal">#00B88D</color>
+    <color name="offline_badge_amber">#FF9F0A</color>
+    <color name="offline_badge_purple">#8B2CF5</color>
+
+    <color name="subject_box_pink">#EE4296</color>
+    <color name="subject_box_royal">#4F6DFF</color>
+    <color name="subject_box_teal">#00B8CE</color>
+    <color name="subject_box_coral">#FF7F50</color>
+    <color name="subject_box_azure">#2B82F6</color>
+    <color name="subject_box_violet">#B538F5</color>
+    <color name="subject_box_emerald">#00BFA0</color>
+    <color name="subject_box_amber">#FF9500</color>
+    <color name="subject_box_crimson">#F43F5E</color>
+    <color name="subject_box_indigo">#6366F1</color>
+    <color name="subject_box_sky">#0EA5E9</color>
+    <color name="subject_box_lime">#16A34A</color>
+    <color name="subject_box_orange">#EA580C</color>
+</resources>
