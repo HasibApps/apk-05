@@ -1,4 +1,5 @@
 import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy
+import java.util.Properties
 
 plugins {
   alias(libs.plugins.android.application)
@@ -25,7 +26,7 @@ android {
   // legacy HSC Guide key; preserve this new key for all future v8+ updates.
   signingConfigs {
     create("release") {
-      val signingProps = java.util.Properties().apply {
+      val signingProps = Properties().apply {
         val propsFile = rootProject.file("signing.properties")
         if (propsFile.exists()) propsFile.inputStream().use { load(it) }
       }
@@ -35,8 +36,9 @@ android {
           ?: fallback
 
       val defaultStore = rootProject.file("signing/pdf-library-release.p12").absolutePath
-      storeFile = file(signingValue("storeFile", "SIGNING_STORE_FILE", defaultStore))
-      storeType = if (storeFile.name.endsWith(".p12", ignoreCase = true)) "PKCS12" else "JKS"
+      val releaseKey = file(signingValue("storeFile", "SIGNING_STORE_FILE", defaultStore))
+      storeFile = releaseKey
+      storeType = if (releaseKey.name.endsWith(".p12", ignoreCase = true)) "PKCS12" else "JKS"
       storePassword = signingValue("storePassword", "SIGNING_STORE_PASSWORD")
       keyAlias = signingValue("keyAlias", "SIGNING_KEY_ALIAS")
       keyPassword = signingValue("keyPassword", "SIGNING_KEY_PASSWORD")
