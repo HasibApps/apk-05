@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       publish_release:
-        description: "APK বিল্ড শেষে GitHub Release-এ আপলোড করবে?"
+        description: "Signed APK তৈরি হলে GitHub Release-এ আপলোড করবে?"
         type: boolean
         default: true
 
@@ -28,15 +28,14 @@ env:
 
 jobs:
   signing-preflight:
-    name: Check signing setup
+    name: Check optional release signing setup
     runs-on: ubuntu-latest
     outputs:
       ready: ${{ steps.check.outputs.ready }}
     steps:
-      - name: Check required secrets and certificate fingerprint
+      - name: Check for release signing secrets
         id: check
         env:
-          EVENT_NAME: ${{ github.event_name }}
           KEYSTORE_BASE64: ${{ secrets.PDF_LIBRARY_KEYSTORE_BASE64 }}
           STORE_PASSWORD: ${{ secrets.PDF_LIBRARY_STORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.PDF_LIBRARY_KEY_PASSWORD }}
@@ -47,22 +46,18 @@ jobs:
              [ -n "$KEY_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && \
              [[ "$CERT_SHA256" =~ ^[0-9a-fA-F]{64}$ ]]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "✅ Release signing configured; building debug and signed release APKs."
           else
-            {
-              echo "### ⏸️ Signing setup needed"
-              echo
-              echo "Add the four PDF_LIBRARY_* signing secrets and the PDF_LIBRARY_CERT_SHA256 Actions variable before building a signed release. See README.md."
-            } >> "$GITHUB_STEP_SUMMARY"
-            if [ "$EVENT_NAME" = workflow_dispatch ]; then
-              echo "::error title=Signing setup required::Configure PDF Library signing secrets and PDF_LIBRARY_CERT_SHA256 first."
-              exit 1
-            fi
             echo "ready=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "### ℹ️ Debug-only build"
+              echo
+              echo "Release signing secrets/fingerprint are not configured. The workflow will still build and upload an installable debug APK. No signed release APK or GitHub Release will be published."
+            } >> "$GITHUB_STEP_SUMMARY"
           fi
 
   build:
     needs: signing-preflight
-    if: needs.signing-preflight.outputs.ready == 'true'
     name: Build PDF Library v8.0.0
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -93,25 +88,19 @@ jobs:
           fi
 
       - name: Prepare PDF Library signing key
+        if: needs.signing-preflight.outputs.ready == 'true'
         env:
           KEYSTORE_BASE64: ${{ secrets.PDF_LIBRARY_KEYSTORE_BASE64 }}
-          SIGNING_STORE_PASSWORD: ${{ secrets.PDF_LIBRARY_STORE_PASSWORD }}
-          SIGNING_KEY_PASSWORD: ${{ secrets.PDF_LIBRARY_KEY_PASSWORD }}
-          SIGNING_KEY_ALIAS: ${{ secrets.PDF_LIBRARY_KEY_ALIAS }}
         run: |
           set -euo pipefail
-          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$SIGNING_STORE_PASSWORD" ] || \
-             [ -z "$SIGNING_KEY_PASSWORD" ] || [ -z "$SIGNING_KEY_ALIAS" ]; then
-            echo "::error title=Signing secrets missing::Add PDF_LIBRARY_KEYSTORE_BASE64, PDF_LIBRARY_STORE_PASSWORD, PDF_LIBRARY_KEY_PASSWORD, and PDF_LIBRARY_KEY_ALIAS under Settings → Secrets and variables → Actions."
-            exit 1
-          fi
           mkdir -p signing
           printf '%s' "$KEYSTORE_BASE64" | base64 --decode > signing/pdf-library-release.p12
           test -s signing/pdf-library-release.p12
           chmod 600 signing/pdf-library-release.p12
 
-      - name: Build debug + signed release APK
+      - name: Build APKs
         env:
+          RELEASE_SIGNING_READY: ${{ needs.signing-preflight.outputs.ready }}
           SIGNING_STORE_FILE: signing/pdf-library-release.p12
           SIGNING_STORE_PASSWORD: ${{ secrets.PDF_LIBRARY_STORE_PASSWORD }}
           SIGNING_KEY_PASSWORD: ${{ secrets.PDF_LIBRARY_KEY_PASSWORD }}
@@ -119,7 +108,11 @@ jobs:
         run: |
           set -o pipefail
           chmod +x ./gradlew
-          ./gradlew clean assembleDebug assembleRelease --no-daemon --stacktrace 2>&1 | tee /tmp/gradle-build.log
+          if [ "$RELEASE_SIGNING_READY" = "true" ]; then
+            ./gradlew clean assembleDebug assembleRelease --no-daemon --stacktrace 2>&1 | tee /tmp/gradle-build.log
+          else
+            ./gradlew clean assembleDebug --no-daemon --stacktrace 2>&1 | tee /tmp/gradle-build.log
+          fi
 
       - name: Diagnose build failure
         if: failure()
@@ -131,22 +124,8 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Verify signature, identity, version and update compatibility
-        id: apk
-        env:
-          EXPECTED_CERT_SHA256: ${{ vars.PDF_LIBRARY_CERT_SHA256 }}
-        run: bash .github/scripts/verify-apk.sh
-
-      - name: Write release notes
-        run: bash .github/scripts/release-notes.sh
-
-      - name: Upload signed release APK artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: PDFLibrary-v8.0.0-release-apk
-          path: dist/PDFLibrary-v8.0.0-release.apk
-          if-no-files-found: error
-          retention-days: 90
+      - name: Verify and stage debug APK
+        run: bash .github/scripts/verify-debug-apk.sh
 
       - name: Upload debug APK artifact
         uses: actions/upload-artifact@v7
@@ -156,8 +135,29 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
+      - name: Verify signed release APK and identity
+        if: needs.signing-preflight.outputs.ready == 'true'
+        id: apk
+        env:
+          EXPECTED_CERT_SHA256: ${{ vars.PDF_LIBRARY_CERT_SHA256 }}
+        run: bash .github/scripts/verify-apk.sh
+
+      - name: Write release notes
+        if: needs.signing-preflight.outputs.ready == 'true'
+        run: bash .github/scripts/release-notes.sh
+
+      - name: Upload signed release APK artifact
+        if: needs.signing-preflight.outputs.ready == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: PDFLibrary-v8.0.0-release-apk
+          path: dist/PDFLibrary-v8.0.0-release.apk
+          if-no-files-found: error
+          retention-days: 90
+
       - name: Publish GitHub Release
         if: >-
+          needs.signing-preflight.outputs.ready == 'true' &&
           github.event_name != 'pull_request' &&
           (github.ref == 'refs/heads/main' ||
            (github.event_name == 'workflow_dispatch' && inputs.publish_release))

@@ -15,7 +15,7 @@
 
 [📋 **APK ডাউনলোড লিংক কপি করুন**](https://hasibapps.github.io/apk-05/download/)
 
-⏳ **Release এখনো প্রকাশিত হয়নি।** signing key সেট করে GitHub Actions সফল হলে উপরের ডাউনলোড লিংক সক্রিয় হবে। Copy পেজ চালাতে repository Settings → Pages-এ **GitHub Actions** source নির্বাচন করে `Publish APK link copy page` workflow চালান।
+⏳ **Signed Release এখনো প্রকাশিত হয়নি।** Keystore ছাড়াও GitHub Actions এখন installable debug APK build করে Artifact হিসেবে দেবে—Actions run খুলে `PDFLibrary-v8.0.0-debug-apk` নামের artifact ডাউনলোড করুন। এটি debug key-তে সাইন করা; v7 Release-এর ওপর update হবে না। Signed Release link সক্রিয় করতে signing setup লাগবে। Copy পেজ চালাতে repository Settings → Pages-এ **GitHub Actions** source নির্বাচন করে `Publish APK link copy page` workflow চালান।
 
 <sub>Signed Release APK · Android 7.0+ · GitHub Actions build · Package: `com.pdflibrary`</sub>
 
