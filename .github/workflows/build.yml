@@ -117,12 +117,17 @@ jobs:
       - name: Diagnose build failure
         if: failure()
         run: |
+          PATTERN='^e: |error:|FAILURE:|What went wrong|Caused by|> Task .* FAILED|Execution failed|^BUILD|Could not resolve|Plugin .* was not found'
+          DIAGNOSTICS=$(grep -n -E "$PATTERN" /tmp/gradle-build.log 2>/dev/null | head -50 || true)
+          if [ -z "$DIAGNOSTICS" ]; then DIAGNOSTICS=$(tail -80 /tmp/gradle-build.log 2>/dev/null || echo "Gradle log not available"); fi
           {
             echo "### ❌ Gradle build failed"
             echo '```'
-            grep -n -E "^e: |error:|FAILURE:|What went wrong|Caused by|> Task .* FAILED|Execution failed|^BUILD" /tmp/gradle-build.log 2>/dev/null | head -50
+            printf '%s\n' "$DIAGNOSTICS"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+          MSG=$(printf '%s' "$DIAGNOSTICS" | tr '\n' '¦')
+          echo "::error title=Gradle diagnostics::${MSG:0:6000}"
 
       - name: Upload Gradle diagnostics
         if: failure()
