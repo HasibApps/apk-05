@@ -7,7 +7,7 @@
 **HSC শিক্ষার্থীদের বই, গাইড ও PDF—অনলাইন এবং অফলাইনে পড়ার সহজ লাইব্রেরি।**
 
 [![Build & Release](https://github.com/HasibApps/apk-05/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/HasibApps/apk-05/actions/workflows/build.yml)
-[![Latest Release](https://img.shields.io/github/v/release/HasibApps/apk-05?label=release&color=00C875)](https://github.com/HasibApps/apk-05/releases/latest)
+[![PDF Library v8.0.0](https://img.shields.io/badge/v8.0.0-Release%20setup%20pending-orange)](https://github.com/HasibApps/apk-05/actions/workflows/build.yml)
 [![Android](https://img.shields.io/badge/Android-7.0%2B%20(API%2024)-3DDC84?logo=android&logoColor=white)](https://developer.android.com)
 [![Signing](https://img.shields.io/badge/APK-signed-10B981)](#-apk-তথ্য)
 
@@ -15,7 +15,9 @@
 
 [📋 **APK ডাউনলোড লিংক কপি করুন**](https://hasibapps.github.io/apk-05/download/)
 
-<sub>সাইন করা Release APK · Android 7.0+ · GitHub Actions-এ বিল্ড · Package: `com.pdflibrary`</sub>
+⏳ **Release এখনো প্রকাশিত হয়নি।** signing key সেট করে GitHub Actions সফল হলে উপরের ডাউনলোড লিংক সক্রিয় হবে। Copy পেজ চালাতে repository Settings → Pages-এ **GitHub Actions** source নির্বাচন করে `Publish APK link copy page` workflow চালান।
+
+<sub>Signed Release APK · Android 7.0+ · GitHub Actions build · Package: `com.pdflibrary`</sub>
 
 </div>
 
