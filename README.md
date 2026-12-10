@@ -7,17 +7,17 @@
 **HSC শিক্ষার্থীদের বই, গাইড ও PDF—অনলাইন এবং অফলাইনে পড়ার সহজ লাইব্রেরি।**
 
 [![Build & Release](https://github.com/HasibApps/apk-05/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/HasibApps/apk-05/actions/workflows/build.yml)
-[![PDF Library v8.0.0](https://img.shields.io/badge/v8.0.0-Release%20setup%20pending-orange)](https://github.com/HasibApps/apk-05/actions/workflows/build.yml)
+[![PDF Library v8.0.0](https://img.shields.io/badge/v8.0.0-debug%20APK%20built-087f5b)](https://github.com/HasibApps/apk-05/actions/runs/48500036674)
 [![Android](https://img.shields.io/badge/Android-7.0%2B%20(API%2024)-3DDC84?logo=android&logoColor=white)](https://developer.android.com)
-[![Signing](https://img.shields.io/badge/APK-signed-10B981)](#-apk-তথ্য)
+[![Signing](https://img.shields.io/badge/APK-debug%20signed-orange)](#-apk-তথ্য)
 
-### [⬇️ PDF Library v8.0.0 ডাউনলোড](https://github.com/HasibApps/apk-05/releases/download/v8.0.0/PDFLibrary-v8.0.0-release.apk)
+### [⬇️ v8.0.0 Debug APK artifact ডাউনলোড করুন](https://github.com/HasibApps/apk-05/actions/runs/48500036674)
 
-[📋 **APK ডাউনলোড লিংক কপি করুন**](https://hasibapps.github.io/apk-05/download/)
+[📋 **APK লিংক কপি পেজ**](https://hasibapps.github.io/apk-05/download/)
 
-⏳ **Signed Release এখনো প্রকাশিত হয়নি।** Keystore ছাড়াও GitHub Actions এখন installable debug APK build করে Artifact হিসেবে দেবে—Actions run খুলে `PDFLibrary-v8.0.0-debug-apk` নামের artifact ডাউনলোড করুন। এটি debug key-তে সাইন করা; v7 Release-এর ওপর update হবে না। Signed Release link সক্রিয় করতে signing setup লাগবে। Copy পেজ চালাতে repository Settings → Pages-এ **GitHub Actions** source নির্বাচন করে `Publish APK link copy page` workflow চালান।
+✅ GitHub Actions-এ **installable debug APK** তৈরি হয়েছে। Run page খুলে `PDFLibrary-v8.0.0-debug-apk` artifact ডাউনলোড করুন (artifact ZIP-এর ভেতরে APK থাকবে)। এটি Android debug key-তে সাইন করা—v7 Release-এর ওপর update হবে না; আগে v7 uninstall লাগতে পারে। **Signed Release APK** এখনো তৈরি/প্রকাশিত হয়নি। Copy পেজটি চালু করতে repository Settings → Pages-এ **GitHub Actions** source enable করে `Publish APK link copy page` workflow চালাতে হবে।
 
-<sub>Signed Release APK · Android 7.0+ · GitHub Actions build · Package: `com.pdflibrary`</sub>
+<sub>Debug-signed APK artifact · Android 7.0+ · GitHub Actions build · Package: `com.pdflibrary`</sub>
 
 </div>
 
@@ -25,14 +25,13 @@
 
 ## ⬇️ ডাউনলোড
 
-| ধরন | APK | ব্যবহার |
+| ধরন | ফাইল / লিংক | ব্যবহার |
 | :-- | :-- | :-- |
-| 🟢 **Release (সাইন করা)** | [PDFLibrary-v8.0.0-release.apk](https://github.com/HasibApps/apk-05/releases/download/v8.0.0/PDFLibrary-v8.0.0-release.apk) | সাধারণ ব্যবহারের জন্য — **এটাই ইনস্টল করুন** |
-| 🟡 **Debug** | [PDFLibrary-v8.0.0-debug.apk](https://github.com/HasibApps/apk-05/releases/download/v8.0.0/PDFLibrary-v8.0.0-debug.apk) | টেস্টিং/ডেভেলপমেন্টের জন্য |
-| 🔁 **সর্বশেষ Release** | [সর্বশেষ Release APK](https://github.com/HasibApps/apk-05/releases/latest/download/PDFLibrary-release.apk) | সবসময় সর্বশেষ সাইন করা ভার্সন |
-| 📦 **সব ভার্সন** | [GitHub Releases](https://github.com/HasibApps/apk-05/releases) | আগের রিলিজ ও নোট |
+| 🟡 **Debug APK artifact** | [Artifact download](https://github.com/HasibApps/apk-05/actions/runs/48500036674/artifacts/16380267985) → `PDFLibrary-v8.0.0-debug-apk` | এখন ডাউনলোড করা যাবে; পরীক্ষার জন্য |
+| 🟢 **Signed Release** | এখনো প্রকাশিত হয়নি | Actions signing key setup প্রয়োজন |
+| 📦 **Releases পেজ** | [GitHub Releases](https://github.com/HasibApps/apk-05/releases) | প্রকাশিত release ও notes |
 
-> **ডাউনলোড লিংক কপি:** GitHub README নিরাপত্তার কারণে নিজের মধ্যে JavaScript চালাতে দেয় না। উপরের কপি বাটনে চাপলে ছোট একটি পেজ খুলবে; সেখানে **লিংক কপি করুন** চাপলে APK-র সরাসরি URL clipboard-এ কপি হবে।
+> **ডাউনলোড লিংক কপি:** GitHub README-তে JavaScript চলে না। Copy পেজটি GitHub Pages-এ host হয়; Pages enable না থাকায় এই মুহূর্তে পেজটি প্রকাশিত নয়। প্রকাশিত হলে সেখানে বোতামটি Actions artifact download page-এর URL কপি করবে (artifact ZIP-এর ভেতরে APK)।
 
 ## 🔐 APK তথ্য
 
@@ -41,16 +40,16 @@
 | **অ্যাপের নাম** | PDF Library |
 | **Version** | `8.0.0` · versionCode `8` |
 | **Package / Application ID** | `com.pdflibrary` |
-| **Release ফাইল** | `PDFLibrary-v8.0.0-release.apk` |
+| **বর্তমান ফাইল** | `PDFLibrary-v8.0.0-debug.apk` (Actions artifact ZIP-এর ভেতরে) |
 | **Android** | Android 7.0+ (minSdk 24) · target API 36 |
-| **সাইনিং** | PDF Library-এর জন্য নতুন, স্থায়ী GitHub Actions signing key; `apksigner` দিয়ে যাচাই |
-| **সার্টিফিকেট SHA-256** | GitHub Actions variable `PDF_LIBRARY_CERT_SHA256` দিয়ে যাচাই হবে |
-| **APK SHA-256** | Release তৈরি হলে এখানে যোগ হবে |
-| **Release** | [v8.0.0](https://github.com/HasibApps/apk-05/releases/tag/v8.0.0) |
+| **সাইনিং** | Android debug signing key; install/test-এর জন্য valid, production Release key নয় |
+| **APK SHA-256** | `617da1868added6c677d6b7d4c31ad1d5f811e6418df7aa070260d3e95d302c7` |
+| **Actions run** | [Build #48500036674](https://github.com/HasibApps/apk-05/actions/runs/48500036674) |
+| **Signed Release** | এখনো প্রকাশিত হয়নি |
 
 ### ⚠️ v7.0.0 থেকে আপডেট
 
-v7.0.0-এর PDF Library APK/keystore এই রিপোজিটরিতে নেই। আপনার সম্মতিতে v8.0.0-এর জন্য **নতুন key** ব্যবহার করা হবে। v7 APK যদি আলাদা key-তে সাইন করা থাকে (স্বাভাবিকত সেটাই হবে), Android সরাসরি update হতে দেবে না—v7 uninstall করে v8 install করতে হবে; uninstall-এর আগে অ্যাপের ডাটা backup নিন। v8 থেকে পরের আপডেটগুলো একই নতুন key-তে সাইন হবে।
+v7.0.0-এর PDF Library APK/keystore এই রিপোজিটরিতে নেই। এই মুহূর্তের v8 APK **debug key**-তে সাইন করা, তাই v7 Release-এর ওপর update হবে না—ইনস্টল করতে v7 uninstall লাগতে পারে; আগে ডাটা backup নিন। Production Release build-এর জন্য README-র নিচের ধাপ অনুযায়ী নতুন স্থায়ী key যোগ করলে v8 Release ও পরের Release-গুলো একই key-তে সাইন হবে।
 
 ### 🔑 GitHub Actions signing key কনফিগারেশন
 
@@ -67,7 +66,7 @@ GitHub repository → **Settings → Secrets and variables → Actions**-এ য
 - Secrets: `PDF_LIBRARY_KEYSTORE_BASE64`, `PDF_LIBRARY_STORE_PASSWORD`, `PDF_LIBRARY_KEY_PASSWORD`, `PDF_LIBRARY_KEY_ALIAS` (alias: `pdf-library`)।
 - Variables: `PDF_LIBRARY_CERT_SHA256` — `keytool -list -v -keystore pdf-library-release.p12 -alias pdf-library` থেকে SHA-256 fingerprint-এর কোলন বাদ দিয়ে ৬৪টি hex অক্ষর দিন।
 
-Workflow ঐ fingerprint-এর সাথে signed APK তুলনা করে; key/variable অনুপস্থিত থাকলে build/release চালায় না। **Private keystore বা password চ্যাটে পাঠাবেন না**—শুধু GitHub Actions Secrets-এ যোগ করুন।
+Workflow ঐ fingerprint-এর সাথে signed Release APK তুলনা করে। Key/variable অনুপস্থিত থাকলেও debug APK build হয়, তবে signed Release/Release upload হয় না। **Private keystore বা password চ্যাটে পাঠাবেন না**—শুধু GitHub Actions Secrets-এ যোগ করুন।
 
 ## ✨ প্রধান ফিচার
 
@@ -95,20 +94,20 @@ Workflow ঐ fingerprint-এর সাথে signed APK তুলনা কর�
 
 ## 📲 ইনস্টল করার নিয়ম
 
-1. উপরের **Release APK** ডাউনলোড করুন।
+1. উপরের Actions run থেকে **PDFLibrary-v8.0.0-debug-apk** artifact ডাউনলোড করে ZIP extract করুন; ভেতরের APK-টি ইনস্টল করুন।
 2. APK ফাইল খুলুন। Android অজানা উৎস থেকে ইনস্টল করার অনুমতি চাইলে ইনস্টলারের জন্য **Allow** দিন।
 3. **Install** চাপুন, তারপর অ্যাপ খুলুন।
 
 ## 🧪 APK যাচাই
 
-Release-এর SHA-256 GitHub Actions job summary এবং Release notes-এ দেখানো হয়। ডাউনলোডের পর Android SDK Build Tools থাকলে:
+Debug APK-এর SHA-256 GitHub Actions run summary-তে দেখানো হয়েছে। Artifact ZIP extract করে APK যাচাই করতে Android SDK Build Tools ব্যবহার করুন:
 
 ```bash
-sha256sum PDFLibrary-v8.0.0-release.apk
-apksigner verify --verbose --print-certs PDFLibrary-v8.0.0-release.apk
+sha256sum PDFLibrary-v8.0.0-debug.apk
+apksigner verify --verbose --print-certs PDFLibrary-v8.0.0-debug.apk
 ```
 
-প্রকাশিত SHA-256-এর সঙ্গে প্রথম কমান্ডের ফল মিলিয়ে নিন; `apksigner`-এর `Verified` ফলাফল true হওয়া উচিত।
+SHA-256 `617da1868added6c677d6b7d4c31ad1d5f811e6418df7aa070260d3e95d302c7`-এর সঙ্গে মিলিয়ে নিন; `apksigner`-এর `Verified` ফলাফল true হওয়া উচিত।
 
 ## ⚙️ বিল্ড ও Release
 
@@ -120,11 +119,11 @@ apksigner verify --verbose --print-certs PDFLibrary-v8.0.0-release.apk
 ./gradlew assembleDebug assembleRelease
 ```
 
-Release build চালাতে v7-এর keystore ও তার পরিচয় যাচাইয়ের repository secrets/variables আগে সেট করতে হবে (উপরে দেখুন)। Workflow certificate fingerprint v7-এর সঙ্গে না মিললে Release তৈরি করবে না। Debug build আলাদা debug key-এ সাইন হয় এবং পুরনো Release-এর ওপর update হিসেবে ইনস্টল হবে না।
+Signed Release build চালাতে নতুন স্থায়ী keystore ও তার fingerprint-সহ repository secrets/variables আগে সেট করতে হবে (উপরে দেখুন)। Debug build আলাদা Android debug key-তে সাইন হয় এবং Release-signed app-এর ওপর update হিসেবে ইনস্টল হবে না।
 
 ## 📄 সোর্স
 
-এই ভার্সনের Android প্রজেক্ট [PDF Library v-08.zip]("PDF%20Library%20v-08.zip") থেকে নেওয়া। অ্যাপে যুক্ত PDF/বইয়ের স্বত্ব তাদের নিজ নিজ প্রকাশক/স্বত্বাধিকারীর।
+এই ভার্সনের Android প্রজেক্ট [PDF Library v-08.zip](<PDF Library v-08.zip>) থেকে নেওয়া। অ্যাপে যুক্ত PDF/বইয়ের স্বত্ব তাদের নিজ নিজ প্রকাশক/স্বত্বাধিকারীর।
 
 ---
 

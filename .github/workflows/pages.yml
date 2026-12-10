@@ -1,11 +1,6 @@
 name: Publish APK link copy page
 
 on:
-  push:
-    branches: [ main, master, "arena/**" ]
-    paths:
-      - "docs/download/**"
-      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:

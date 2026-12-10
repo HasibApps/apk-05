@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102a43">
-  <title>PDF Library v8.0.0 · APK লিংক কপি</title>
+  <title>PDF Library v8.0.0 · Debug APK artifact link</title>
   <style>
     :root { color-scheme: light; --ink:#102a43; --muted:#526579; --green:#087f68; --blue:#1769aa; }
     * { box-sizing:border-box; }
@@ -30,19 +30,19 @@
   <main>
     <div class="eyebrow">PDF Library · Android</div>
     <h1>v8.0.0 APK</h1>
-    <p>সাইন করা APK ডাউনলোড করুন, অথবা সরাসরি ডাউনলোড লিংকটি কপি করে বন্ধুদের সঙ্গে শেয়ার করুন।</p>
+    <p>Actions run-এর artifact পেজ খুলে debug APK ডাউনলোড করুন, অথবা সেই পেজের URL কপি করে শেয়ার করুন। APK artifact ZIP-এর ভেতরে থাকে।</p>
     <div class="meta">
       <div><strong>Package:</strong> com.pdflibrary</div>
       <div><strong>Android:</strong> 7.0+ (API 24)</div>
-      <div><strong>ফাইল:</strong> PDFLibrary-v8.0.0-release.apk</div>
+      <div><strong>ফাইল:</strong> PDFLibrary-v8.0.0-debug.apk (Actions artifact)</div>
     </div>
     <div class="actions">
-      <a class="download" href="https://github.com/HasibApps/apk-05/releases/download/v8.0.0/PDFLibrary-v8.0.0-release.apk">⬇️ APK ডাউনলোড করুন</a>
-      <button id="copy" type="button">📋 ডাউনলোড লিংক কপি করুন</button>
+      <a class="download" href="https://github.com/HasibApps/apk-05/actions/runs/48500036674">⬇️ Actions artifact খুলুন</a>
+      <button id="copy" type="button">📋 Artifact পেজের লিংক কপি করুন</button>
     </div>
-    <input id="apk-url" class="linkbox" readonly aria-label="APK ডাউনলোড লিংক" value="https://github.com/HasibApps/apk-05/releases/download/v8.0.0/PDFLibrary-v8.0.0-release.apk">
+    <input id="apk-url" class="linkbox" readonly aria-label="Artifact পেজের লিংক" value="https://github.com/HasibApps/apk-05/actions/runs/48500036674">
     <p id="status" role="status" aria-live="polite"></p>
-    <footer><a href="https://github.com/HasibApps/apk-05">GitHub repository</a> · <a href="https://github.com/HasibApps/apk-05/releases/tag/v8.0.0">Release notes</a></footer>
+    <footer><a href="https://github.com/HasibApps/apk-05">GitHub repository</a> · <a href="https://github.com/HasibApps/apk-05/actions/runs/48500036674">Actions artifact page</a></footer>
   </main>
   <script>
     const button = document.getElementById('copy');
@@ -51,14 +51,14 @@
     button.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(input.value);
-        status.textContent = '✅ APK ডাউনলোড লিংক কপি হয়েছে!';
+        status.textContent = '✅ Artifact পেজের লিংক কপি হয়েছে!';
       } catch (_) {
         input.focus();
         input.select();
         input.setSelectionRange(0, input.value.length);
         const copied = document.execCommand('copy');
         status.textContent = copied
-          ? '✅ APK ডাউনলোড লিংক কপি হয়েছে!'
+          ? '✅ Artifact পেজের লিংক কপি হয়েছে!'
           : 'লিংকটি সিলেক্ট করা হয়েছে—Copy চাপুন।';
       }
     });
