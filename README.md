@@ -7,11 +7,11 @@
 **HSC শিক্ষার্থীদের বই, গাইড ও PDF—অনলাইন এবং অফলাইনে পড়ার সহজ লাইব্রেরি।**
 
 [![Build & Release](https://github.com/HasibApps/apk-05/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/HasibApps/apk-05/actions/workflows/build.yml)
-[![PDF Library v8.0.0](https://img.shields.io/badge/v8.0.0-debug%20APK%20built-087f5b)](https://github.com/HasibApps/apk-05/actions/runs/48500036674)
+[![PDF Library v8.0.0](https://img.shields.io/badge/v8.0.0-debug%20APK%20built-087f5b)](https://github.com/HasibApps/apk-05/actions/runs/48500687645)
 [![Android](https://img.shields.io/badge/Android-7.0%2B%20(API%2024)-3DDC84?logo=android&logoColor=white)](https://developer.android.com)
 [![Signing](https://img.shields.io/badge/APK-debug%20signed-orange)](#-apk-তথ্য)
 
-### [⬇️ v8.0.0 Debug APK artifact ডাউনলোড করুন](https://github.com/HasibApps/apk-05/actions/runs/48500036674)
+### [⬇️ v8.0.0 Debug APK artifact ডাউনলোড করুন](https://github.com/HasibApps/apk-05/actions/runs/48500687645)
 
 [📋 **APK লিংক কপি পেজ**](https://hasibapps.github.io/apk-05/download/)
 
@@ -27,7 +27,7 @@
 
 | ধরন | ফাইল / লিংক | ব্যবহার |
 | :-- | :-- | :-- |
-| 🟡 **Debug APK artifact** | [Artifact download](https://github.com/HasibApps/apk-05/actions/runs/48500036674/artifacts/16380267985) → `PDFLibrary-v8.0.0-debug-apk` | এখন ডাউনলোড করা যাবে; পরীক্ষার জন্য |
+| 🟡 **Debug APK artifact** | [Artifact download](https://github.com/HasibApps/apk-05/actions/runs/48500687645/artifacts/16380723478) → `PDFLibrary-v8.0.0-debug-apk` | এখন ডাউনলোড করা যাবে; পরীক্ষার জন্য |
 | 🟢 **Signed Release** | এখনো প্রকাশিত হয়নি | Actions signing key setup প্রয়োজন |
 | 📦 **Releases পেজ** | [GitHub Releases](https://github.com/HasibApps/apk-05/releases) | প্রকাশিত release ও notes |
 
@@ -43,8 +43,8 @@
 | **বর্তমান ফাইল** | `PDFLibrary-v8.0.0-debug.apk` (Actions artifact ZIP-এর ভেতরে) |
 | **Android** | Android 7.0+ (minSdk 24) · target API 36 |
 | **সাইনিং** | Android debug signing key; install/test-এর জন্য valid, production Release key নয় |
-| **APK SHA-256** | `617da1868added6c677d6b7d4c31ad1d5f811e6418df7aa070260d3e95d302c7` |
-| **Actions run** | [Build #48500036674](https://github.com/HasibApps/apk-05/actions/runs/48500036674) |
+| **APK SHA-256** | `2e2b0be3ac282f9d621015f37b0a61dfc5b1183d0d025536295cdd78991afe3c` |
+| **Actions run** | [Build #48500687645](https://github.com/HasibApps/apk-05/actions/runs/48500687645) |
 | **Signed Release** | এখনো প্রকাশিত হয়নি |
 
 ### ⚠️ v7.0.0 থেকে আপডেট
@@ -107,7 +107,7 @@ sha256sum PDFLibrary-v8.0.0-debug.apk
 apksigner verify --verbose --print-certs PDFLibrary-v8.0.0-debug.apk
 ```
 
-SHA-256 `617da1868added6c677d6b7d4c31ad1d5f811e6418df7aa070260d3e95d302c7`-এর সঙ্গে মিলিয়ে নিন; `apksigner`-এর `Verified` ফলাফল true হওয়া উচিত।
+SHA-256 `2e2b0be3ac282f9d621015f37b0a61dfc5b1183d0d025536295cdd78991afe3c`-এর সঙ্গে মিলিয়ে নিন; `apksigner`-এর `Verified` ফলাফল true হওয়া উচিত।
 
 ## ⚙️ বিল্ড ও Release
 
@@ -116,10 +116,10 @@ SHA-256 `617da1868added6c677d6b7d4c31ad1d5f811e6418df7aa070260d3e95d302c7`-এ�
 লোকালি বিল্ড করতে JDK 17 ও Android SDK লাগবে:
 
 ```bash
-./gradlew assembleDebug assembleRelease
+./gradlew assembleDebug
 ```
 
-Signed Release build চালাতে নতুন স্থায়ী keystore ও তার fingerprint-সহ repository secrets/variables আগে সেট করতে হবে (উপরে দেখুন)। Debug build আলাদা Android debug key-তে সাইন হয় এবং Release-signed app-এর ওপর update হিসেবে ইনস্টল হবে না।
+Signed Release build চালাতে নতুন স্থায়ী keystore ও তার fingerprint-সহ repository secrets/variables আগে সেট করতে হবে (উপরে দেখুন); তারপর `./gradlew assembleRelease` চালান। Debug build আলাদা Android debug key-তে সাইন হয় এবং Release-signed app-এর ওপর update হিসেবে ইনস্টল হবে না।
 
 ## 📄 সোর্স
 
