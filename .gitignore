@@ -17,6 +17,8 @@ local.properties
 .env
 debug.keystore
 
-# Local signing override + CI output
+# Local signing overrides and CI output
 signing.properties
+/signing/pdf-library-release.p12
+/signing/my-upload-key.jks
 dist/

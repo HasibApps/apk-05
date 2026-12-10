@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <title>PDF Library v8.0.0 · APK লিংক কপি</title>
+  <style>
+    :root { color-scheme: light; --ink:#102a43; --muted:#526579; --green:#087f68; --blue:#1769aa; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px; font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif; color:var(--ink); background:linear-gradient(135deg,#e8f5f2,#f3f7fb 55%,#e7effa); }
+    main { width:min(100%,620px); padding:clamp(24px,6vw,48px); border:1px solid #d7e3e7; border-radius:28px; background:#fff; box-shadow:0 24px 70px #102a431c; }
+    .eyebrow { color:var(--green); font-weight:750; letter-spacing:.06em; text-transform:uppercase; font-size:.84rem; }
+    h1 { margin:.5rem 0; font-size:clamp(2rem,7vw,3rem); line-height:1.15; }
+    p { line-height:1.7; color:var(--muted); }
+    .meta { margin:22px 0; padding:16px 18px; border-radius:16px; background:#f3f8f8; font-size:.93rem; }
+    .meta strong { color:var(--ink); }
+    .actions { display:grid; gap:12px; margin-top:24px; }
+    button, a.download { appearance:none; display:flex; width:100%; min-height:54px; align-items:center; justify-content:center; gap:10px; border:0; border-radius:14px; padding:14px 18px; font:700 1rem inherit; font-size:1rem; text-align:center; text-decoration:none; cursor:pointer; transition:transform .15s ease,filter .15s ease; }
+    button:hover, a.download:hover { transform:translateY(-1px); filter:brightness(.97); }
+    button { color:#fff; background:var(--blue); }
+    a.download { color:#fff; background:var(--green); }
+    .linkbox { display:block; width:100%; margin-top:20px; padding:12px; border:1px solid #d7e3e7; border-radius:12px; color:#354b60; background:#fafcfd; font: .82rem ui-monospace,SFMono-Regular,monospace; overflow-wrap:anywhere; }
+    #status { min-height:1.5em; margin:12px 0 0; color:var(--green); font-weight:650; text-align:center; }
+    footer { margin-top:26px; font-size:.82rem; text-align:center; }
+    footer a { color:var(--blue); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">PDF Library · Android</div>
+    <h1>v8.0.0 APK</h1>
+    <p>সাইন করা APK ডাউনলোড করুন, অথবা সরাসরি ডাউনলোড লিংকটি কপি করে বন্ধুদের সঙ্গে শেয়ার করুন।</p>
+    <div class="meta">
+      <div><strong>Package:</strong> com.pdflibrary</div>
+      <div><strong>Android:</strong> 7.0+ (API 24)</div>
+      <div><strong>ফাইল:</strong> PDFLibrary-v8.0.0-release.apk</div>
+    </div>
+    <div class="actions">
+      <a class="download" href="https://github.com/HasibApps/apk-05/releases/download/v8.0.0/PDFLibrary-v8.0.0-release.apk">⬇️ APK ডাউনলোড করুন</a>
+      <button id="copy" type="button">📋 ডাউনলোড লিংক কপি করুন</button>
+    </div>
+    <input id="apk-url" class="linkbox" readonly aria-label="APK ডাউনলোড লিংক" value="https://github.com/HasibApps/apk-05/releases/download/v8.0.0/PDFLibrary-v8.0.0-release.apk">
+    <p id="status" role="status" aria-live="polite"></p>
+    <footer><a href="https://github.com/HasibApps/apk-05">GitHub repository</a> · <a href="https://github.com/HasibApps/apk-05/releases/tag/v8.0.0">Release notes</a></footer>
+  </main>
+  <script>
+    const button = document.getElementById('copy');
+    const input = document.getElementById('apk-url');
+    const status = document.getElementById('status');
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(input.value);
+        status.textContent = '✅ APK ডাউনলোড লিংক কপি হয়েছে!';
+      } catch (_) {
+        input.focus();
+        input.select();
+        input.setSelectionRange(0, input.value.length);
+        const copied = document.execCommand('copy');
+        status.textContent = copied
+          ? '✅ APK ডাউনলোড লিংক কপি হয়েছে!'
+          : 'লিংকটি সিলেক্ট করা হয়েছে—Copy চাপুন।';
+      }
+    });
+  </script>
+</body>
+</html>

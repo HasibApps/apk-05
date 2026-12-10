@@ -1,130 +1,50 @@
 #!/usr/bin/env bash
-#
-# release-notes.sh — writes dist/release-notes.md, the text of the GitHub Release:
-#
-#   * "what's new"  = the "## v<version>" section of CHANGELOG.md
-#   * download and install help
-#   * the facts verify-apk.sh found in the APK (dist/apk-info.env)
-#
-# Environment: GITHUB_REPOSITORY, GITHUB_SHA (GITHUB_SERVER_URL optional)
 set -euo pipefail
-
-OUT=dist
-# shellcheck disable=SC1091
-source "$OUT/apk-info.env"
-: "${GITHUB_REPOSITORY:?}" "${GITHUB_SHA:?}"
-: "${TAG:?}" "${VERSION_NAME:?}" "${VERSION_CODE:?}" "${APP_ID:?}" "${REL_NAME:?}" "${DBG_NAME:?}"
-: "${SIZE:?}" "${DBG_SIZE:?}" "${SHA256:?}" "${UPDATE:?}"
-
+source dist/apk-info.env
 REPO_URL="${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY}"
-DL="${REPO_URL}/releases/download/${TAG}"
-
-# The lines below "## v<version> ..." in CHANGELOG.md, up to the next "## " heading.
-WHATS_NEW=""
-if [ -f CHANGELOG.md ]; then
-  WHATS_NEW=$(awk -v tag="$TAG" '/^## / { on = ($2 == tag); next } on' CHANGELOG.md | sed '/./,$!d')
-fi
-
-android_version() { # API level -> Android version
-  case "$1" in
-    21) echo 5.0 ;; 22) echo 5.1 ;; 23) echo 6.0 ;; 24) echo 7.0 ;; 25) echo 7.1 ;;
-    26) echo 8.0 ;; 27) echo 8.1 ;; 28) echo 9 ;; 29) echo 10 ;; 30) echo 11 ;;
-    31 | 32) echo 12 ;; 33) echo 13 ;; 34) echo 14 ;; 35) echo 15 ;; 36) echo 16 ;;
-    *) echo "" ;;
-  esac
-}
-ANDROID="minSdk ${MIN_SDK:-?} · targetSdk ${TARGET_SDK:-?}"
-MIN_ANDROID=$(android_version "${MIN_SDK:-}")
-[ -z "$MIN_ANDROID" ] || ANDROID="Android ${MIN_ANDROID} বা তার পরের ভার্সন (${ANDROID})"
-
+DL="$REPO_URL/releases/download/$TAG"
+WHATS_NEW=$(awk -v tag="## $TAG" '$0 ~ tag { on=1; next } /^## / { if (on) exit } on' CHANGELOG.md)
 {
-  echo "## 📚 HSC গাইড — ${TAG}"
+  echo "## 📚 PDF Library — $TAG"
   echo
-  echo "একাদশ-দ্বাদশ (HSC 26) শিক্ষার্থীদের জন্য সম্পূর্ণ গাইড, মূল বই, টেস্ট পেপার ও অফলাইন PDF রিডার।"
+  echo "HSC শিক্ষার্থীদের জন্য বিষয়ভিত্তিক বই ও গাইড, অনলাইন/অফলাইন PDF এবং নোটস অ্যাপ।"
   echo
-
-  if [ -n "$WHATS_NEW" ]; then
-    echo "### 🆕 এই ভার্সনে নতুন"
-    echo
-    echo "$WHATS_NEW"
-    echo
-  fi
-
-  cat <<EOF
-### ⬇️ ডাউনলোড
-
-| APK | ফাইল | সাইজ | ব্যবহার |
-| --- | --- | --- | --- |
-| **Release (সাইন করা)** | [\`${REL_NAME}\`](${DL}/${REL_NAME}) | ${SIZE} | সাধারণ ব্যবহারের জন্য — **এটাই ইনস্টল করুন** |
-| **Debug** | [\`${DBG_NAME}\`](${DL}/${DBG_NAME}) | ${DBG_SIZE} | টেস্টিং / ডেভেলপারের জন্য |
-
-### 📲 ইনস্টল করার নিয়ম
-
-1. উপরের **Release** APK ফাইলটি ডাউনলোড করুন।
-2. ফাইলটিতে ট্যাপ করুন — "Unknown sources / অজানা উৎস" অনুমতি চাইলে **Allow** দিন।
-3. **Install** চাপুন, তারপর **Open**।
-
-EOF
-
-  case "$UPDATE" in
-    ok)
-      echo "> 🔄 **আপডেট:** ${PREV_TAG}-এর Release APK ইনস্টল করা থাকলে আনইনস্টল করার দরকার নেই — তার উপরেই এই APK ইনস্টল করুন। (Debug APK ইনস্টল করা থাকলে আগে সেটি আনইনস্টল করুন — Debug ও Release-এর সিগনেচার আলাদা।)"
-      echo
-      ;;
-    key-changed | downgrade)
-      echo "> ⚠️ **আপডেট:** এই ভার্সন ${PREV_TAG}-এর উপর সরাসরি ইনস্টল হবে না — আগে ${PREV_TAG} আনইনস্টল করুন। আনইনস্টল করলে অ্যাপের ডাটা মুছে যায়, তাই আগে ⚙ → \"ডাটা .json ডাউনলোড\" দিয়ে ব্যাকআপ নিয়ে রাখুন।"
-      echo
-      ;;
-  esac
-
-  cat <<'EOF'
-### ✨ ফিচার
-
-- ৭টি বিষয়: বাংলা, ইংরেজি, আইসিটি, পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান, উচ্চতর গণিত
-- ১ম ও ২য় পত্রের আলাদা ট্যাব, প্রতিটি বিষয়ে ৩টি সেকশন: Compact Series · মূল বই · Test Paper
-- অধ্যায়ভিত্তিক চিপ, প্রতিটি থেকে আলাদা PDF তালিকা
-- সার্চ + **সব / বাকি / সম্পন্ন** ফিল্টার, লাইভ ডাউনলোড শতাংশ (বাংলা সংখ্যায়)
-- Google Drive লিংক অটো-কনভার্ট করে সরাসরি ডাউনলোড, অফলাইনে সংরক্ষণ
-- অফলাইন PDF রিডার: ২ আঙুলে পিঞ্চ-জুম (১×–৪×), পেজ নম্বর দিয়ে সরাসরি জাম্প
-- অনলাইন প্রিভিউ: ডাউনলোডের আগেই Drive PDF অ্যাপের ভেতরে দেখা
-- অফলাইন লাইব্রেরি: সব ডাউনলোড এক জায়গায়, থাম্বনেইল ও পাথসহ
-- অ্যাডমিন প্যানেল (SHA-256 পাসওয়ার্ড): PDF যোগ/এডিট/ডিলিট, নতুন অধ্যায়, স্মার্ট লিংক ও টাইটেল ম্যাপিং
-- JSON এক্সপোর্ট / ইমপোর্ট দিয়ে পুরো লাইব্রেরি ব্যাকআপ ও শেয়ার
-- ব্যক্তিগত নোটস, পুরোনো ডাটার অটো-মাইগ্রেশন, ভাঙা ডাটাতেও ক্র্যাশ-মুক্ত
-- হালকা অ্যাপ: শুধু **INTERNET** পারমিশন, বাংলা সংখ্যা ও টাইপোগ্রাফি
-
-EOF
-
-  cat <<EOF
-### 🔐 APK তথ্য
-
-| | |
-| --- | --- |
-| Version | ${VERSION_NAME} (versionCode ${VERSION_CODE}) |
-| Package | \`${APP_ID}\` |
-| Android | ${ANDROID} |
-| SHA-256 (\`${REL_NAME}\`) | \`${SHA256}\` |
-EOF
-  if [ -n "${CERT:-}" ]; then
-    echo "| সাইনিং সার্টিফিকেট SHA-256 | \`${CERT}\` |"
-  fi
-  echo "| Build | GitHub Actions · commit [\`${GITHUB_SHA:0:7}\`](${REPO_URL}/commit/${GITHUB_SHA}) |"
+  echo "### 🆕 এই রিলিজে"
   echo
-  echo "---"
-  if [ -n "${PREV_TAG:-}" ]; then
-    echo "**Full Changelog**: ${REPO_URL}/compare/${PREV_TAG}...${TAG}"
-  else
-    echo "**Full Changelog**: ${REPO_URL}/commits/${TAG}"
-  fi
-} >"$OUT/release-notes.md"
-
-echo "Wrote $OUT/release-notes.md ($(wc -l <"$OUT/release-notes.md") lines)"
-if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
-  {
-    echo "<details><summary>📝 Release notes (${TAG})</summary>"
-    echo
-    cat "$OUT/release-notes.md"
-    echo
-    echo "</details>"
-  } >>"$GITHUB_STEP_SUMMARY"
-fi
+  if [ -n "$WHATS_NEW" ]; then echo "$WHATS_NEW"; else echo "PDF Library v-08.zip থেকে v8.0.0 হিসেবে তৈরি করা হয়েছে।"; fi
+  echo
+  echo "### ⬇️ ডাউনলোড"
+  echo
+  echo "- [**Signed release APK — সাধারণ ব্যবহারের জন্য**]($DL/$REL_NAME) · $SIZE"
+  echo "- [Debug APK — টেস্টিংয়ের জন্য]($DL/$DBG_NAME) · $DBG_SIZE"
+  echo
+  echo "### 🔐 APK তথ্য"
+  echo
+  echo "| | |"
+  echo "| --- | --- |"
+  echo "| Version | $VERSION_NAME (versionCode $VERSION_CODE) |"
+  echo "| Package | \`$APP_ID\` |"
+  echo "| Android | Android 7.0+ (API $MIN_SDK), target API $TARGET_SDK |"
+  echo "| SHA-256 | \`$SHA256\` |"
+  echo "| Signing certificate SHA-256 | \`$CERT\` |"
+  echo "| Build | GitHub Actions · commit [\`${GITHUB_SHA:0:7}\`]($REPO_URL/commit/$GITHUB_SHA) |"
+  echo
+  echo "> ⚠️ v8.0.0 একটি নতুন PDF Library signing key দিয়ে সাইন করা। v7.0.0 পুরোনো key-তে সাইন করা থাকলে Android সরাসরি update হতে দেবে না—পুরোনো অ্যাপ uninstall করে v8.0.0 install করুন। আগে ডাটা backup নিন। ভবিষ্যৎ v8+ update একই নতুন key দিয়ে sign হবে।"
+  echo
+  echo "### ✨ প্রধান ফিচার"
+  echo
+  cat <<'FEATURES'
+- **HSC ও গাইড লাইব্রেরি** — HSC QB, ACS Compact, বিজ্ঞান বিভাগের বই, পাঞ্জেরী, রয়েল, Parallel Text, লেকচার ও ACS Cycle-এর মতো বিভাগ/ক্যাটাগরি।
+- **বিষয়ভিত্তিক কনটেন্ট** — বাংলা, ইংরেজি, ICT, পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান ও উচ্চতর গণিত; প্রথম ও দ্বিতীয় পত্র আলাদা করে সাজানো।
+- **PDF ডাউনলোড ও অফলাইনে পড়া** — ব্যাকগ্রাউন্ড ডাউনলোড, অগ্রগতি/নোটিফিকেশন, ডাউনলোড বাতিল এবং অফলাইন লাইব্রেরি।
+- **অনলাইন ও অফলাইন PDF রিডার** — ডাউনলোডের আগে অনলাইন প্রিভিউ, অফলাইনে পড়া এবং জুম কন্ট্রোল।
+- **বুকমার্ক ও পড়ার অবস্থা** — গুরুত্বপূর্ণ PDF পিন/বুকমার্ক, সম্পন্ন বা বাকি হিসেবে চিহ্নিত করা।
+- **ব্যক্তিগত নোটস** — বিষয়ভিত্তিক নোট সংরক্ষণ।
+- **অ্যাডমিন টুলস** — PDF যোগ/এডিট/মুছুন, লিংক ও শিরোনাম ম্যাপিং এবং কনটেন্ট ব্যবস্থাপনা।
+- **থিম ও বড় স্ক্রিন** — লাইট/ডার্ক/সিস্টেম থিম এবং ট্যাবলেটের জন্য অভিযোজিত লেআউট।
+FEATURES
+  echo
+  echo "### 📲 ইনস্টল"
+  echo
+  echo "Release APK ডাউনলোড করে Android-এ ইনস্টল করুন। Unknown apps অনুমতি চাইলে ইনস্টলারের জন্য Allow দিন।"
+} > dist/release-notes.md

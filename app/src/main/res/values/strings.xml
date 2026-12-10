@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PDF Library</string>
+    <string name="app_footer_copyright">© 2026 HSC 26 · Hasib Bro</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">হোম</string>
+    <string name="nav_offline">অফলাইন</string>
+    <string name="nav_notes">নোটস</string>
+    <string name="nav_settings">সেটিংস</string>
+
+    <!-- Main Page (Categories) -->
+    <string name="home_header_title">এইচএসসি</string>
+    <string name="home_header_subtitle">শ্রেণি নির্বাচন করুন</string>
+    <string name="cat_tag_hsc">HSC</string>
+    <string name="cat_tag_guide">HSC_GUIDE</string>
+    <string name="cat_subtitle_hsc">উচ্চ মাধ্যমিক</string>
+    <string name="cat_hsc_qb_2027">HSC QB 2027</string>
+    <string name="cat_acs_compact_2027">ACS Compact 2027</string>
+    <string name="cat_science_books">বিজ্ঞান বিভাগের বই</string>
+    <string name="cat_panjeree_2027">পাঞ্জেরী গাইড ২০২৭</string>
+    <string name="cat_royal_2027">রয়েল গাইড ২০২৭</string>
+    <string name="cat_parallel_text_2027">Parallel Text 2027</string>
+    <string name="cat_lecture_2027">লেকচার গাইড ২০২৭</string>
+    <string name="cat_science_group_guide">বিজ্ঞান Group গাইড</string>
+    <string name="cat_acs_cycle_2027">ACS Cycle 2027</string>
+
+    <!-- Category Subjects Page -->
+    <string name="home_subtitle">পছন্দের বিষয়ে ক্লিক করুন</string>
+    <string name="home_stats_format">অফলাইন: %1$sটি · সম্পন্ন: %2$sটি</string>
+    <string name="paper_first">প্রথম পত্র</string>
+    <string name="paper_second">দ্বিতীয় পত্র</string>
+    <string name="paper_single">প্রথম পত্র</string>
+    <string name="subject_card_open_hint">বই ও গাইড দেখুন</string>
+    <string name="subject_pdf_count_format">%1$s পিডিএফ</string>
+    <string name="admin_badge">Admin</string>
+
+    <!-- Subject Names (13 items) -->
+    <string name="sub_bangla_1">বাংলা ১ম পত্র</string>
+    <string name="sub_bangla_2">বাংলা ২য় পত্র</string>
+    <string name="sub_english_1">ইংরেজি ১ম পত্র</string>
+    <string name="sub_english_2">ইংরেজি ২য় পত্র</string>
+    <string name="sub_ict">আইসিটি</string>
+    <string name="sub_physics_1">পদার্থবিজ্ঞান ১ম পত্র</string>
+    <string name="sub_physics_2">পদার্থবিজ্ঞান ২য় পত্র</string>
+    <string name="sub_chemistry_1">রসায়ন ১ম পত্র</string>
+    <string name="sub_chemistry_2">রসায়ন ২য় পত্র</string>
+    <string name="sub_biology_1">জীববিজ্ঞান ১ম পত্র</string>
+    <string name="sub_biology_2">জীববিজ্ঞান ২য় পত্র</string>
+    <string name="sub_math_1">উচ্চতর গণিত ১ম পত্র</string>
+    <string name="sub_math_2">উচ্চতর গণিত ২য় পত্র</string>
+
+    <!-- Subject Detail / PDF Cards -->
+    <string name="cd_back">পিছনে</string>
+    <string name="cd_more">আরও</string>
+    <string name="cd_download">ডাউনলোড</string>
+    <string name="cd_downloaded">ডাউনলোড করা আছে</string>
+    <string name="cd_bookmark">বুকমার্ক</string>
+    <string name="cd_pdf_thumb">পিডিএফ কভার</string>
+    <string name="pdf_count_format">%1$s টি পিডিএফ</string>
+    <string name="btn_read_pdf">পড়ুন</string>
+    <string name="btn_downloading_pdf">ডাউনলোড হচ্ছে (%1$s%%)</string>
+    <string name="btn_notes">নোটস</string>
+    <string name="empty_pdf_list">এই বিষয়ে এখনো কোনো পিডিএফ যোগ করা হয়নি।</string>
+    <string name="link_not_set">লিংক সেট করা নেই</string>
+    <string name="online_pdf_label">অনলাইন পিডিএফ</string>
+    <string name="file_size_mb">%1$s MB</string>
+    <string name="offline_pages_suffix"> • %1$s পৃষ্ঠা</string>
+    <string name="percent_format">%1$s%%</string>
+    <string name="percent_unknown">…</string>
+
+    <!-- Download Bottom Sheet & Notification -->
+    <string name="download_saving_subtitle">আপনার ডিভাইসে সেভ হচ্ছে…</string>
+    <string name="download_progress_mb">%1$s MB / %2$s MB</string>
+    <string name="download_progress_unknown_mb">%1$s MB ডাউনলোড হচ্ছে…</string>
+    <string name="download_cancel_btn">বাতিল করুন</string>
+    <string name="notif_channel_downloads">পিডিএফ ডাউনলোড</string>
+    <string name="notif_channel_downloads_desc">ব্যাকগ্রাউন্ডে পিডিএফ ডাউনলোডের অগ্রগতি দেখায়</string>
+    <string name="notif_downloading_title">পিডিএফ ডাউনলোড হচ্ছে</string>
+    <string name="notif_download_complete_title">ডাউনলোড সম্পন্ন ✓</string>
+    <string name="notif_download_failed_title">ডাউনলোড ব্যর্থ</string>
+    <string name="notif_download_complete_body">অফলাইনে পড়তে ট্যাপ করুন</string>
+
+    <!-- Admin Tools -->
+    <string name="tool_add_pdf">＋ PDF যোগ করুন</string>
+    <string name="tool_smart_links">স্মার্ট লিংক ম্যাপিং</string>
+    <string name="tool_title_mapping">টাইটেল ম্যাপিং</string>
+    <string name="locked_suffix">%1$s 🔒</string>
+
+    <!-- PDF Card Menu -->
+    <string name="menu_open_online">অনলাইনে প্রিভিউ দেখুন</string>
+    <string name="menu_mark_remaining">বাকি হিসেবে চিহ্নিত করুন</string>
+    <string name="menu_mark_done">সম্পন্ন হিসেবে চিহ্নিত করুন</string>
+    <string name="menu_fav_remove">বুকমার্ক থেকে সরান</string>
+    <string name="menu_fav_add">বুকমার্ক করুন</string>
+    <string name="menu_delete_offline">অফলাইন ফাইল মুছুন</string>
+    <string name="menu_edit_pdf">টাইটেল / লিংক এডিট 🔒</string>
+    <string name="menu_delete_from_list">তালিকা থেকে মুছুন 🔒</string>
+
+    <!-- Offline Tab -->
+    <string name="offline_title">অফলাইন PDF</string>
+    <string name="offline_empty_title">কোনো অফলাইন PDF নেই</string>
+    <string name="offline_empty_desc">ইন্টারনেট ছাড়াই পড়তে যেকোনো PDF-এর "পড়ুন" বাটনে ট্যাপ করে ডাউনলোড করুন।</string>
+    <string name="offline_storage_summary">%1$sটি ফাইল • %2$s MB ব্যবহৃত</string>
+    <string name="search_offline_hint">অফলাইন PDF খুঁজুন…</string>
+    <string name="offline_page_label">পৃষ্ঠা %1$s</string>
+    <string name="offline_page_unknown">অফলাইন</string>
+    <string name="cd_pin">পিন করুন</string>
+    <string name="confirm_delete_offline">অফলাইন থেকে “%1$s” মুছে ফেলবেন?</string>
+
+    <!-- Notes Tab -->
+    <string name="notes_title">ব্যক্তিগত নোটস</string>
+    <string name="notes_subtitle">গুরুত্বপূর্ণ সূত্র, টপিক বা মনে রাখার তথ্য লিখুন</string>
+    <string name="notes_empty_preview">এখনো কোনো নোট লেখা হয়নি — ট্যাপ করে লিখুন</string>
+    <string name="notes_dialog_title">%1$s - ব্যক্তিগত নোটস</string>
+    <string name="notes_hint">গুরুত্বপূর্ণ সূত্র, টপিক বা নোট লিখুন…</string>
+    <string name="notes_saved">নোট সংরক্ষণ করা হয়েছে</string>
+
+    <!-- Settings Tab -->
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_appearance">থিম ও প্রদর্শন</string>
+    <string name="settings_theme_label">অ্যাপ থিম</string>
+    <string name="theme_system">সিস্টেম ডিফল্ট</string>
+    <string name="theme_light">লাইট মোড</string>
+    <string name="theme_dark">ডার্ক মোড</string>
+    <string name="settings_admin_section">অ্যাডমিন ও ডাটা ব্যাকআপ</string>
+    <string name="settings_admin_title">Admin মোড</string>
+    <string name="settings_admin_on">চালু আছে (ট্যাপ করে বন্ধ করুন)</string>
+    <string name="settings_admin_off">বন্ধ আছে (লিংক/পিডিএফ এডিটের জন্য)</string>
+    <string name="settings_export_json">ডাটা .json ডাউনলোড</string>
+    <string name="settings_export_desc">আপনার সব লিংক, নোট ও প্রগ্রেস সংরক্ষণ করুন</string>
+    <string name="settings_import_json">ডাটা .json ইমপোর্ট</string>
+    <string name="settings_import_desc">আগে সেভ করা ব্যাকআপ ফাইল লোড করুন</string>
+    <string name="settings_storage_section">স্টোরেজ ও ক্যাশ</string>
+    <string name="settings_clear_cache">থাম্বনেইল ক্যাশ পরিষ্কার করুন</string>
+    <string name="settings_clear_cache_desc">শুধুমাত্র ক্যাশ ছবি মুছবে, ডাউনলোড করা PDF নয়</string>
+    <string name="settings_cache_cleared">থাম্বনেইল ক্যাশ পরিষ্কার হয়েছে</string>
+    <string name="settings_about_title">PDF Library সম্পর্কে</string>
+    <string name="settings_version_format">ভার্সন %1$s</string>
+
+    <!-- Dialogs & Prompts -->
+    <string name="dialog_save">সেভ</string>
+    <string name="dialog_cancel">বাতিল</string>
+    <string name="dialog_yes">হ্যাঁ</string>
+    <string name="dialog_no">না</string>
+    <string name="dialog_close">বন্ধ করুন</string>
+    <string name="admin_login_title">অ্যাডমিন লগইন</string>
+    <string name="admin_login_subtitle">বাটন ও লিংক পরিবর্তন ও যোগ করার জন্য লগইন করুন</string>
+    <string name="admin_email_hint">আপনার gmail দেন</string>
+    <string name="admin_password_hint">পাসওয়ার্ড দিন</string>
+    <string name="admin_login_btn">লগইন</string>
+    <string name="admin_wrong_password">ভুল Gmail বা পাসওয়ার্ড</string>
+    <string name="admin_enabled">Admin মোড চালু হয়েছে</string>
+    <string name="admin_disabled">Admin মোড বন্ধ করা হয়েছে</string>
+    <string name="confirm_delete_all_pdfs">এই বিষয়ের সব (%1$sটি) PDF মুছে ফেলবেন?</string>
+    <string name="confirm_delete_single">তালিকা থেকে এই PDF মুছে ফেলবেন?</string>
+    <string name="dialog_new_pdf">নতুন PDF</string>
+    <string name="dialog_edit_pdf">PDF এডিট</string>
+    <string name="hint_pdf_title">টাইটেল (Drive লিংক দিলে অটো বসবে)</string>
+    <string name="hint_pdf_link">Google Drive / PDF লিংক</string>
+    <string name="helper_drive_auto">Google Drive লিংক দিলে টাইটেল ও ১ম পৃষ্ঠার থাম্বনেইল অটো যুক্ত হবে</string>
+    <string name="helper_drive_fetching">Google Drive থেকে টাইটেল ও কভার আনা হচ্ছে…</string>
+    <string name="helper_drive_fetched">টাইটেল ও ১ম পৃষ্ঠার কভার যুক্ত হয়েছে ✓</string>
+    <string name="fetching_drive_title">তথ্য আনা হচ্ছে…</string>
+    <string name="toast_enter_title">টাইটেল অথবা Google Drive লিংক লিখুন</string>
+    <string name="dialog_smart_link_mapping">স্মার্ট লিংক ম্যাপিং</string>
+    <string name="hint_smart_link_mapping">01#https://drive.google.com/...\n02#https://...</string>
+    <string name="dialog_title_mapping">টাইটেল ম্যাপিং</string>
+    <string name="hint_title_mapping">পিডিএফ ১\nপিডিএফ ২</string>
+    <string name="default_pdf_name">পিডিএফ %1$s</string>
+    <string name="btn_delete_all">সব মুছুন</string>
+
+    <!-- Toasts / Messages -->
+    <string name="toast_download_started">ডাউনলোড শুরু হয়েছে</string>
+    <string name="toast_download_cancelled">ডাউনলোড বাতিল করা হয়েছে</string>
+    <string name="toast_download_success">ডাউনলোড সম্পন্ন ✓</string>
+    <string name="toast_download_failed">ডাউনলোড ব্যর্থ। ইন্টারনেট ও লিংক পাবলিক কিনা দেখুন</string>
+    <string name="toast_no_internet">ইন্টারনেট সংযোগ নেই। সংযোগ পরীক্ষা করুন।</string>
+    <string name="toast_json_exported">JSON ডাউনলোড হয়েছে</string>
+    <string name="toast_json_export_failed">সেভ করা যায়নি</string>
+    <string name="toast_json_imported">ইমপোর্ট সফল হয়েছে</string>
+    <string name="toast_json_import_failed">ভুল JSON ফাইল</string>
+
+    <!-- PDF Viewers -->
+    <string name="pdf_page_indicator">পৃষ্ঠা %1$s / %2$s</string>
+    <string name="pdf_jump_hint">পৃষ্ঠা নং (১–%1$s)</string>
+    <string name="pdf_jump_go">যাও</string>
+    <string name="pdf_jump_invalid">১ থেকে %1$s এর মধ্যে সংখ্যা লিখুন</string>
+    <string name="pdf_open_error">PDF খোলা যায়নি। ফাইলটি নষ্ট হতে পারে—মুছে আবার ডাউনলোড করুন।</string>
+    <string name="pdf_night_mode">নাইট রিডিং মোড</string>
+    <string name="pdf_reset_zoom">জুম রিসেট (%1$d%%)</string>
+    <string name="online_pdf_error">পিডিএফ লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</string>
+    <string name="online_pdf_retry">আবার চেষ্টা করুন</string>
+    <string name="online_pdf_refresh">রিফ্রেশ</string>
+    <string name="online_pdf_open_browser">ব্রাউজারে খুলুন</string>
+
+    <!-- Card Edit & Add (3D Pen Manager) -->
+    <string name="cd_edit_cards">কার্ড এডিট ও নতুন কার্ড তৈরি</string>
+    <string name="cd_delete_card">কার্ড মুছুন</string>
+    <string name="cd_edit_single_card">কার্ডের নাম এডিট করুন</string>
+    <string name="manage_categories_title">মেইন পেজ কার্ড এডিট</string>
+    <string name="manage_subjects_title">বিষয় কার্ড এডিট (%1$s)</string>
+    <string name="btn_add_new_card">＋ নতুন কার্ড তৈরি করুন</string>
+    <string name="dialog_add_category">নতুন মেইন কার্ড তৈরি</string>
+    <string name="dialog_edit_category">মেইন কার্ড এডিট</string>
+    <string name="dialog_add_subject">নতুন বিষয় কার্ড তৈরি</string>
+    <string name="dialog_edit_subject">বিষয় কার্ড এডিট</string>
+    <string name="hint_card_tag">উপরের ট্যাগ (যেমন: HSC / HSC_GUIDE)</string>
+    <string name="hint_card_title">কার্ডের নাম / টাইটেল</string>
+    <string name="hint_card_subtitle">সাবটাইটেল (যেমন: উচ্চ মাধ্যমিক)</string>
+    <string name="hint_subject_title">বিষয়ের নাম</string>
+    <string name="hint_subject_subtitle">পত্র / সাবটাইটেল (যেমন: প্রথম পত্র)</string>
+    <string name="toast_enter_card_title">অনুগ্রহ করে কার্ডের নাম লিখুন</string>
+    <string name="toast_card_added">নতুন কার্ড যোগ হয়েছে ✓</string>
+    <string name="toast_card_updated">কার্ড আপডেট হয়েছে ✓</string>
+    <string name="toast_card_deleted">কার্ড মুছে ফেলা হয়েছে</string>
+    <string name="confirm_delete_card">“%1$s” কার্ডটি মুছে ফেলবেন? এর ভেতরের ডাটাও মুছে যাবে।</string>
+    <string name="cannot_delete_last_category">অন্তত একটি কার্ড রাখতে হবে</string>
+    <string name="admin_unlock_hint_once">একবার পাসওয়ার্ড দিলে সেভ থাকবে</string>
+</resources>

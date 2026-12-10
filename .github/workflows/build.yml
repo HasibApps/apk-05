@@ -3,12 +3,10 @@ name: Build & Release APK
 on:
   push:
     branches: [ main, master, "arena/**" ]
-    # Documentation-only commits must not rebuild/re-publish the APK: every
-    # build produces a slightly different APK (and SHA-256), and the README
-    # documents the hash of the published artifact.
     paths-ignore:
       - "**.md"
       - "docs/**"
+      - "PDF Library v-*.zip"
   pull_request:
     branches: [ main, master ]
   workflow_dispatch:
@@ -22,17 +20,52 @@ permissions:
   contents: write
 
 concurrency:
-  group: build-apk-${{ github.ref }}
+  group: build-pdf-library-${{ github.ref }}
   cancel-in-progress: true
 
 env:
   GRADLE_OPTS: "-Dorg.gradle.daemon=false"
 
 jobs:
-  build:
-    name: Build APK (v6.0.0)
+  signing-preflight:
+    name: Check signing setup
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    outputs:
+      ready: ${{ steps.check.outputs.ready }}
+    steps:
+      - name: Check required secrets and certificate fingerprint
+        id: check
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          KEYSTORE_BASE64: ${{ secrets.PDF_LIBRARY_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.PDF_LIBRARY_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.PDF_LIBRARY_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.PDF_LIBRARY_KEY_ALIAS }}
+          CERT_SHA256: ${{ vars.PDF_LIBRARY_CERT_SHA256 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD" ] && \
+             [ -n "$KEY_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && \
+             [[ "$CERT_SHA256" =~ ^[0-9a-fA-F]{64}$ ]]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            {
+              echo "### ⏸️ Signing setup needed"
+              echo
+              echo "Add the four PDF_LIBRARY_* signing secrets and the PDF_LIBRARY_CERT_SHA256 Actions variable before building a signed release. See README.md."
+            } >> "$GITHUB_STEP_SUMMARY"
+            if [ "$EVENT_NAME" = workflow_dispatch ]; then
+              echo "::error title=Signing setup required::Configure PDF Library signing secrets and PDF_LIBRARY_CERT_SHA256 first."
+              exit 1
+            fi
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: signing-preflight
+    if: needs.signing-preflight.outputs.ready == 'true'
+    name: Build PDF Library v8.0.0
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
 
     steps:
       - name: Checkout repository
@@ -47,94 +80,82 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v5
 
-      - name: Grant execute permission for gradlew
-        run: chmod +x ./gradlew
-
-      # AGP 8.7.3 / compileSdk 35: রানার ইমেজে সাধারণত আগে থেকেই থাকে,
-      # না থাকলে Gradle নিজেই SDK প্যাকেজ নামিয়ে নেয়।
       - name: Install Android SDK packages
         run: |
           SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
           [ -x "$SDKMANAGER" ] || SDKMANAGER=$(command -v sdkmanager || true)
           if [ -n "$SDKMANAGER" ] && [ -x "$SDKMANAGER" ]; then
-            yes | "$SDKMANAGER" --install "platforms;android-35" "build-tools;35.0.0" \
-              || echo "::warning title=SDK install::sdkmanager could not install the extra packages, Gradle will fetch them itself."
+            yes | "$SDKMANAGER" --licenses >/dev/null || true
+            yes | "$SDKMANAGER" --install "platforms;android-36" "build-tools;36.0.0"
           else
-            echo "::warning title=SDK install::sdkmanager not found, relying on Gradle's automatic SDK download."
+            echo "::error::sdkmanager was not found on the GitHub runner"
+            exit 1
           fi
 
-      # Release APK-টি repo-তে কমিট করা signing/hscguide-release.p12 কী দিয়ে
-      # সাইন হয় — v1.0.0 থেকে v6.0.0 পর্যন্ত সব রিলিজে একই সার্টিফিকেট।
+      - name: Prepare PDF Library signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.PDF_LIBRARY_KEYSTORE_BASE64 }}
+          SIGNING_STORE_PASSWORD: ${{ secrets.PDF_LIBRARY_STORE_PASSWORD }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.PDF_LIBRARY_KEY_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.PDF_LIBRARY_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$SIGNING_STORE_PASSWORD" ] || \
+             [ -z "$SIGNING_KEY_PASSWORD" ] || [ -z "$SIGNING_KEY_ALIAS" ]; then
+            echo "::error title=Signing secrets missing::Add PDF_LIBRARY_KEYSTORE_BASE64, PDF_LIBRARY_STORE_PASSWORD, PDF_LIBRARY_KEY_PASSWORD, and PDF_LIBRARY_KEY_ALIAS under Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+          mkdir -p signing
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > signing/pdf-library-release.p12
+          test -s signing/pdf-library-release.p12
+          chmod 600 signing/pdf-library-release.p12
+
       - name: Build debug + signed release APK
+        env:
+          SIGNING_STORE_FILE: signing/pdf-library-release.p12
+          SIGNING_STORE_PASSWORD: ${{ secrets.PDF_LIBRARY_STORE_PASSWORD }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.PDF_LIBRARY_KEY_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.PDF_LIBRARY_KEY_ALIAS }}
         run: |
           set -o pipefail
-          ./gradlew assembleDebug assembleRelease --no-daemon --stacktrace 2>&1 | tee /tmp/gradle-build.log
+          chmod +x ./gradlew
+          ./gradlew clean assembleDebug assembleRelease --no-daemon --stacktrace 2>&1 | tee /tmp/gradle-build.log
 
-      # বিল্ড ফেল করলে Gradle-এর আসল এররটি annotation হিসেবে দেখানো হয়
-      # (job summary + চেক-রানের annotation, দুটোই API থেকে পড়া যায়)।
       - name: Diagnose build failure
         if: failure()
         run: |
           {
             echo "### ❌ Gradle build failed"
             echo '```'
-            grep -n -E "^e: |error:|FAILURE:|What went wrong|Caused by|> Task .* FAILED|Execution failed|^BUILD" /tmp/gradle-build.log 2>/dev/null | head -40
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
-          MSG=$(grep -E "^e: |error:|FAILURE:|What went wrong|Caused by|> Task .* FAILED|Execution failed|^BUILD" /tmp/gradle-build.log 2>/dev/null | head -25 | tr '\n' '¦')
-          echo "::error title=Gradle diagnostics::${MSG:0:6000}"
-
-      - name: Show build output
-        if: always()
-        run: |
-          {
-            echo "### 🛠 Gradle tasks"
-            echo '```'
-            grep -E "^> Task |^BUILD |^FAILURE|error: |^e: " /tmp/gradle-build.log 2>/dev/null | tail -40 || echo "(no log)"
-            echo '```'
-            echo "### 📁 APK outputs"
-            echo '```'
-            find app/build/outputs -type f 2>/dev/null | head -30 || echo "(app/build/outputs missing)"
+            grep -n -E "^e: |error:|FAILURE:|What went wrong|Caused by|> Task .* FAILED|Execution failed|^BUILD" /tmp/gradle-build.log 2>/dev/null | head -50
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      # Reads the version out of the built APK, fails the job if the release APK
-      # is not correctly signed, compares it with the previous release (same key
-      # + higher versionCode = installs over it without uninstalling) and copies
-      # both APKs to dist/ under their release names.
-      - name: Verify APK (signature, version, update from previous release)
+      - name: Verify signature, identity, version and update compatibility
         id: apk
         env:
-          GH_TOKEN: ${{ github.token }}
+          EXPECTED_CERT_SHA256: ${{ vars.PDF_LIBRARY_CERT_SHA256 }}
         run: bash .github/scripts/verify-apk.sh
 
-      # dist/release-notes.md = CHANGELOG.md-এর এই ভার্সনের অংশ + APK তথ্য।
       - name: Write release notes
         run: bash .github/scripts/release-notes.sh
 
-      - name: Upload release APK
+      - name: Upload signed release APK artifact
         uses: actions/upload-artifact@v7
         with:
-          name: HscGuide-release-apk
-          path: dist/HscGuide-v*-release.apk
+          name: PDFLibrary-v8.0.0-release-apk
+          path: dist/PDFLibrary-v8.0.0-release.apk
           if-no-files-found: error
           retention-days: 90
 
-      - name: Upload debug APK
+      - name: Upload debug APK artifact
         uses: actions/upload-artifact@v7
         with:
-          name: HscGuide-debug-apk
-          path: dist/HscGuide-v*-debug.apk
+          name: PDFLibrary-v8.0.0-debug-apk
+          path: dist/PDFLibrary-v8.0.0-debug.apk
           if-no-files-found: error
           retention-days: 90
 
-      # Publish a release on pushes to the main branch, or on a manual run with
-      # "publish_release" enabled. Never from pull requests.
-      #
-      # The tag is "v<versionName>" as read from the APK, and it is created at
-      # the exact commit that was built (target_commitish), so a release can be
-      # verified from a branch before that branch is merged into main.
-      # Re-running the same version later overwrites the APK assets of the tag.
       - name: Publish GitHub Release
         if: >-
           github.event_name != 'pull_request' &&
@@ -144,14 +165,14 @@ jobs:
         with:
           tag_name: ${{ steps.apk.outputs.tag }}
           target_commitish: ${{ github.sha }}
-          name: HSC Guide ${{ steps.apk.outputs.tag }}
+          name: PDF Library ${{ steps.apk.outputs.tag }}
           body_path: dist/release-notes.md
           draft: false
           prerelease: false
           fail_on_unmatched_files: true
           overwrite_files: true
           files: |
-            dist/HscGuide-${{ steps.apk.outputs.tag }}-release.apk
-            dist/HscGuide-${{ steps.apk.outputs.tag }}-debug.apk
-            dist/HscGuide-release.apk
-            dist/HscGuide-debug.apk
+            dist/PDFLibrary-v8.0.0-release.apk
+            dist/PDFLibrary-v8.0.0-debug.apk
+            dist/PDFLibrary-release.apk
+            dist/PDFLibrary-debug.apk
