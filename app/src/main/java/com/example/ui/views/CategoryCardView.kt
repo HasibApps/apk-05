@@ -19,7 +19,7 @@ import android.view.View
 import androidx.annotation.DrawableRes
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.res.ResourcesCompat
-import com.example.R
+import com.hasib.guide.R
 
 /**
  * 3D elevated jewel-tone card exclusively for Main Page categories.

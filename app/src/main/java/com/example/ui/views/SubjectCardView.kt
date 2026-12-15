@@ -19,7 +19,7 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.withTranslation
-import com.example.R
+import com.hasib.guide.R
 import com.example.data.BengaliFormatter
 
 /**

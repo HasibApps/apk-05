@@ -4,7 +4,7 @@ import android.graphics.Bitmap
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.appcompat.app.AppCompatDelegate
-import com.example.R
+import com.hasib.guide.R
 
 enum class MainTab {
     HOME,

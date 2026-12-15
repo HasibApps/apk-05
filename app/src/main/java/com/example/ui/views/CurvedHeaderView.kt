@@ -10,7 +10,7 @@ import android.graphics.Shader
 import android.util.AttributeSet
 import android.view.View
 import androidx.core.content.ContextCompat
-import com.example.R
+import com.hasib.guide.R
 
 /**
  * Purple-indigo curved top banner with subtle layered waves and dot matrix accent.

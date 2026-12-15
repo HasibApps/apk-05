@@ -12,7 +12,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.LifecycleCoroutineScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.R
+import com.hasib.guide.R
 import com.example.data.CategoryMeta
 import com.example.data.RemotePdfMeta
 import com.example.data.SubjectCardMeta

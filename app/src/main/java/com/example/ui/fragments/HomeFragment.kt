@@ -11,7 +11,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.GridLayoutManager
-import com.example.R
+import com.hasib.guide.R
 import com.example.data.CategoryMeta
 import com.example.databinding.FragmentHomeBinding
 import com.example.ui.DialogHelper

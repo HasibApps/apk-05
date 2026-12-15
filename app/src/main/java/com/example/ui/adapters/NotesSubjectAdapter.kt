@@ -6,7 +6,7 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.example.R
+import com.hasib.guide.R
 import com.example.data.SubjectCardMeta
 import com.example.databinding.ItemNoteSubjectBinding
 

@@ -12,7 +12,7 @@ import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.example.R
+import com.hasib.guide.R
 import com.example.data.BengaliFormatter
 import com.example.databinding.BottomSheetDownloadBinding
 import com.example.ui.MainViewModel

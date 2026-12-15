@@ -11,7 +11,7 @@ import androidx.core.widget.ImageViewCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.example.R
+import com.hasib.guide.R
 import com.example.data.BengaliFormatter
 import com.example.data.DownloadProgressInfo
 import com.example.data.PdfItem

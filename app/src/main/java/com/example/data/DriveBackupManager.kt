@@ -3,7 +3,7 @@ package com.example.data
 import android.accounts.Account
 import android.content.Context
 import android.content.Intent
-import com.example.R
+import com.hasib.guide.R
 import com.google.android.gms.auth.GoogleAuthUtil
 import com.google.android.gms.auth.UserRecoverableAuthException
 import kotlinx.coroutines.Dispatchers

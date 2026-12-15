@@ -18,7 +18,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.R
+import com.hasib.guide.R
 import com.example.data.BengaliFormatter
 import com.example.data.PdfItem
 import com.example.databinding.FragmentSubjectDetailBinding

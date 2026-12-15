@@ -13,7 +13,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import com.example.HscGuideApp
 import com.example.MainActivity
-import com.example.R
+import com.hasib.guide.R
 import com.example.data.BengaliFormatter
 import com.example.data.DownloadProgressInfo
 import kotlinx.coroutines.CoroutineScope

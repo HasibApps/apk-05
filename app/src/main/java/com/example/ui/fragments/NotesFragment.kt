@@ -10,7 +10,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.R
+import com.hasib.guide.R
 import com.example.databinding.FragmentNotesBinding
 import com.example.ui.DialogHelper
 import com.example.ui.MainViewModel

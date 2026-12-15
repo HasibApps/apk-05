@@ -5,7 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.example.HscGuideApp
-import com.example.R
+import com.hasib.guide.R
 import com.example.data.BengaliFormatter
 import com.example.data.CategoryMeta
 import com.example.data.DownloadEvent

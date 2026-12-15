@@ -9,7 +9,7 @@ import android.graphics.Shader
 import android.util.AttributeSet
 import android.view.View
 import androidx.core.content.ContextCompat
-import com.example.R
+import com.hasib.guide.R
 
 /** Decorative bottom wave footer with light/dark theme colors. */
 class WaveFooterView @JvmOverloads constructor(
