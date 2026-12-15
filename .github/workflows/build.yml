@@ -23,31 +23,46 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
       - uses: gradle/actions/setup-gradle@v4
+      - name: Install Android SDK packages
+        run: |
+          SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          if [ -x "$SDKMANAGER" ]; then
+            yes | "$SDKMANAGER" --licenses >/dev/null
+            yes | "$SDKMANAGER" --install "platforms;android-36" "build-tools;36.0.0"
+          else
+            echo "sdkmanager not found in runner SDK: $ANDROID_HOME" >&2
+            exit 1
+          fi
       - name: Build signed release APK
         run: ./gradlew --no-daemon assembleRelease
-      - name: Verify APK signature and print fingerprints
+      - name: Verify signature and print SHA-1 certificate fingerprint
         shell: bash
         run: |
           set -euo pipefail
           APK=app/build/outputs/apk/release/app-release.apk
           test -s "$APK"
-          SDK_BUILD_TOOLS="${ANDROID_HOME}/build-tools/35.0.0"
-          if [ ! -x "$SDK_BUILD_TOOLS/apksigner" ]; then
-            SDK_BUILD_TOOLS=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
-          fi
-          "$SDK_BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK"
-          echo '## Signing certificate (keytool -list -v)' >> "$GITHUB_STEP_SUMMARY"
-          keytool -list -v -keystore signing/hscguide-release.p12 -storetype PKCS12 -alias hscguide -storepass hscguide2026 >> "$GITHUB_STEP_SUMMARY"
+          SDK_BUILD_TOOLS="${ANDROID_HOME}/build-tools/36.0.0"
+          "$SDK_BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK" | tee signature.txt
+          keytool -list -v -keystore signing/hscguide-release.p12 -storetype PKCS12 -alias hscguide -storepass hscguide2026 | tee certificate.txt
           sha256sum "$APK" | tee app-release.sha256
           cp "$APK" HscGuide-v8.0.0-release.apk
+          {
+            echo '## APK verification'
+            cat signature.txt
+            echo '## Signing certificate details (keytool -list -v)'
+            cat certificate.txt
+            echo '## APK SHA-256'
+            cat app-release.sha256
+          } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: HscGuide-v8.0.0-release
           path: |
             HscGuide-v8.0.0-release.apk
             app-release.sha256
+            signature.txt
+            certificate.txt
           if-no-files-found: error
       - name: Publish GitHub Release
         if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish_release)
@@ -61,3 +76,5 @@ jobs:
           files: |
             HscGuide-v8.0.0-release.apk
             app-release.sha256
+            signature.txt
+            certificate.txt
