@@ -1,16 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_bg">#06121F</color>
-    <style name="Theme.Guide" parent="Theme.AppCompat.Light.NoActionBar">
-        <item name="colorAccent">#10B981</item>
-        <item name="android:windowBackground">#F8FAFC</item>
-        <item name="android:statusBarColor">#FFFFFF</item>
+    <style name="Theme.Guide" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/md_theme_primary</item>
+        <item name="colorOnPrimary">@color/md_theme_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/md_theme_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/md_theme_onPrimaryContainer</item>
+        <item name="colorSecondary">@color/md_theme_secondary</item>
+        <item name="colorOnSecondary">@color/md_theme_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/md_theme_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/md_theme_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/md_theme_tertiary</item>
+        <item name="colorOnTertiary">@color/md_theme_onTertiary</item>
+        <item name="android:colorBackground">@color/md_theme_background</item>
+        <item name="colorSurface">@color/md_theme_surface</item>
+        <item name="colorOnSurface">@color/md_theme_onSurface</item>
+        <item name="colorSurfaceVariant">@color/md_theme_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/md_theme_onSurfaceVariant</item>
+        <item name="colorOutline">@color/md_theme_outline</item>
+        <item name="colorError">@color/md_theme_error</item>
+        <item name="colorOnError">@color/md_theme_onError</item>
+
+        <item name="android:windowBackground">@color/md_theme_background</item>
+        <item name="android:statusBarColor">@color/md_theme_surface</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:navigationBarColor">#000000</item>
+        <item name="android:navigationBarColor">@color/md_theme_surface</item>
+        <item name="android:fontFamily">@font/hind_siliguri</item>
+        <item name="fontFamily">@font/hind_siliguri</item>
     </style>
-    <!-- অফলাইন PDF ভিউয়ার আগের মতোই গাঢ় -->
-    <style name="Theme.Guide.Dark" parent="Theme.AppCompat.NoActionBar">
-        <item name="android:windowBackground">#0B1220</item>
-        <item name="android:statusBarColor">#0B1220</item>
-        <item name="android:navigationBarColor">#0B1220</item>
+
+    <style name="Theme.Guide.PdfViewer" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/md_theme_primary</item>
+        <item name="colorSecondary">@color/md_theme_secondary</item>
+        <item name="android:windowBackground">@color/pdf_viewer_bg</item>
+        <item name="android:statusBarColor">@color/pdf_viewer_bar</item>
+        <item name="android:navigationBarColor">@color/pdf_viewer_bar</item>
+        <item name="android:fontFamily">@font/hind_siliguri</item>
+        <item name="fontFamily">@font/hind_siliguri</item>
     </style>
 </resources>

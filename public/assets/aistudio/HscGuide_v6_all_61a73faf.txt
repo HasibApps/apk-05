@@ -1,0 +1,1313 @@
+This is my Android project 'HscGuide' (Kotlin). Each file is shown as: ===== FILE: path ===== then its content.
+
+===== FILE: HscGuide/.github/workflows/build.yml =====
+name: Build APK
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.7
+      - name: Build debug APK
+        run: gradle assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HscGuide-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+
+===== END FILE =====
+
+===== FILE: HscGuide/.gitignore =====
+build/
+.gradle/
+local.properties
+*.iml
+.idea/
+
+===== END FILE =====
+
+===== FILE: HscGuide/app/build.gradle.kts =====
+plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
+android {
+    namespace = "com.hasib.guide"
+    compileSdk = 34
+    defaultConfig { applicationId = "com.hasib.guide"; minSdk = 26; targetSdk = 34; versionCode = 2; versionName = "2.0" }
+    compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+    kotlinOptions { jvmTarget = "17" }
+}
+dependencies {
+    implementation("androidx.appcompat:appcompat:1.6.1")
+    implementation("androidx.recyclerview:recyclerview:1.3.2")
+}
+
+===== END FILE =====
+
+===== FILE: HscGuide/app/src/main/AndroidManifest.xml =====
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application android:label="HSC গাইড" android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher" android:theme="@style/Theme.Guide">
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".PdfActivity" android:theme="@style/Theme.Guide.Dark" />
+        <activity android:name=".OnlinePdfActivity" android:configChanges="orientation|screenSize|keyboardHidden" />
+    </application>
+</manifest>
+
+===== END FILE =====
+
+===== FILE: HscGuide/app/src/main/java/com/hasib/guide/Defaults.kt =====
+package com.hasib.guide
+
+// রেফারেন্স app থেকে নেওয়া অধ্যায়ের তালিকা: বিষয় -> পত্র -> অধ্যায়
+val DEFAULT_CHAPTERS: Map<String, List<List<String>>> = mapOf(
+    "বাংলা" to listOf(
+        listOf("১. অপরিচিতা", "২. বিলাসী", "৩. আমার পথ", "৪. মানব কল্যাণ", "৫. মাসি-পিসি", "৬. বায়ান্নর দিনগুলো", "৭. রেইনকোট", "৮. সোনার তরী", "৯. বিদ্রোহী", "১০. প্রতিদান", "১১. তাহারেই পড়ে মনে", "১২. আঠারো বছর বয়স"),
+        listOf("১. বাংলা উচ্চারণের নিয়ম", "২. বাংলা বানানের নিয়ম", "৩. বাংলা ভাষার ব্যাকরণিক শব্দশ্রেণি", "৪. বাংলা শব্দ গঠন (উপসর্গ ও সমাস)", "৫. বাক্যতত্ত্ব", "৬. অপপ্রয়োগ ও শুদ্ধ প্রয়োগ", "৭. পারিভাষিক শব্দ ও অনুবাদ", "৮. দিনলিপি ও প্রতিবেদন", "৯. আবেদনপত্র", "১০. ভাবসম্প্রসারণ"),
+    ),
+    "ইংরেজি" to listOf(
+        listOf("Unit 1: People or Institutions Making History", "Unit 2: Dreams", "Unit 3: Lifestyle", "Unit 4: Youthful Achievers", "Unit 5: Adolescence", "Unit 6: Relationships", "Unit 7: Human Rights", "Unit 8: Peace and Conflict", "Unit 9: Tours and Travels"),
+        listOf("1. Gap filling without clues (Prepositions & Articles)", "2. Words and Phrases", "3. Completing Sentences", "4. Right form of verbs", "5. Narrative Style (Direct & Indirect Speech)", "6. Modifiers", "7. Sentence Connectors", "8. Synonym and Antonym", "9. Punctuation", "10. Formal Letter & Report Writing"),
+    ),
+    "আইসিটি" to listOf(
+        listOf("অধ্যায় ১: বিশ্ব ও বাংলাদেশ প্রেক্ষিত", "অধ্যায় ২: কমিউনিকেশন সিস্টেমস ও নেটওয়ার্কিং", "অধ্যায় ৩: সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস", "অধ্যায় ৪: ওয়েব ডিজাইন পরিচিতি এবং HTML", "অধ্যায় ৫: প্রোগ্রামিং ভাষা", "অধ্যায় ৬: ডেটাবেজ ম্যানেজমেন্ট সিস্টেম"),
+    ),
+    "পদার্থবিজ্ঞান" to listOf(
+        listOf("১. ভৌত জগৎ ও পরিমাপ", "২. ভেক্টর", "৩. গতিবিদ্যা", "৪. নিউটনীয় বলবিদ্যা", "৫. কাজ, শক্তি ও ক্ষমতা", "৬. মহাকর্ষ ও অভিকর্ষ", "৭. পদার্থের গাঠনিক ধর্ম", "৮. পর্যায়বৃত্ত গতি", "৯. তরঙ্গ", "১০. আদর্শ গ্যাস ও গ্যাসের গতি তত্ত্ব"),
+        listOf("১. তাপগতিবিদ্যা", "২. স্থির তড়িৎ", "৩. চল তড়িৎ", "৪. তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চৌম্বকত্ব", "৫. তাড়িতচৌম্বক আবেশ ও পরিবর্তী প্রবাহ", "৬. জ্যামিতিক আলোকবিজ্ঞান", "৭. ভৌত আলোকবিজ্ঞান", "৮. আধুনিক পদার্থবিজ্ঞানের সূচনা", "৯. পরমাণুর মডেল এবং নিউক্লীয় পদার্থবিজ্ঞান", "১০. সেমিকন্ডাক্টর ও ইলেকট্রনিক্স", "১১. জ্যোতির্বিজ্ঞান"),
+    ),
+    "রসায়ন" to listOf(
+        listOf("অধ্যায় ১: পরিবেশ রসায়ন", "অধ্যায় ২: গুণগত রসায়ন", "অধ্যায় ৩: মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন", "অধ্যায় ৪: রাসায়নিক পরিবর্তন", "অধ্যায় ৫: কর্মমুখী রসায়ন"),
+        listOf("অধ্যায় ১: পরিবেশ রসায়ন", "অধ্যায় ২: জৈব রসায়ন", "অধ্যায় ৩: পরিমাণগত রসায়ন", "অধ্যায় ৪: তড়িৎ রসায়ন", "অধ্যায় ৫: অর্থনৈতিক রসায়ন"),
+    ),
+    "জীববিজ্ঞান" to listOf(
+        listOf("১. কোষ ও এর গঠন", "২. কোষ বিভাজন", "৩. কোষ রসায়ন", "৪. অণুজীব", "৫. শৈবাল ও ছত্রাক", "৬. ব্রায়োফাইটা ও টেরিডোফাইটা", "৭. নগ্নবীজী ও আবৃতবীজী উদ্ভিদ", "৮. টিস্যু ও টিস্যুতন্ত্র", "৯. উদ্ভিদ শারীরতত্ত্ব", "১০. উদ্ভিদ প্রজনন", "১১. জীবপ্রযুক্তি", "১২. পরিবেশ ও বাস্তুতন্ত্র"),
+        listOf("প্রথম অধ্যায়: প্রাণীর বিভিন্নতা ও শ্রেণিবিন্যাস", "দ্বিতীয় অধ্যায়: প্রাণীর পরিচিতি", "তৃতীয় অধ্যায়: পরিপাক ও শোষণ", "চতুর্থ অধ্যায়: রক্ত ও সঞ্চালন", "পঞ্চম অধ্যায়: শ্বাসক্রিয়া ও শ্বসন", "ষষ্ঠ অধ্যায়: বর্জ্য ও নিষ্কাশন", "সপ্তম অধ্যায়: চলন ও অঙ্গচালনা", "অষ্টম অধ্যায়: সমন্বয় ও নিয়ন্ত্রণ", "নবম অধ্যায়: মানব জীবনের ধারাবাহিকতা", "দশম অধ্যায়: প্রাণীবিজ্ঞান, জিনতত্ত্ব ও বিবর্তন", "একাদশ অধ্যায়: প্রাণী প্রজনন ও জৈবপ্রযুক্তি", "দ্বাদশ অধ্যায়: প্রাণীর আচরণ ও পরিবেশ"),
+    ),
+    "উচ্চতর গণিত" to listOf(
+        listOf("১. ম্যাট্রিক্স ও নির্ণায়ক", "২. ভেক্টর", "৩. সরল রেখা", "৪. বৃত্ত", "৫. বিন্যাস ও সমাবেশ", "৬. ত্রিকোণমিতিক অনুপাত", "৭. সংযুক্ত কোণের ত্রিকোণমিতিক অনুপাত", "৮. ফাংশন ও ফাংশনের লেখচিত্র", "৯. অন্তরীকরণ", "১০. সমাকলন"),
+        listOf("অধ্যায় ১: বাস্তব সংখ্যা ও অসমতা", "অধ্যায় ২: যোগাশ্রয়ী প্রোগ্রাম", "অধ্যায় ৩: জটিল সংখ্যা", "অধ্যায় ৪: বহুপদী ও বহুপদী সমীকরণ", "অধ্যায় ৫: দ্বিপদী বিস্তৃতি", "অধ্যায় ৬: কনিক", "অধ্যায় ৭: বিপরীত ত্রিকোণমিতিক ফাংশন ও ত্রিকোণমিতিক সমীকরণ", "অধ্যায় ৮: স্থিতিবিদ্যা", "অধ্যায় ৯: সমতলে বস্তুকনার গতি", "অধ্যায় ১০: সম্ভাবনা"),
+    ),
+)
+
+===== END FILE =====
+
+===== FILE: HscGuide/app/src/main/java/com/hasib/guide/MainActivity.kt =====
+package com.hasib.guide
+
+import android.app.AlertDialog
+import android.content.Intent
+import android.graphics.*
+import android.graphics.drawable.GradientDrawable
+import android.graphics.pdf.PdfRenderer
+import android.os.Bundle
+import android.os.ParcelFileDescriptor
+import android.text.Editable
+import android.text.InputType
+import android.text.TextUtils
+import android.text.TextWatcher
+import android.view.*
+import android.widget.*
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
+import org.json.*
+import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.concurrent.Executors
+
+class MainActivity : AppCompatActivity() {
+    private lateinit var page: LinearLayout
+    private var subject: String? = null
+    private var offline = false
+    private var paper = 0
+    private var chapter = 0
+    private var guide = 0
+    private var filter = 0 // 0 সব, 1 বাকি, 2 সম্পন্ন
+    private var query = ""
+    private var admin = false
+    private var chapterX = 0
+    private var buttonX = 0
+    private var listBox: LinearLayout? = null
+    private val percentViews = HashMap<String, TextView>()
+    private val thumbs = Executors.newSingleThreadExecutor()
+
+    private val exporter = registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { u ->
+        u?.let {
+            try { contentResolver.openOutputStream(it)?.use { o -> o.write(Store.root.toString(2).toByteArray()) }; toast("JSON ডাউনলোড হয়েছে") }
+            catch (e: Exception) { toast("সেভ করা যায়নি") }
+        } }
+    private val importer = registerForActivityResult(ActivityResultContracts.OpenDocument()) { u ->
+        u?.let {
+            try { Store.import(contentResolver.openInputStream(it)!!.bufferedReader().readText()); chapter = 0; paper = 0; render(); toast("ইমপোর্ট হয়েছে") }
+            catch (e: Exception) { toast("ভুল JSON ফাইল") }
+        } }
+
+    override fun onCreate(b: Bundle?) {
+        super.onCreate(b); setContentView(R.layout.activity_main)
+        Store.init(filesDir)
+        page = findViewById(R.id.page)
+        b?.let {
+            subject = it.getString("subject"); offline = it.getBoolean("offline")
+            paper = it.getInt("paper"); chapter = it.getInt("chapter"); guide = it.getInt("guide")
+        }
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (offline) { offline = false; render() } else if (subject != null) { subject = null; render() } else finish() } })
+    }
+
+    override fun onSaveInstanceState(out: Bundle) {
+        super.onSaveInstanceState(out)
+        out.putString("subject", subject); out.putBoolean("offline", offline)
+        out.putInt("paper", paper); out.putInt("chapter", chapter); out.putInt("guide", guide)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        Pdfs.onProgress = { link -> percentViews[link]?.text = percent(link) }
+        Pdfs.onFinish = { _, ok -> toast(if (ok) "ডাউনলোড সম্পন্ন ✓" else "ডাউনলোড ব্যর্থ। লিংকটি পাবলিক কিনা দেখুন"); refreshList() }
+        render()
+    }
+
+    override fun onPause() { Pdfs.onProgress = null; Pdfs.onFinish = null; super.onPause() }
+    override fun onDestroy() { thumbs.shutdown(); super.onDestroy() }
+
+    private fun toast(s: String) = Toast.makeText(this, s, Toast.LENGTH_SHORT).show()
+    private fun bn(n: Int) = n.toString().map { if (it in '0'..'9') '০' + (it - '0') else it }.joinToString("")
+    private fun percent(link: String) = Pdfs.running[link]?.let { if (it < 0) "…" else "${bn(it)}%" } ?: ""
+    private fun row() = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
+    private fun column() = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+    private fun lp(w: Int, h: Int, weight: Float = 0f, l: Int = 0, t: Int = 0, r: Int = 0, b: Int = 0) =
+        LinearLayout.LayoutParams(w, h, weight).apply { setMargins(dp(l), dp(t), dp(r), dp(b)) }
+
+    private fun render() {
+        page.removeAllViews(); percentViews.clear(); listBox = null
+        val s = subject
+        if (offline) offlineView() else if (s == null) home() else subjectView(s)
+    }
+
+    private fun refreshList() {
+        val box = listBox ?: return
+        box.removeAllViews(); percentViews.clear()
+        val s = subject
+        if (offline) fillOffline(box) else if (s != null) fillList(box, s)
+    }
+
+    // ---------------- Home ----------------
+    private fun home() {
+        val header = row().apply { setPadding(dp(14), dp(8), dp(8), dp(8)); setBackgroundColor(Color.WHITE) }
+        header.addView(icon(R.drawable.ic_chart, BLUE), lp(dp(30), dp(30)))
+        header.addView(View(this).apply { setBackgroundColor(0x660B5ED7) }, lp(dp(1), dp(30), l = 10, r = 8))
+        header.addView(label("বিষয়সমূহ (পছন্দের বিষয়ে ক্লিক করুন)", 14f, 0xFF0B1B4D.toInt(), true).apply { gravity = Gravity.CENTER }, lp(0, -2, 1f))
+        header.addView(iconButton(R.drawable.ic_settings, BLUE, "সেটিংস") { }.apply {
+            background = shape(Color.WHITE, 21, LINE); elevation = dp(3).toFloat(); setOnClickListener { settings(it) } })
+        page.addView(header)
+
+        val cards = listOf(
+            Triple(R.drawable.ic_book, 0xFFFF2A3D, 0xFFC4001A),
+            Triple(R.drawable.ic_globe, 0xFF1E9BFF, 0xFF0A47D1),
+            Triple(R.drawable.ic_edit_note, 0xFFFFAA00, 0xFFF4511E),
+            Triple(R.drawable.ic_chart, 0xFFA11BF5, 0xFF5B0DB5),
+            Triple(R.drawable.ic_flask, 0xFF22D61B, 0xFF078A12),
+            Triple(R.drawable.ic_dna, 0xFF12CFCB, 0xFF047C80),
+            Triple(R.drawable.ic_math, 0xFF1C86F5, 0xFF0A3FBF))
+        val body = column().apply { setPadding(dp(6), dp(8), dp(6), 0) }
+        var line: LinearLayout? = null
+        Store.subjects.forEachIndexed { i, s ->
+            if (i % 2 == 0) line = row().also { body.addView(it) }
+            val (res, light, dark) = cards[i]
+            val card = SubjectCard(this, s, if (Store.paperCount(s) > 1) "১ম ও ২য় পত্র" else "মূল কোর্স", res, light.toInt(), dark.toInt())
+            card.setOnClickListener { subject = s; paper = 0; chapter = 0; guide = 0; filter = 0; query = ""; chapterX = 0; buttonX = 0; render() }
+            line!!.addView(card, lp(0, -2, 1f, l = 5, t = 5, r = 5, b = 5))
+        }
+        line!!.addView(BooksArt(this), lp(0, -2, 1f, l = 5, t = 5, r = 5, b = 5))
+        body.addView(label("© 2026 HSC 26 · The App Create By Hasib Bro · 01831410991", 11f, MUTED, false).apply { gravity = Gravity.CENTER }, lp(-1, -2, t = 12, b = 6))
+        page.addView(ScrollView(this).apply { addView(body) }, lp(-1, 0, 1f))
+        page.addView(WaveFooter(this), lp(-1, dp(34)))
+    }
+
+    // ---------------- বিষয়ের পাতা ----------------
+    private fun topBar(title: String, back: () -> Unit): LinearLayout {
+        val bar = row().apply { setPadding(dp(6), dp(8), dp(10), dp(4)); setBackgroundColor(Color.WHITE) }
+        bar.addView(iconButton(R.drawable.ic_back, INK, "পিছনে", back))
+        bar.addView(label(title, 19f, INK, true), lp(0, -2, 1f, l = 6))
+        return bar
+    }
+
+    private fun subjectView(s: String) {
+        val papers = Store.paperCount(s)
+        paper = paper.coerceIn(0, papers - 1)
+        val chapters = Store.chapters(s, paper)
+        chapter = chapter.coerceIn(0, maxOf(0, chapters.length() - 1))
+
+        val bar = topBar(s) { subject = null; render() }
+        bar.addView(label("📝 নোটস", 12f, GREEN, true).apply {
+            background = shape(Color.WHITE, 18, GREEN); setPadding(dp(12), dp(7), dp(12), dp(7)); setOnClickListener { notes(s) } })
+        page.addView(bar)
+
+        if (papers > 1) {
+            val tabs = row().apply { setBackgroundColor(Color.WHITE); setPadding(dp(14), 0, 0, 0) }
+            listOf("প্রথম পত্র", "দ্বিতীয় পত্র").forEachIndexed { i, n ->
+                val tab = column()
+                tab.addView(label(n, 14f, GREEN, i == paper).apply { gravity = Gravity.CENTER; setPadding(0, dp(10), 0, dp(10)) }, lp(-1, -2))
+                tab.addView(View(this).apply { setBackgroundColor(if (i == paper) GREEN else LINE) }, lp(-1, dp(3)))
+                tab.setOnClickListener { paper = i; chapter = 0; chapterX = 0; render() }
+                tabs.addView(tab, lp(dp(110), -2))
+            }
+            page.addView(tabs)
+        }
+
+        // অধ্যায় চিপ
+        val chips = row().apply { setPadding(dp(12), dp(8), dp(12), dp(4)) }
+        for (i in 0 until chapters.length()) {
+            val on = i == chapter
+            val chip = label(chapters.getJSONObject(i).getString("name"), 13f, if (on) Color.WHITE else MUTED, on).apply {
+                setPadding(dp(16), dp(10), dp(16), dp(10))
+                background = if (on) GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(0xFF0284C7.toInt(), 0xFF0369A1.toInt())).apply { cornerRadius = dp(20).toFloat() }
+                    else shape(0xFFF1F5F9.toInt(), 20, LINE)
+            }
+            val halo = FrameLayout(this).apply {
+                setPadding(dp(3), dp(3), dp(3), dp(3))
+                if (on) background = shape(0xFFE0F2FE.toInt(), 23, 0xFF7DD3FC.toInt(), 2)
+                addView(chip)
+                setOnClickListener { chapterX = (parent.parent as View).scrollX; chapter = i; render() }
+            }
+            chip.setOnClickListener { halo.performClick() }
+            chips.addView(halo, lp(-2, -2, r = 6))
+        }
+        page.addView(scroller(chips, chapterX))
+
+        // ৩টি গাইড বাটন + রেফারেন্স app-এর অ্যাডমিন বাটন
+        val buttons = row().apply { setPadding(dp(12), dp(4), dp(12), dp(6)) }
+        val names = Store.subject(s).getJSONArray("guides")
+        val styles = listOf(0xFF2563EB to R.drawable.ic_link, 0xFF0284C7 to R.drawable.ic_doc, 0xFF8B5CF6 to R.drawable.ic_edit_note)
+        styles.forEachIndexed { i, (color, res) ->
+            val b = pill(names.getString(i), res, Color.WHITE, shape(color.toInt(), 18, if (i == guide) INK else 0, 2))
+            b.alpha = if (i == guide) 1f else 0.65f
+            b.setOnClickListener { buttonX = (buttons.parent as View).scrollX; guide = i; render() }
+            b.setOnLongClickListener { protect { ask("বাটনের নাম পরিবর্তন", names.getString(i)) { names.put(i, it); Store.save(); render() } }; true }
+            buttons.addView(b, lp(-2, dp(40), r = 8))
+        }
+        fun tool(text: String, color: Int, action: () -> Unit) {
+            val b = pill(if (admin) text else "$text 🔒", 0, color, shape(Color.WHITE, 18, LINE))
+            b.setOnClickListener { buttonX = (buttons.parent as View).scrollX; protect(action) }
+            buttons.addView(b, lp(-2, dp(40), r = 8))
+        }
+        val current = chapters.optJSONObject(chapter)
+        if (current != null) {
+            tool("＋ PDF", GREEN) { editPdf(s, null) }
+            tool("স্মার্ট লিংক ম্যাপিং", BLUE) { mapLinks(s) }
+            tool("টাইটেল ম্যাপিং", 0xFF8B5CF6.toInt()) { mapTitles(s) }
+        }
+        tool("＋ নতুন অধ্যায়", GREEN) { ask("নতুন অধ্যায়ের নাম", "") { chapters.put(Store.newChapter(it)); chapter = chapters.length() - 1; Store.save(); render() } }
+        if (current != null) {
+            tool("নাম পরিবর্তন", INK) { ask("অধ্যায়ের নাম পরিবর্তন", current.getString("name")) { current.put("name", it); Store.save(); render() } }
+            tool("অধ্যায় মুছুন", RED) { confirm("\"${current.getString("name")}\" অধ্যায় ও এর সব PDF মুছে ফেলবেন?") {
+                val links = (0..2).flatMap { g -> links(current.getJSONArray("g").getJSONArray(g)) }
+                chapters.remove(chapter); chapter = maxOf(0, chapter - 1); Store.save(); cleanup(links); render() } }
+        }
+        page.addView(scroller(buttons, buttonX))
+
+        // সার্চ
+        val search = EditText(this).apply {
+            hint = "🔍 PDF খুঁজুন..."; textSize = 13f; setSingleLine(); setText(query); setTextColor(INK); setHintTextColor(MUTED)
+            background = shape(Color.WHITE, 14, LINE); setPadding(dp(14), dp(10), dp(14), dp(10)) }
+        search.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(t: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun onTextChanged(t: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun afterTextChanged(t: Editable?) { query = t.toString(); refreshList() }
+        })
+        page.addView(search, lp(-1, -2, l = 14, r = 14))
+
+        val box = column().apply { setPadding(dp(12), dp(4), dp(12), dp(16)) }
+        listBox = box
+        page.addView(ScrollView(this).apply { addView(box) }, lp(-1, 0, 1f))
+        fillList(box, s)
+    }
+
+    private fun scroller(child: View, x: Int) = HorizontalScrollView(this).apply {
+        isHorizontalScrollBarEnabled = false; addView(child); post { scrollTo(x, 0) } }
+
+    private fun pill(text: String, res: Int, color: Int, bg: GradientDrawable) = label(text, 13f, color, true).apply {
+        gravity = Gravity.CENTER; background = bg; setPadding(dp(16), 0, dp(16), 0)
+        if (res != 0) {
+            val d = getDrawable(res)!!.mutate(); d.setTint(color); d.setBounds(0, 0, dp(18), dp(18))
+            setCompoundDrawables(d, null, null, null); compoundDrawablePadding = dp(6)
+        }
+    }
+
+    private fun items(s: String): JSONArray? = Store.chapters(s, paper).optJSONObject(chapter)?.getJSONArray("g")?.getJSONArray(guide)
+    private fun links(a: JSONArray) = (0 until a.length()).map { a.getJSONObject(it).optString("l") }.filter { it.isNotBlank() }
+
+    private fun fillList(box: LinearLayout, s: String) {
+        val arr = items(s) ?: JSONArray()
+        val all = (0 until arr.length()).map { arr.getJSONObject(it) }
+        val done = all.count { it.optBoolean("done") }
+
+        val chips = row()
+        listOf("সব (${bn(all.size)})", "বাকি (${bn(all.size - done)})", "সম্পন্ন (${bn(done)})").forEachIndexed { i, t ->
+            val color = if (i == 1) AMBER else GREEN
+            chips.addView(label(t, 12f, if (filter == i) color else MUTED, filter == i).apply {
+                background = shape(if (filter == i) (color and 0x00FFFFFF) or 0x22000000 else Color.WHITE, 10, LINE)
+                setPadding(dp(12), dp(7), dp(12), dp(7)); setOnClickListener { filter = i; refreshList() } }, lp(-2, -2, r = 8))
+        }
+        chips.addView(View(this), lp(0, 1, 1f))
+        if (all.isNotEmpty()) chips.addView(label("🗑 মুছুন", 12f, RED, true).apply {
+            background = shape(Color.WHITE, 12, LINE); setPadding(dp(10), dp(7), dp(10), dp(7))
+            setOnClickListener { protect { confirm("এই তালিকার সব (${bn(arr.length())}টি) PDF মুছে ফেলবেন?") {
+                val old = links(arr); while (arr.length() > 0) arr.remove(0); Store.save(); cleanup(old); render() } } } })
+        box.addView(chips, lp(-1, -2, t = 4, b = 6))
+
+        val shown = all.indices.filter { i ->
+            val o = all[i]
+            (filter == 0 || (filter == 2) == o.optBoolean("done")) && o.getString("t").contains(query.trim(), true)
+        }
+        if (shown.isEmpty()) box.addView(label(if (all.isEmpty()) "এখনো কোনো PDF যোগ করা হয়নি।" else "কোনো PDF পাওয়া যায়নি।", 13f, MUTED, false)
+            .apply { gravity = Gravity.CENTER; setPadding(0, dp(40), 0, 0) }, lp(-1, -2))
+        for (i in shown) {
+            val o = all[i]
+            box.addView(pdfCard(o, null) { v -> pdfMenu(v, s, arr, i) }, lp(-1, -2, t = 5, b = 5))
+        }
+    }
+
+    /** থাম্বনেইল | টাইটেল + তথ্য | ⋮ | ডাউনলোড আইকন (সবার ডানে) */
+    private fun pdfCard(o: JSONObject, where: String?, menu: (View) -> Unit): View {
+        val title = o.getString("t"); val link = o.optString("l")
+        val saved = Pdfs.isOffline(this, link)
+        val card = row().apply {
+            background = shape(if (saved) 0xFFECFDF5.toInt() else Color.WHITE, 16, if (saved) 0xFFD1E7E0.toInt() else LINE)
+            setPadding(dp(10), dp(10), dp(6), dp(10)) }
+
+        val thumb = ImageView(this).apply {
+            background = shape(Color.WHITE, 10, 0xFFFECACA.toInt()); setPadding(dp(2), dp(2), dp(2), dp(2))
+            scaleType = ImageView.ScaleType.CENTER_INSIDE; setImageResource(R.drawable.ic_doc); setColorFilter(0xFFFCA5A5.toInt()) }
+        card.addView(thumb, lp(dp(52), dp(52)))
+
+        val texts = column()
+        val prefix = (if (o.optBoolean("done")) "✓ " else "") + (if (o.optBoolean("fav")) "❤️ " else "")
+        texts.addView(label(prefix + title, 15f, INK, true).apply { maxLines = 2; ellipsize = TextUtils.TruncateAt.END })
+        val info = label(when {
+            saved -> offlineInfo(link)
+            !Pdfs.isLink(link) -> "লিংক সেট করা নেই"
+            else -> "অনলাইনে দেখতে ট্যাপ করুন"
+        }, 12f, if (saved) 0xFF059669.toInt() else MUTED, false)
+        texts.addView(info)
+        if (where != null) texts.addView(label(where, 11f, MUTED, false))
+        card.addView(texts, lp(0, -2, 1f, l = 12))
+        if (saved) thumbnail(Pdfs.file(this, link), thumb, info)
+
+        card.addView(label("⋮", 20f, MUTED, true).apply { gravity = Gravity.CENTER; contentDescription = "আরও"; setOnClickListener(menu) }, lp(dp(28), dp(42)))
+
+        when {
+            saved -> card.addView(icon(R.drawable.ic_check_circle, GREEN).apply { contentDescription = "ডাউনলোড করা আছে"; setPadding(dp(6), dp(6), dp(6), dp(6)) }, lp(dp(42), dp(42)))
+            link in Pdfs.running -> {
+                val p = label(percent(link), 12f, BLUE, true).apply { gravity = Gravity.CENTER }
+                percentViews[link] = p; card.addView(p, lp(dp(42), dp(42)))
+            }
+            else -> card.addView(iconButton(R.drawable.ic_download, if (Pdfs.isLink(link)) BLUE else LINE, "ডাউনলোড") {
+                if (Pdfs.isLink(link)) { Pdfs.download(this, link); refreshList() } else toast("লিংক সেট করা নেই") })
+        }
+        card.setOnClickListener { open(title, link) }
+        return card
+    }
+
+    // ডাউনলোড থাকলে অফলাইন ভিউয়ার, না থাকলে অনলাইন প্রিভিউ
+    private fun open(title: String, link: String) {
+        if (Pdfs.isOffline(this, link))
+            startActivity(Intent(this, PdfActivity::class.java).putExtra("path", Pdfs.file(this, link).path).putExtra("title", title))
+        else if (Pdfs.isLink(link))
+            startActivity(Intent(this, OnlinePdfActivity::class.java).putExtra("link", link).putExtra("title", title))
+        else toast("লিংক সেট করা নেই")
+    }
+
+    private fun offlineInfo(link: String): String {
+        val f = Pdfs.file(this, link)
+        val date = SimpleDateFormat("MMM dd", Locale.US).format(Date(f.lastModified()))
+        return "অফলাইন রেডি • $date • " + String.format(Locale.US, "%.2f MB", f.length() / 1048576.0)
+    }
+
+    // প্রথম পৃষ্ঠার থাম্বনেইল ও পৃষ্ঠা সংখ্যা
+    private fun thumbnail(f: File, iv: ImageView, info: TextView) {
+        val dir = File(filesDir, "thumbs").apply { mkdirs() }
+        val png = File(dir, f.name + ".png"); val count = File(dir, f.name + ".pages")
+        thumbs.execute {
+            try {
+                if (!png.exists() || !count.exists()) ParcelFileDescriptor.open(f, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+                    PdfRenderer(pfd).use { r ->
+                        count.writeText(r.pageCount.toString())
+                        r.openPage(0).use { p ->
+                            val b = Bitmap.createBitmap(160, maxOf(1, (160f * p.height / p.width).toInt()), Bitmap.Config.ARGB_8888)
+                            b.eraseColor(Color.WHITE); p.render(b, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                            png.outputStream().use { o -> b.compress(Bitmap.CompressFormat.PNG, 90, o) } } } }
+                val bm = BitmapFactory.decodeFile(png.path)
+                val pages = count.readText().toInt()
+                runOnUiThread {
+                    iv.clearColorFilter(); iv.scaleType = ImageView.ScaleType.CENTER_CROP; iv.setImageBitmap(bm)
+                    info.text = "${info.text} (${bn(pages)} পৃষ্ঠা)" }
+            } catch (e: Exception) { }
+        }
+    }
+
+    private fun pdfMenu(v: View, s: String, arr: JSONArray, i: Int) = PopupMenu(this, v).apply {
+        val o = arr.getJSONObject(i); val link = o.optString("l")
+        menu.add(0, 1, 0, if (o.optBoolean("done")) "বাকি হিসেবে চিহ্নিত করুন" else "সম্পন্ন হিসেবে চিহ্নিত করুন")
+        menu.add(0, 2, 0, if (o.optBoolean("fav")) "ফেভারিট থেকে সরান" else "ফেভারিটে যোগ করুন")
+        if (Pdfs.isOffline(this@MainActivity, link)) menu.add(0, 3, 0, "অফলাইন ফাইল মুছুন")
+        menu.add(0, 4, 0, "টাইটেল / লিংক এডিট 🔒")
+        menu.add(0, 5, 0, "তালিকা থেকে মুছুন 🔒")
+        setOnMenuItemClickListener {
+            when (it.itemId) {
+                1 -> { o.put("done", !o.optBoolean("done")); Store.save(); refreshList() }
+                2 -> { o.put("fav", !o.optBoolean("fav")); Store.save(); refreshList() }
+                3 -> { Pdfs.delete(this@MainActivity, link); refreshList() }
+                4 -> protect { editPdf(s, o) }
+                5 -> protect { confirm("মুছে ফেলবেন?") { arr.remove(i); Store.save(); cleanup(listOf(link)); render() } }
+            }; true }
+        show()
+    }
+
+    // ---------------- অফলাইন PDF (সেটিংস থেকে) ----------------
+    private fun offlineView() {
+        page.addView(topBar("অফলাইন PDF") { offline = false; render() })
+        val box = column().apply { setPadding(dp(12), dp(8), dp(12), dp(16)) }
+        listBox = box
+        page.addView(ScrollView(this).apply { addView(box) }, lp(-1, 0, 1f))
+        fillOffline(box)
+    }
+
+    /** সব বিষয়ের সব PDF: (জায়গার নাম, pdf) */
+    private fun everyPdf(): List<Pair<String, JSONObject>> {
+        val out = ArrayList<Pair<String, JSONObject>>()
+        for (s in Store.subjects) for (p in 0 until Store.paperCount(s)) {
+            val chs = Store.chapters(s, p)
+            for (c in 0 until chs.length()) {
+                val ch = chs.getJSONObject(c)
+                for (g in 0..2) {
+                    val a = ch.getJSONArray("g").getJSONArray(g)
+                    val where = "$s › ${ch.getString("name")} › ${Store.subject(s).getJSONArray("guides").getString(g)}"
+                    for (i in 0 until a.length()) out.add(where to a.getJSONObject(i))
+                }
+            }
+        }
+        return out
+    }
+
+    private fun fillOffline(box: LinearLayout) {
+        val saved = everyPdf().filter { Pdfs.isOffline(this, it.second.optString("l")) }.distinctBy { it.second.optString("l") }
+        if (saved.isEmpty()) box.addView(label("কোনো PDF ডাউনলোড করা নেই।", 13f, MUTED, false).apply { gravity = Gravity.CENTER; setPadding(0, dp(40), 0, 0) }, lp(-1, -2))
+        for ((where, o) in saved) box.addView(pdfCard(o, where) { v ->
+            PopupMenu(this, v).apply {
+                menu.add("অফলাইন ফাইল মুছুন")
+                setOnMenuItemClickListener { Pdfs.delete(this@MainActivity, o.optString("l")); refreshList(); true }
+                show() }
+        }, lp(-1, -2, t = 5, b = 5))
+    }
+
+    /** মুছে ফেলা লিংক আর কোথাও না থাকলে তার অফলাইন ফাইলও মুছবে */
+    private fun cleanup(removed: List<String>) {
+        val used = everyPdf().map { it.second.optString("l") }.toSet()
+        removed.filter { it.isNotBlank() && it !in used }.forEach { Pdfs.delete(this, it) }
+    }
+
+    // ---------------- অ্যাডমিন ও ডায়ালগ ----------------
+    private fun protect(action: () -> Unit) { if (admin) action() else login(action) }
+
+    private fun login(then: () -> Unit) {
+        val e = EditText(this).apply { hint = "Password"; inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD }
+        AlertDialog.Builder(this).setTitle("Admin Login").setView(wrap(e)).setPositiveButton("ঢুকুন") { _, _ ->
+            if (Store.sha(e.text.toString()) == Store.ADMIN_HASH) { admin = true; render(); then() } else toast("ভুল পাসওয়ার্ড") }
+            .setNegativeButton("বাতিল", null).show()
+    }
+
+    private fun wrap(vararg v: View) = column().apply { setPadding(dp(20), dp(8), dp(20), 0); v.forEach { addView(it, lp(-1, -2)) } }
+
+    private fun confirm(message: String, ok: () -> Unit) {
+        AlertDialog.Builder(this).setMessage(message).setPositiveButton("হ্যাঁ") { _, _ -> ok() }.setNegativeButton("না", null).show()
+    }
+
+    private fun ask(title: String, value: String, ok: (String) -> Unit) {
+        val e = EditText(this).apply { setText(value) }
+        AlertDialog.Builder(this).setTitle(title).setView(wrap(e))
+            .setPositiveButton("সেভ") { _, _ -> if (e.text.isNotBlank()) ok(e.text.toString().trim()) }
+            .setNegativeButton("বাতিল", null).show()
+    }
+
+    private fun editPdf(s: String, o: JSONObject?) {
+        val t = EditText(this).apply { hint = "টাইটেল"; setText(o?.getString("t") ?: "") }
+        val l = EditText(this).apply { hint = "Google Drive / PDF লিংক"; setText(o?.optString("l") ?: "") }
+        AlertDialog.Builder(this).setTitle(if (o == null) "নতুন PDF" else "এডিট").setView(wrap(t, l))
+            .setPositiveButton("সেভ") { _, _ ->
+                val title = t.text.toString().trim(); val link = l.text.toString().trim()
+                if (title.isEmpty()) toast("টাইটেল লিখুন")
+                else if (o == null) { items(s)?.put(Store.newPdf(title, link)); filter = 0; query = ""; Store.save(); render() }
+                else { val old = o.optString("l"); o.put("t", title).put("l", link); Store.save(); cleanup(listOf(old)); render() }
+            }.setNegativeButton("বাতিল", null).show()
+    }
+
+    private fun bulk(title: String, hintText: String, initial: String, ok: (List<String>) -> Unit) {
+        val e = EditText(this).apply {
+            hint = hintText; setText(initial); textSize = 13f; gravity = Gravity.TOP; minLines = 8; maxLines = 12
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS }
+        AlertDialog.Builder(this).setTitle(title).setView(wrap(e))
+            .setPositiveButton("সেভ") { _, _ -> ok(e.text.toString().lines().map { it.trim() }.filter { it.isNotEmpty() }) }
+            .setNegativeButton("বাতিল", null).show()
+    }
+
+    private fun pdfName(n: Int) = "পিডিএফ ${bn(n)}"
+
+    // প্রতি লাইনে একটি লিংক, অথবা 01#লিংক
+    private fun mapLinks(s: String) {
+        val arr = items(s) ?: return
+        val initial = (0 until arr.length()).joinToString("\n") {
+            String.format(Locale.US, "%02d#", it + 1) + arr.getJSONObject(it).optString("l").ifBlank { "N/A" } }
+        bulk("স্মার্ট লিংক ম্যাপিং", "01#https://drive.google.com/...\n02#https://...", initial) { lines ->
+            val old = links(arr)
+            var next = 1
+            for (line in lines) {
+                val m = Regex("^(\\d{1,3})\\s*#\\s*(.*)$").find(line)
+                val n = m?.groupValues?.get(1)?.toInt() ?: next
+                val value = m?.groupValues?.get(2) ?: line
+                if (n < 1) continue
+                next = n + 1
+                val link = Regex("https?://\\S+").find(value)?.value ?: ""
+                if (link.isEmpty() && !value.equals("N/A", true)) continue
+                while (arr.length() < n) arr.put(Store.newPdf(pdfName(arr.length() + 1), ""))
+                arr.getJSONObject(n - 1).put("l", link)
+            }
+            Store.save(); cleanup(old); render()
+        }
+    }
+
+    // প্রতি লাইনে একটি টাইটেল, ক্রম অনুযায়ী বসবে
+    private fun mapTitles(s: String) {
+        val arr = items(s) ?: return
+        val initial = (0 until arr.length()).joinToString("\n") { arr.getJSONObject(it).getString("t") }
+        bulk("টাইটেল ম্যাপিং", "অধ্যায় ১\nঅধ্যায় ২", initial) { lines ->
+            lines.forEachIndexed { i, t ->
+                if (i < arr.length()) arr.getJSONObject(i).put("t", t) else arr.put(Store.newPdf(t, "")) }
+            Store.save(); render()
+        }
+    }
+
+    private fun notes(s: String) {
+        val e = EditText(this).apply {
+            hint = "গুরুত্বপূর্ণ সূত্র, টপিক বা নোট লিখুন..."; setText(Store.subject(s).optString("notes")); gravity = Gravity.TOP; minLines = 8; maxLines = 12
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE }
+        AlertDialog.Builder(this).setTitle("$s - ব্যক্তিগত নোটস").setView(wrap(e))
+            .setPositiveButton("সংরক্ষণ") { _, _ -> Store.subject(s).put("notes", e.text.toString()); Store.save() }
+            .setNegativeButton("বাতিল", null).show()
+    }
+
+    private fun settings(v: View) = PopupMenu(this, v).apply {
+        menu.add(0, 4, 0, "📥 অফলাইন PDF")
+        menu.add(0, 1, 0, if (admin) "🔒 Admin বন্ধ করুন" else "👤 Admin")
+        menu.add(0, 2, 0, "⬇ ডাটা .json ডাউনলোড")
+        menu.add(0, 3, 0, "⬆ ডাটা .json ইমপোর্ট")
+        setOnMenuItemClickListener {
+            when (it.itemId) {
+                1 -> if (admin) { admin = false; render() } else login { toast("Admin চালু হয়েছে") }
+                2 -> exporter.launch("hsc_guide_data.json")
+                3 -> importer.launch(arrayOf("*/*"))
+                4 -> { offline = true; render() }
+            }; true }
+        show()
+    }
+}
+
+===== END FILE =====
+
+===== FILE: HscGuide/app/src/main/java/com/hasib/guide/OnlinePdfActivity.kt =====
+package com.hasib.guide
+
+import android.annotation.SuppressLint
+import android.content.Intent
+import android.graphics.Color
+import android.os.Bundle
+import android.view.Gravity
+import android.view.View
+import android.webkit.WebResourceError
+import android.webkit.WebResourceRequest
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.*
+import androidx.appcompat.app.AppCompatActivity
+
+/** ডাউনলোড না থাকা PDF অনলাইনে (iframe প্রিভিউ) দেখায় */
+class OnlinePdfActivity : AppCompatActivity() {
+    private lateinit var web: WebView
+
+    @SuppressLint("SetJavaScriptEnabled")
+    override fun onCreate(b: Bundle?) {
+        super.onCreate(b)
+        val link = intent.getStringExtra("link") ?: return finish()
+        val title = intent.getStringExtra("title") ?: ""
+        val bar = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL; setPadding(dp(4), dp(6), dp(8), dp(6)) }
+        bar.addView(iconButton(R.drawable.ic_back, INK, "পিছনে") { finish() })
+        bar.addView(label(title, 16f, INK, true).apply { maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END },
+            LinearLayout.LayoutParams(0, -2, 1f))
+        bar.addView(iconButton(R.drawable.ic_download, GREEN, "ডাউনলোড") {
+            Toast.makeText(this, "ডাউনলোড শুরু হয়েছে", Toast.LENGTH_SHORT).show()
+            Pdfs.download(this, link)
+        })
+
+        val error = label("পিডিএফ লোড হয়নি। ইন্টারনেট সংযোগ দেখুন।", 14f, MUTED, false).apply {
+            gravity = Gravity.CENTER; setBackgroundColor(Color.WHITE); visibility = View.GONE }
+        web = WebView(this)
+        web.settings.javaScriptEnabled = true
+        web.settings.domStorageEnabled = true
+        web.settings.builtInZoomControls = true
+        web.settings.displayZoomControls = false
+        web.settings.useWideViewPort = true
+        web.settings.loadWithOverviewMode = true
+        web.webViewClient = object : WebViewClient() {
+            // শুধু ওয়েব লিংক খুলবে; অন্য কোনো app-লিংক আটকে দেওয়া হয়
+            override fun shouldOverrideUrlLoading(v: WebView, r: WebResourceRequest) = !Pdfs.isLink(r.url.toString())
+            override fun onReceivedError(v: WebView, r: WebResourceRequest, e: WebResourceError) {
+                if (r.isForMainFrame) error.visibility = View.VISIBLE
+            }
+        }
+
+        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(Color.WHITE) }
+        root.addView(bar)
+        root.addView(FrameLayout(this).apply { addView(web, -1, -1); addView(error, -1, -1) }, LinearLayout.LayoutParams(-1, 0, 1f))
+        setContentView(root)
+        web.loadUrl(Pdfs.preview(link))
+    }
+
+    override fun onResume() {
+        super.onResume()
+        Pdfs.onFinish = { _, ok -> Toast.makeText(this, if (ok) "ডাউনলোড সম্পন্ন ✓" else "ডাউনলোড ব্যর্থ", Toast.LENGTH_SHORT).show() }
+    }
+
+    override fun onPause() { Pdfs.onFinish = null; super.onPause() }
+
+    override fun onDestroy() { if (::web.isInitialized) web.destroy(); super.onDestroy() }
+}
+
+===== END FILE =====
+
+===== FILE: HscGuide/app/src/main/java/com/hasib/guide/PdfActivity.kt =====
+package com.hasib.guide
+
+import android.graphics.*
+import android.graphics.pdf.PdfRenderer
+import android.os.Bundle
+import android.os.ParcelFileDescriptor
+import android.view.*
+import android.view.inputmethod.InputMethodManager
+import android.widget.*
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import java.io.File
+import java.util.concurrent.Executors
+
+class PdfActivity : AppCompatActivity() {
+    private var renderer: PdfRenderer? = null
+    private var pfd: ParcelFileDescriptor? = null
+    private val ex = Executors.newSingleThreadExecutor()
+    private var zoom = 1f
+    private lateinit var scale: ScaleGestureDetector
+    private lateinit var rv: RecyclerView
+    private lateinit var adapter: PageAdapter
+    private var sw = 1080
+
+    override fun onCreate(b: Bundle?) {
+        super.onCreate(b); setContentView(R.layout.activity_pdf)
+        findViewById<TextView>(R.id.pTitle).text = intent.getStringExtra("title")
+        sw = resources.displayMetrics.widthPixels
+        try {
+            pfd = ParcelFileDescriptor.open(File(intent.getStringExtra("path")!!), ParcelFileDescriptor.MODE_READ_ONLY)
+            renderer = PdfRenderer(pfd!!)
+        } catch (e: Exception) {
+            // ফাইল নষ্ট বা পাসওয়ার্ড দেওয়া হলে app বন্ধ হবে না
+            Toast.makeText(this, "PDF খোলা যায়নি। ফাইলটি মুছে আবার ডাউনলোড করুন", Toast.LENGTH_LONG).show()
+            finish(); return
+        }
+        val n = renderer!!.pageCount
+        rv = findViewById(R.id.pages); val lm = LinearLayoutManager(this)
+        rv.layoutManager = lm; adapter = PageAdapter(n); rv.adapter = adapter
+        val et = findViewById<EditText>(R.id.pageNo); et.hint = "১-$n"
+        findViewById<View>(R.id.go).setOnClickListener {
+            val p = et.text.toString().toIntOrNull()
+            if (p != null && p in 1..n) {
+                lm.scrollToPositionWithOffset(p - 1, 0)
+                (getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager).hideSoftInputFromWindow(et.windowToken, 0)
+            } else Toast.makeText(this, "১ থেকে $n এর মধ্যে লিখুন", Toast.LENGTH_SHORT).show()
+        }
+        // দুই আঙুলে পিঞ্চ-জুম
+        scale = ScaleGestureDetector(this, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
+            override fun onScale(d: ScaleGestureDetector): Boolean {
+                zoom = (zoom * d.scaleFactor).coerceIn(1f, 4f)
+                rv.layoutParams.width = (sw * zoom).toInt(); rv.requestLayout(); return true }
+            override fun onScaleEnd(d: ScaleGestureDetector) { adapter.rw = minOf((sw * zoom).toInt(), 2400); adapter.notifyDataSetChanged() }
+        })
+    }
+
+    override fun dispatchTouchEvent(e: MotionEvent): Boolean { if (::scale.isInitialized) scale.onTouchEvent(e); return super.dispatchTouchEvent(e) }
+
+    inner class PageAdapter(val n: Int) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+        var rw = 1200
+        override fun getItemCount() = n
+        override fun onCreateViewHolder(p: ViewGroup, t: Int) = object : RecyclerView.ViewHolder(ImageView(p.context).apply {
+            layoutParams = ViewGroup.LayoutParams(-1, -2); adjustViewBounds = true; setBackgroundColor(Color.WHITE) }) {}
+        override fun onBindViewHolder(h: RecyclerView.ViewHolder, i: Int) {
+            val iv = h.itemView as ImageView; iv.setImageDrawable(null); iv.tag = i; val w = rw
+            iv.minimumHeight = (sw * zoom * 1.41f).toInt()
+            ex.execute {
+                val bm = synchronized(this@PdfActivity) {
+                    val r = renderer ?: return@execute
+                    r.openPage(i).use { p ->
+                        val b = Bitmap.createBitmap(w, (w.toFloat() * p.height / p.width).toInt(), Bitmap.Config.ARGB_8888)
+                        b.eraseColor(Color.WHITE); p.render(b, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY); b } }
+                runOnUiThread { if (iv.tag == i) iv.setImageBitmap(bm) }
+            }
+        }
+    }
+
+    override fun onDestroy() { synchronized(this) { renderer?.close(); renderer = null }; pfd?.close(); ex.shutdown(); super.onDestroy() }
+}
+
+===== END FILE =====
+
+===== FILE: HscGuide/app/src/main/java/com/hasib/guide/Pdfs.kt =====
+package com.hasib.guide
+
+import android.content.Context
+import android.net.Uri
+import android.os.Handler
+import android.os.Looper
+import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
+import java.util.concurrent.Executors
+
+/** PDF ডাউনলোড ও অফলাইন ফাইল */
+object Pdfs {
+    /** চলমান ডাউনলোড: লিংক -> শতাংশ (-1 = সাইজ অজানা) */
+    val running = HashMap<String, Int>()
+    var onProgress: ((link: String) -> Unit)? = null
+    var onFinish: ((link: String, ok: Boolean) -> Unit)? = null
+    private val pool = Executors.newFixedThreadPool(2)
+    private val main = Handler(Looper.getMainLooper())
+
+    fun isLink(l: String) = l.startsWith("http://", true) || l.startsWith("https://", true)
+    fun file(c: Context, link: String) = File(File(c.filesDir, "pdfs").apply { mkdirs() }, Store.sha(link).take(16) + ".pdf")
+    fun isOffline(c: Context, link: String) = link.isNotBlank() && file(c, link).exists()
+
+    private fun driveId(l: String): String? {
+        if (!l.contains("drive.google.com")) return null
+        return (Regex("/d/([\\w-]+)").find(l) ?: Regex("[?&]id=([\\w-]+)").find(l))?.groupValues?.get(1)
+    }
+    private fun direct(l: String) = driveId(l)?.let { "https://drive.usercontent.google.com/download?id=$it&export=download&confirm=t" } ?: l
+    /** অনলাইনে দেখার (iframe প্রিভিউ) লিংক */
+    fun preview(l: String): String = driveId(l)?.let { "https://drive.google.com/file/d/$it/preview" }
+        ?: if (Uri.parse(l).path?.endsWith(".pdf", true) == true) "https://docs.google.com/gview?embedded=true&url=" + Uri.encode(l) else l
+
+    /** main thread থেকে ডাকতে হবে */
+    fun download(c: Context, link: String) {
+        if (!isLink(link) || link in running) return
+        running[link] = -1
+        val target = file(c.applicationContext, link)
+        pool.execute {
+            val tmp = File(target.path + ".tmp")
+            var ok = false
+            try {
+                val con = URL(direct(link)).openConnection() as HttpURLConnection
+                con.connectTimeout = 15000; con.readTimeout = 60000
+                if (con.responseCode !in 200..299) throw Exception("http " + con.responseCode)
+                val total = con.contentLength.toLong()
+                var done = 0L; var last = -1
+                con.inputStream.use { input -> tmp.outputStream().use { out ->
+                    val buf = ByteArray(16 * 1024)
+                    while (true) {
+                        val n = input.read(buf); if (n < 0) break
+                        out.write(buf, 0, n); done += n
+                        if (total > 0) {
+                            val p = (done * 100 / total).toInt()
+                            if (p != last) { last = p; main.post { running[link] = p; onProgress?.invoke(link) } }
+                        }
+                    }
+                } }
+                val head = ByteArray(4); tmp.inputStream().use { it.read(head) }
+                ok = String(head) == "%PDF" && tmp.renameTo(target)
+            } catch (e: Exception) {
+                ok = false
+            }
+            if (!ok) tmp.delete()
+            main.post { running.remove(link); onFinish?.invoke(link, ok) }
+        }
+    }
+
+    fun delete(c: Context, link: String) {
+        val f = file(c, link); f.delete()
+        File(c.filesDir, "thumbs/${f.name}.png").delete()
+        File(c.filesDir, "thumbs/${f.name}.pages").delete()
+    }
+}
+
+===== END FILE =====
+
+===== FILE: HscGuide/app/src/main/java/com/hasib/guide/Store.kt =====
+package com.hasib.guide
+
+import org.json.*
+import java.io.File
+import java.security.MessageDigest
+
+/*
+ * data.json (v2):
+ * { v:2, subjects:{ নাম:{ guides:[৩টি বাটনের নাম], notes:"", papers:[[ {name, g:[[pdf],[pdf],[pdf]]} ]] } } }
+ * pdf = { t:টাইটেল, l:লিংক, done, fav }
+ */
+object Store {
+    const val ADMIN_HASH = "1626fb4b324c14859bc0bd6a55ce3fd09a59e7f463828548e7c1c82c7d09adbc" // SHA-256 (পাসওয়ার্ড কোডে লেখা নেই)
+    val subjects = listOf("বাংলা", "ইংরেজি", "আইসিটি", "পদার্থবিজ্ঞান", "রসায়ন", "জীববিজ্ঞান", "উচ্চতর গণিত")
+    lateinit var root: JSONObject
+    private lateinit var file: File
+
+    fun init(dir: File) {
+        file = File(dir, "data.json")
+        if (!file.exists()) { root = defaults(); save(); return }
+        val text = file.readText()
+        try {
+            val old = JSONObject(text)
+            root = normalize(old)
+            if (!old.has("v")) { File(dir, "data_v1_backup.json").writeText(text); save() }
+        } catch (e: Exception) {
+            File(dir, "data_broken.json").writeText(text); root = defaults(); save()
+        }
+    }
+
+    fun save() {
+        val tmp = File(file.path + ".tmp")
+        tmp.writeText(root.toString(2))
+        if (!tmp.renameTo(file)) file.writeText(root.toString(2))
+    }
+
+    fun import(text: String) { root = normalize(JSONObject(text)); save() }
+
+    fun subject(s: String): JSONObject = root.getJSONObject("subjects").getJSONObject(s)
+    fun chapters(s: String, paper: Int): JSONArray = subject(s).getJSONArray("papers").getJSONArray(paper)
+    fun paperCount(s: String): Int = subject(s).getJSONArray("papers").length()
+
+    fun newChapter(name: String): JSONObject = JSONObject().put("name", name)
+        .put("g", JSONArray().put(JSONArray()).put(JSONArray()).put(JSONArray()))
+    fun newPdf(t: String, l: String): JSONObject = JSONObject().put("t", t).put("l", l).put("done", false).put("fav", false)
+
+    private fun guideNames(s: String) =
+        if (s == "উচ্চতর গণিত") listOf("1. Compact Series", "2. সকল নিউটন গাইড", "3. পাঞ্জেরি গাইড")
+        else listOf("1. Compact Series", "2. মূল বই", "3. Test Paper")
+
+    private fun defaults(): JSONObject {
+        val all = JSONObject()
+        for (s in subjects) {
+            val papers = JSONArray()
+            DEFAULT_CHAPTERS.getValue(s).forEach { names ->
+                val arr = JSONArray(); names.forEach { arr.put(newChapter(it)) }; papers.put(arr)
+            }
+            all.put(s, JSONObject().put("guides", JSONArray(guideNames(s))).put("notes", "").put("papers", papers))
+        }
+        return JSONObject().put("v", 2).put("subjects", all)
+    }
+
+    // ইমপোর্ট/লোডের সময় গঠন যাচাই; ভুল ফাইল হলে exception, তখন আগের ডাটা অক্ষত থাকে
+    private fun normalize(src: JSONObject): JSONObject {
+        if (!src.has("v")) return migrate(src)
+        val all = src.getJSONObject("subjects")
+        val base = defaults().getJSONObject("subjects")
+        for (s in subjects) {
+            if (!all.has(s)) { all.put(s, base.getJSONObject(s)); continue }
+            val sub = all.getJSONObject(s)
+            require(sub.getJSONArray("guides").length() == 3)
+            val papers = sub.getJSONArray("papers")
+            require(papers.length() >= 1)
+            for (p in 0 until papers.length()) {
+                val chs = papers.getJSONArray(p)
+                for (c in 0 until chs.length()) {
+                    val ch = chs.getJSONObject(c); ch.getString("name")
+                    val g = ch.getJSONArray("g"); require(g.length() == 3)
+                    for (i in 0 until 3) { val a = g.getJSONArray(i); for (k in 0 until a.length()) a.getJSONObject(k).getString("t") }
+                }
+            }
+        }
+        return src
+    }
+
+    // পুরনো version-এর ফাইলগুলো "আগের ফাইল" নামের অধ্যায়ে চলে আসবে
+    private fun migrate(old: JSONObject): JSONObject {
+        require(subjects.any { old.has(it) })
+        val r = defaults()
+        val placeholders = setOf("সকল প্রকাশনির মূল বই", "সকল অধ্যায় MCQ", "বেসিক ধারনা (Royal)", "All tast paper")
+        fun flatten(a: JSONArray?, prefix: String, out: JSONArray) {
+            if (a == null) return
+            for (i in 0 until a.length()) {
+                val o = a.getJSONObject(i); val t = o.getString("t"); val l = o.optString("l")
+                if (o.optBoolean("f")) flatten(o.optJSONArray("c"), "$prefix$t / ", out)
+                else if (l.isNotBlank() || t !in placeholders) out.put(newPdf(prefix + t, l))
+            }
+        }
+        for (s in subjects) {
+            val os = old.optJSONObject(s) ?: continue
+            val sub = r.getJSONObject("subjects").getJSONObject(s)
+            val papers = sub.getJSONArray("papers")
+            listOf("first", "second").forEachIndexed { idx, key ->
+                val op = os.optJSONObject(key) ?: return@forEachIndexed
+                val main = JSONArray(); val test = JSONArray()
+                flatten(op.optJSONArray("main"), "", main); flatten(op.optJSONArray("test"), "", test)
+                if (main.length() + test.length() == 0) return@forEachIndexed
+                val ch = newChapter(if (idx < papers.length()) "আগের ফাইল" else "আগের ফাইল (২য় পত্র)")
+                ch.getJSONArray("g").put(1, main).put(2, test)
+                papers.getJSONArray(minOf(idx, papers.length() - 1)).put(ch)
+                sub.put("guides", JSONArray(listOf("1. Compact Series", "2. মূল বই", "3. Test Paper")))
+            }
+        }
+        return r
+    }
+
+    fun sha(s: String) = MessageDigest.getInstance("SHA-256").digest(s.toByteArray()).joinToString("") { "%02x".format(it) }
+}
+
+===== END FILE =====
+
+===== FILE: HscGuide/app/src/main/java/com/hasib/guide/Ui.kt =====
+package com.hasib.guide
+
+import android.content.Context
+import android.graphics.*
+import android.graphics.drawable.GradientDrawable
+import android.view.View
+import android.widget.ImageView
+import android.widget.TextView
+import androidx.appcompat.content.res.AppCompatResources
+
+val INK = 0xFF0F172A.toInt()
+val MUTED = 0xFF64748B.toInt()
+val BG = 0xFFF8FAFC.toInt()
+val LINE = 0xFFE2E8F0.toInt()
+val GREEN = 0xFF10B981.toInt()
+val AMBER = 0xFFD97706.toInt()
+val RED = 0xFFEF4444.toInt()
+val BLUE = 0xFF0B5ED7.toInt()
+
+fun Context.dp(v: Int) = (v * resources.displayMetrics.density).toInt()
+
+fun Context.shape(color: Int, radius: Int, stroke: Int = 0, strokeWidth: Int = 1) = GradientDrawable().apply {
+    setColor(color); cornerRadius = dp(radius).toFloat(); if (stroke != 0) setStroke(dp(strokeWidth), stroke)
+}
+
+fun Context.label(text: String, size: Float, color: Int, bold: Boolean) = TextView(this).also {
+    it.text = text; it.textSize = size; it.setTextColor(color); if (bold) it.setTypeface(Typeface.DEFAULT_BOLD)
+}
+
+fun Context.icon(res: Int, color: Int) = ImageView(this).also { it.setImageResource(res); it.setColorFilter(color) }
+
+fun Context.iconButton(res: Int, color: Int, description: String, onClick: () -> Unit) = icon(res, color).also {
+    it.contentDescription = description
+    it.setPadding(dp(9), dp(9), dp(9), dp(9))
+    it.layoutParams = android.widget.LinearLayout.LayoutParams(dp(42), dp(42))
+    it.setOnClickListener { onClick() }
+}
+
+/** Home page-এর বিষয় কার্ড। ডিজাইন 490 x 270 এককে আঁকা, স্ক্রিন অনুযায়ী স্কেল হয়। */
+class SubjectCard(context: Context, private val name: String, private val sub: String,
+                  iconRes: Int, private val light: Int, private val dark: Int) : View(context) {
+    private val p = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val glyph = AppCompatResources.getDrawable(context, iconRes)!!.mutate().apply { setTint(Color.WHITE) }
+    private val arrow = AppCompatResources.getDrawable(context, R.drawable.ic_arrow)!!.mutate().apply { setTint(Color.WHITE) }
+
+    init { contentDescription = "$name, $sub"; isClickable = true; isFocusable = true }
+
+    override fun onMeasure(w: Int, h: Int) {
+        val width = MeasureSpec.getSize(w); setMeasuredDimension(width, width * 285 / 490)
+    }
+
+    override fun drawableStateChanged() { super.drawableStateChanged(); alpha = if (isPressed) 0.75f else 1f }
+
+    private fun grad(x0: Float, y0: Float, x1: Float, y1: Float, a: Int, b: Int) {
+        p.shader = LinearGradient(x0, y0, x1, y1, a, b, Shader.TileMode.CLAMP)
+    }
+
+    override fun onDraw(c: Canvas) {
+        val k = width / 490f
+        c.save(); c.scale(k, k)
+        val card = RectF(2f, 2f, 488f, 272f)
+        // ছায়া
+        p.shader = null; p.style = Paint.Style.FILL
+        for (i in 1..5) { p.color = Color.argb(10, 30, 64, 120); c.drawRoundRect(RectF(2f, 4f + i * 2, 488f, 272f + i * 2), 42f, 42f, p) }
+        val clip = Path().apply { addRoundRect(card, 42f, 42f, Path.Direction.CW) }
+        c.save(); c.clipPath(clip)
+        p.color = Color.WHITE; c.drawRect(card, p)
+        grad(120f, 0f, 490f, 270f, Color.WHITE, (light and 0x00FFFFFF) or 0x16000000); c.drawRect(card, p)
+        // উপরের-বাম বাঁকা রঙিন অংশ
+        p.shader = null; p.color = (light and 0x00FFFFFF) or 0x55000000
+        c.drawPath(Path().apply { moveTo(0f, 0f); lineTo(260f, 0f); cubicTo(130f, 10f, 48f, 60f, 34f, 270f); lineTo(0f, 270f); close() }, p)
+        grad(0f, 0f, 90f, 230f, dark, light)
+        c.drawPath(Path().apply { moveTo(0f, 0f); lineTo(190f, 0f); cubicTo(80f, 10f, 18f, 70f, 16f, 250f); lineTo(0f, 270f); close() }, p)
+        // নিচের ঢেউ
+        p.shader = null; p.color = (light and 0x00FFFFFF) or 0x55000000
+        c.drawPath(Path().apply { moveTo(40f, 272f); cubicTo(170f, 215f, 260f, 285f, 370f, 220f); cubicTo(420f, 192f, 455f, 215f, 490f, 170f); lineTo(490f, 272f); close() }, p)
+        grad(120f, 270f, 490f, 200f, light, dark)
+        c.drawPath(Path().apply { moveTo(90f, 272f); cubicTo(220f, 240f, 280f, 295f, 390f, 242f); cubicTo(430f, 224f, 462f, 238f, 490f, 205f); lineTo(490f, 272f); close() }, p)
+        c.restore()
+        // আইকন বৃত্ত
+        p.shader = null; p.color = Color.argb(35, 0, 0, 0); c.drawCircle(95f, 143f, 70f, p)
+        grad(40f, 80f, 150f, 200f, light, dark); c.drawCircle(92f, 137f, 69f, p)
+        glyph.setBounds(52, 97, 132, 177); glyph.draw(c)
+        p.shader = null; p.color = (dark and 0x00FFFFFF) or 0x66000000; c.drawRect(180f, 72f, 183f, 212f, p)
+        // লেখা
+        text(c, name, 202f, 124f, 50f, 274f, dark)
+        text(c, sub, 202f, 188f, 33f, 192f, 0xFF0B1B4D.toInt())
+        // তীর বাটন
+        grad(405f, 135f, 475f, 205f, light, dark); c.drawCircle(440f, 173f, 36f, p)
+        arrow.setBounds(416, 149, 464, 197); arrow.draw(c)
+        c.restore()
+    }
+
+    private fun text(c: Canvas, s: String, x: Float, y: Float, size: Float, max: Float, color: Int) {
+        p.shader = null; p.color = color; p.typeface = Typeface.DEFAULT_BOLD; p.textSize = size
+        val w = p.measureText(s); if (w > max) p.textSize = size * max / w
+        c.drawText(s, x, y, p)
+    }
+}
+
+/** ফাঁকা ঘরের বই + টুপি অলংকরণ */
+class BooksArt(context: Context) : View(context) {
+    private val p = Paint(Paint.ANTI_ALIAS_FLAG)
+    override fun onMeasure(w: Int, h: Int) {
+        val width = MeasureSpec.getSize(w); setMeasuredDimension(width, width * 285 / 490)
+    }
+    override fun onDraw(c: Canvas) {
+        val k = width / 490f
+        c.save(); c.scale(k, k)
+        for (i in 0..2) {
+            val top = 150f + i * 40
+            p.color = 0xFF9CC3F5.toInt(); c.drawRoundRect(RectF(145f - i * 8, top, 385f + i * 8, top + 34), 10f, 10f, p)
+            p.color = Color.WHITE; c.drawRect(170f, top + 9, 385f + i * 8, top + 25, p)
+        }
+        p.color = 0xFF6FA8EE.toInt()
+        c.drawRoundRect(RectF(212f, 80f, 318f, 142f), 18f, 18f, p)
+        c.drawPath(Path().apply { moveTo(265f, 25f); lineTo(390f, 70f); lineTo(265f, 115f); lineTo(140f, 70f); close() }, p)
+        c.drawRect(368f, 72f, 376f, 132f, p); c.drawCircle(372f, 135f, 10f, p)
+        p.color = 0xFFC4DCF9.toInt()
+        c.drawOval(RectF(62f, 150f, 108f, 250f), p); c.drawOval(RectF(98f, 195f, 138f, 270f), p)
+        c.restore()
+    }
+}
+
+/** নিচের নীল ঢেউ */
+class WaveFooter(context: Context) : View(context) {
+    private val p = Paint(Paint.ANTI_ALIAS_FLAG)
+    override fun onDraw(c: Canvas) {
+        val w = width.toFloat(); val h = height.toFloat()
+        p.color = 0xFFBBD8FB.toInt()
+        c.drawPath(Path().apply { moveTo(0f, h * .25f); cubicTo(w * .25f, 0f, w * .45f, h, w, h * .15f); lineTo(w, h); lineTo(0f, h); close() }, p)
+        p.shader = LinearGradient(0f, 0f, w, h, 0xFF2F8CF0.toInt(), 0xFF0847B8.toInt(), Shader.TileMode.CLAMP)
+        c.drawPath(Path().apply { moveTo(0f, h * .5f); cubicTo(w * .3f, h * .25f, w * .55f, h * 1.15f, w, h * .45f); lineTo(w, h); lineTo(0f, h); close() }, p)
+        p.shader = null
+    }
+}
+
+===== END FILE =====
+
+===== FILE: HscGuide/app/src/main/res/drawable/ic_arrow.xml =====
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FF000000" android:pathData="M8.6,7.4L10,6L16,12L10,18L8.6,16.6L13.2,12Z"/>
+</vector>
+
+===== END FILE =====
+
+===== FILE: HscGuide/app/src/main/res/drawable/ic_back.xml =====
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FF000000" android:pathData="M20,11H7.8L13.4,5.4L12,4L4,12L12,20L13.4,18.6L7.8,13H20Z"/>
+</vector>
+
+===== END FILE =====
+
+===== FILE: HscGuide/app/src/main/res/drawable/ic_book.xml =====
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FF000000" android:pathData="M2,4C5,3 9,3.5 11,5.5V20C9,18.5 5,18 2,19ZM13,5.5C15,3.5 19,3 22,4V19C19,18 15,18.5 13,20Z"/>
+</vector>
+
+===== END FILE =====
+
+===== FILE: HscGuide/app/src/main/res/drawable/ic_chart.xml =====
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FF000000" android:pathData="M3,14H7V21H3ZM10,10H14V21H10ZM17,12H21V21H17ZM3,9L9,4L12,6L17,3L15.500,2H21V7.500L19,5L12,9L9,7L4,11Z"/>
+</vector>
+
+===== END FILE =====
+
+===== FILE: HscGuide/app/src/main/res/drawable/ic_check_circle.xml =====
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FF000000" android:pathData="M12,2A10,10 0 1,0 12,22A10,10 0 1,0 12,2ZM10,17L5,12L6.4,10.6L10,14.2L17.600,6.6L19,8Z"/>
+</vector>
+
+===== END FILE =====
+
+===== FILE: HscGuide/app/src/main/res/drawable/ic_dna.xml =====
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FF000000" android:pathData="M21.43,6.21L23.12,7.62L22.68,8.00L20.99,6.59ZM21.03,6.55L22.71,7.97L22.14,8.24L20.46,6.82ZM20.49,6.79L22.17,8.20L21.48,8.37L19.79,6.95ZM19.82,6.91L21.51,8.33L20.70,8.40L19.02,6.99ZM19.05,6.95L20.73,8.36L19.83,8.36L18.14,6.94ZM18.18,6.90L19.86,8.32L18.88,8.25L17.20,6.83ZM17.23,6.79L18.92,8.21L17.88,8.09L16.20,6.68ZM16.23,6.64L17.92,8.06L16.86,7.92L15.17,6.51ZM15.21,6.47L16.89,7.88L15.84,7.74L14.15,6.33ZM14.18,6.29L15.87,7.71L14.84,7.59L13.15,6.18ZM13.18,6.14L14.87,7.55L13.89,7.48L12.20,6.07ZM12.24,6.03L13.92,7.44L13.02,7.44L11.33,6.02ZM11.37,5.98L13.05,7.40L12.24,7.47L10.56,6.06ZM10.59,6.02L12.27,7.43L11.58,7.60L9.89,6.19ZM9.93,6.15L11.61,7.56L11.04,7.83L9.36,6.42ZM9.39,6.38L11.07,7.80L10.64,8.18L8.95,6.77ZM8.98,6.73L10.67,8.14L10.37,8.64L8.68,7.22ZM8.71,7.19L10.40,8.60L10.23,9.21L8.54,7.80ZM8.58,7.76L10.26,9.17L10.22,9.88L8.53,8.47ZM8.56,8.43L10.25,9.85L10.32,10.65L8.63,9.24ZM8.67,9.20L10.35,10.62L10.52,11.50L8.83,10.09ZM8.86,10.05L10.55,11.47L10.79,12.42L9.10,11.00ZM9.13,10.97L10.82,12.38L11.11,13.38L9.43,11.96ZM9.46,11.92L11.14,13.34L11.46,14.35L9.78,12.94ZM9.81,12.90L11.49,14.32L11.81,15.33L10.13,13.92ZM10.16,13.88L11.84,15.29L12.13,16.29L10.45,14.88ZM10.48,14.84L12.17,16.25L12.41,17.20L10.72,15.79ZM10.75,15.75L12.44,17.17L12.60,18.05L10.92,16.64ZM10.95,16.60L12.63,18.02L12.70,18.82L11.02,17.41ZM11.05,17.37L12.74,18.79L12.69,19.50L11.01,18.08ZM11.04,18.05L12.72,19.46L12.55,20.07L10.87,18.66ZM10.90,18.62L12.59,20.03L12.28,20.53L10.60,19.11ZM10.63,19.08L12.32,20.49L11.88,20.87L10.19,19.46ZM10.23,19.42L11.91,20.84L11.34,21.11L9.66,19.69ZM9.69,19.66L11.37,21.07L10.68,21.24L8.99,19.82ZM9.03,19.78L10.71,21.20L9.90,21.27L8.22,19.86ZM8.25,19.82L9.93,21.23L9.03,21.23L7.35,19.81ZM7.38,19.77L9.06,21.19L8.08,21.12L6.40,19.70ZM6.43,19.66L8.12,21.08L7.09,20.96L5.40,19.55ZM5.43,19.51L7.12,20.93L6.06,20.79L4.38,19.37ZM14.38,0.29L16.07,1.71L15.77,2.20L14.08,0.79ZM14.11,0.75L15.80,2.17L15.63,2.77L13.94,1.36ZM13.98,1.32L15.66,2.74L15.62,3.45L13.93,2.04ZM13.96,2.00L15.65,3.41L15.72,4.22L14.03,2.81ZM14.07,2.77L15.75,4.18L15.91,5.07L14.23,3.66ZM14.26,3.62L15.95,5.03L16.19,5.98L14.50,4.57ZM14.53,4.53L16.22,5.95L16.51,6.94L14.82,5.53ZM14.86,5.49L16.54,6.90L16.86,7.92L15.17,6.51ZM15.21,6.47L16.89,7.88L17.21,8.90L15.52,7.48ZM15.56,7.45L17.24,8.86L17.53,9.86L15.85,8.44ZM15.88,8.40L17.57,9.82L17.81,10.77L16.12,9.35ZM16.15,9.32L17.84,10.73L18.00,11.62L16.32,10.20ZM16.35,10.17L18.03,11.58L18.10,12.39L16.42,10.97ZM16.45,10.94L18.13,12.35L18.09,13.06L16.41,11.65ZM16.44,11.61L18.12,13.03L17.95,13.63L16.27,12.22ZM16.30,12.18L17.99,13.60L17.68,14.09L16.00,12.68ZM16.03,12.64L17.72,14.06L17.28,14.44L15.59,13.02ZM15.63,12.99L17.31,14.40L16.74,14.67L15.06,13.26ZM15.09,13.22L16.77,14.63L16.08,14.80L14.39,13.39ZM14.42,13.35L16.11,14.76L15.30,14.84L13.62,13.42ZM13.65,13.38L15.33,14.80L14.43,14.79L12.75,13.38ZM12.78,13.34L14.46,14.75L13.48,14.68L11.80,13.27ZM11.83,13.23L13.52,14.64L12.49,14.53L10.80,13.11ZM10.83,13.08L12.52,14.49L11.46,14.35L9.78,12.94ZM9.81,12.90L11.49,14.32L10.44,14.18L8.75,12.77ZM8.78,12.73L10.47,14.14L9.44,14.03L7.75,12.61ZM7.78,12.57L9.47,13.99L8.49,13.92L6.81,12.50ZM6.84,12.47L8.52,13.88L7.62,13.87L5.93,12.46ZM5.97,12.42L7.65,13.83L6.84,13.91L5.16,12.49ZM5.19,12.45L6.88,13.87L6.18,14.04L4.50,12.62ZM4.53,12.58L6.21,14.00L5.64,14.27L3.96,12.86ZM3.99,12.82L5.67,14.23L5.24,14.61L3.55,13.20ZM3.58,13.16L5.27,14.58L4.97,15.07L3.28,13.66ZM3.31,13.62L5.00,15.04L4.83,15.64L3.15,14.23ZM3.18,14.19L4.86,15.61L4.82,16.32L3.13,14.91ZM3.17,14.87L4.85,16.28L4.92,17.09L3.23,15.68ZM3.27,15.64L4.95,17.05L5.12,17.94L3.43,16.53ZM3.46,16.49L5.15,17.90L5.39,18.85L3.70,17.44ZM3.73,17.40L5.42,18.81L5.71,19.81L4.03,18.40ZM4.06,18.36L5.74,19.77L6.06,20.79L4.38,19.37ZM15.22,1.32L21.96,6.97L21.25,7.82L14.51,2.17ZM16.07,5.82L17.38,6.92L16.67,7.76L15.36,6.66ZM9.78,7.98L16.34,13.49L15.63,14.33L9.07,8.83ZM10.54,11.89L12.37,13.42L11.66,14.26L9.83,12.73ZM4.45,14.08L11.26,19.80L10.55,20.64L3.74,14.93ZM5.02,17.96L7.35,19.91L6.64,20.75L4.31,18.80Z"/>
+</vector>
+
+===== END FILE =====
+
+===== FILE: HscGuide/app/src/main/res/drawable/ic_doc.xml =====
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FF000000" android:pathData="M14,2H6C4.9,2 4,2.900 4,4V20C4,21.100 4.9,22 6,22H18C19.1,22 20,21.1 20,20V8ZM16,18H8V16H16ZM16,14H8V12H16ZM13,9V3.500L18.5,9Z"/>
+</vector>
+
+===== END FILE =====
+
+===== FILE: HscGuide/app/src/main/res/drawable/ic_download.xml =====
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FF000000" android:pathData="M19,9H15V3H9V9H5L12,16ZM5,18V20H19V18Z"/>
+</vector>
+
+===== END FILE =====
+
+===== FILE: HscGuide/app/src/main/res/drawable/ic_edit_note.xml =====
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FF000000" android:pathData="M4,2H15C16,2 17,3 17,4V8L10,15V18H13L17,14V20C17,21 16,22 15,22H4C3,22 2,21 2,20V4C2,3 3,2 4,2ZM5,6V8H14V6ZM5,10V12H11V10ZM18.5,8.5L21.5,11.5L14.5,18.5H11.5V15.5Z M19.5,7.5L20.5,6.5L23.5,9.5L22.5,10.5Z"/>
+</vector>
+
+===== END FILE =====
+
+===== FILE: HscGuide/app/src/main/res/drawable/ic_flask.xml =====
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FF000000" android:pathData="M8,2H16V4H15V9L20.5,19C21.3,20.5 20.3,22 18.7,22H5.3C3.7,22 2.7,20.5 3.5,19L9,9V4H8ZM11,4V9.5L8.3,14.5H15.700L13,9.5V4Z"/>
+</vector>
+
+===== END FILE =====
+
+===== FILE: HscGuide/app/src/main/res/drawable/ic_globe.xml =====
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FF000000" android:pathData="M12,2A10,10 0 1,0 12,22A10,10 0 1,0 12,2ZM11,4.3V8H8.8C9.3,6.2 10.1,4.9 11,4.3ZM13,4.3C13.9,4.9 14.7,6.2 15.2,8H13ZM8.3,10H11V14H8.3C8.1,12.7 8.1,11.3 8.3,10ZM13,10H15.7C15.9,11.3 15.9,12.7 15.7,14H13ZM6.7,8H4.8C5.6,6.5 6.9,5.4 8.4,4.7C7.6,5.600 7,6.700 6.7,8ZM4,12C4,11.3 4.1,10.6 4.3,10H6.3C6.1,11.3 6.1,12.7 6.3,14H4.3C4.1,13.4 4,12.7 4,12ZM4.8,16H6.7C7,17.3 7.600,18.4 8.4,19.3C6.9,18.6 5.6,17.5 4.8,16ZM11,19.7C10.1,19.1 9.3,17.8 8.8,16H11ZM13,19.700V16H15.2C14.7,17.8 13.9,19.1 13,19.7ZM15.6,19.3C16.4,18.4 17,17.3 17.3,16H19.2C18.4,17.5 17.1,18.6 15.6,19.3ZM17.7,14C17.9,12.700 17.9,11.3 17.7,10H19.7C19.9,10.6 20,11.3 20,12C20,12.7 19.9,13.4 19.7,14ZM17.300,8C17,6.7 16.4,5.6 15.6,4.7C17.1,5.4 18.4,6.5 19.2,8Z"/>
+</vector>
+
+===== END FILE =====
+
+===== FILE: HscGuide/app/src/main/res/drawable/ic_link.xml =====
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FF000000" android:pathData="M3.9,12C3.9,10.3 5.3,8.9 7,8.9H11V7H7A5,5 0 0,0 7,17H11V15.1H7C5.300,15.1 3.9,13.700 3.9,12ZM8,13H16V11H8ZM17,7H13V8.900H17C18.700,8.900 20.1,10.300 20.1,12S18.700,15.1 17,15.1H13V17H17A5,5 0 0,0 17,7Z"/>
+</vector>
+
+===== END FILE =====
+
+===== FILE: HscGuide/app/src/main/res/drawable/ic_logo.xml =====
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#00E0A4" android:pathData="M30,34 L54,41 L78,34 L78,76 L54,83 L30,76 Z"/>
+    <path android:fillColor="#06121F" android:pathData="M52.5,43 L55.5,43 L55.5,81 L52.5,81 Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M35,42 L49,46 L49,50 L35,46 Z M35,52 L49,56 L49,60 L35,56 Z"/>
+</vector>
+
+===== END FILE =====
+
+===== FILE: HscGuide/app/src/main/res/drawable/ic_math.xml =====
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FF000000" android:pathData="M3,3H11V11H3ZM6.3,4.5V6.3H4.5V7.7H6.300V9.5H7.7V7.700H9.5V6.3H7.7V4.5ZM13,3H21V11H13ZM14.5,6.3V7.7H19.5V6.3ZM3,13H11V21H3ZM4.5,15.5L6,17L4.5,18.5L5.5,19.5L7,18L8.500,19.500L9.500,18.500L8,17L9.5,15.5L8.5,14.5L7,16L5.5,14.5ZM13,13H21V21H13ZM14.5,16.3V17.7H19.5V16.3ZM16.2,14.2V15.600H17.8V14.2ZM16.2,18.4V19.8H17.800V18.4Z"/>
+</vector>
+
+===== END FILE =====
+
+===== FILE: HscGuide/app/src/main/res/drawable/ic_settings.xml =====
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FF000000" android:pathData="M19.4,13C19.4,12.7 19.5,12.3 19.5,12S19.5,11.3 19.4,11L21.5,9.4L19.5,5.9L17,6.9C16.5,6.5 15.9,6.2 15.3,5.9L15,3.3H9L8.7,5.900C8.1,6.2 7.5,6.500 7,6.9L4.500,5.900L2.500,9.400L4.600,11C4.500,11.3 4.500,11.700 4.500,12S4.500,12.700 4.600,13L2.500,14.6L4.5,18.1L7,17.1C7.5,17.5 8.1,17.8 8.7,18.1L9,20.7H15L15.3,18.1C15.9,17.8 16.5,17.5 17,17.1L19.5,18.1L21.5,14.6ZM12,15.500A3.5,3.5 0 1,1 12,8.5A3.5,3.5 0 1,1 12,15.5Z"/>
+</vector>
+
+===== END FILE =====
+
+===== FILE: HscGuide/app/src/main/res/layout/activity_main.xml =====
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/page"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="#F8FAFC"
+    android:focusableInTouchMode="true"/>
+
+===== END FILE =====
+
+===== FILE: HscGuide/app/src/main/res/layout/activity_pdf.xml =====
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="#1A2236">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:padding="8dp" android:background="#0B1220">
+        <TextView android:id="@+id/pTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:textColor="#FFFFFF" android:maxLines="1" android:ellipsize="end" android:textStyle="bold"/>
+        <EditText android:id="@+id/pageNo" android:layout_width="80dp" android:layout_height="wrap_content"
+            android:inputType="number" android:textColor="#FFFFFF" android:textColorHint="#6B7A93" android:textSize="14sp"/>
+        <Button android:id="@+id/go" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🔍 যাও"/>
+    </LinearLayout>
+    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/pages" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    </HorizontalScrollView>
+</LinearLayout>
+
+===== END FILE =====
+
+===== FILE: HscGuide/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml =====
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_bg"/>
+    <foreground android:drawable="@drawable/ic_logo"/>
+</adaptive-icon>
+
+===== END FILE =====
+
+===== FILE: HscGuide/app/src/main/res/values/themes.xml =====
+<resources>
+    <color name="ic_bg">#06121F</color>
+    <style name="Theme.Guide" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorAccent">#10B981</item>
+        <item name="android:windowBackground">#F8FAFC</item>
+        <item name="android:statusBarColor">#FFFFFF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">#000000</item>
+    </style>
+    <!-- অফলাইন PDF ভিউয়ার আগের মতোই গাঢ় -->
+    <style name="Theme.Guide.Dark" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">#0B1220</item>
+        <item name="android:statusBarColor">#0B1220</item>
+        <item name="android:navigationBarColor">#0B1220</item>
+    </style>
+</resources>
+
+===== END FILE =====
+
+===== FILE: HscGuide/build.gradle.kts =====
+plugins {
+    id("com.android.application") version "8.5.2" apply false
+    id("org.jetbrains.kotlin.android") version "1.9.24" apply false
+}
+
+===== END FILE =====
+
+===== FILE: HscGuide/gradle.properties =====
+android.useAndroidX=true
+
+===== END FILE =====
+
+===== FILE: HscGuide/settings.gradle.kts =====
+pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+rootProject.name = "HscGuide"
+include(":app")
+
+===== END FILE =====
