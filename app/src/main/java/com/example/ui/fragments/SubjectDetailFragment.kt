@@ -96,7 +96,7 @@ class SubjectDetailFragment : Fragment() {
 
     private fun render(
         state: MainUiState,
-        thumbs: Map<String, com.example.data.PdfThumbnailResult>
+        thumbs: Map<String, com.hasib.guide.data.PdfThumbnailResult>
     ) {
         val subjectKey = state.selectedSubject ?: return
         val subjectData = state.subjects[subjectKey] ?: return
