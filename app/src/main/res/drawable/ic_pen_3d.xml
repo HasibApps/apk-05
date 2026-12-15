@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="28dp"
+    android:height="28dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Soft 3D Drop Shadow -->
+    <path
+        android:fillColor="#40000000"
+        android:pathData="M11,39 L19,37 L40,16 L34,10 L13,31 Z" />
+
+    <!-- Pen Body (3D Dual-Facet Golden-Amber Barrel) -->
+    <path android:pathData="M12,30 L31,11 L37,17 L18,36 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="36"
+                android:endY="18"
+                android:startX="13"
+                android:startY="29"
+                android:type="linear">
+                <item
+                    android:color="#FFFDE047"
+                    android:offset="0" />
+                <item
+                    android:color="#FFF59E0B"
+                    android:offset="0.55" />
+                <item
+                    android:color="#FFB45309"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Top Specular Highlight Facet for 3D Bevel -->
+    <path
+        android:fillColor="#99FFFFFF"
+        android:pathData="M13,29 L31,11 L33.5,13.5 L15.5,31.5 Z" />
+
+    <!-- Top Metallic Eraser Cap -->
+    <path android:pathData="M33,9 C34.8,7.2 37.6,7.2 39.4,9 L40,9.6 C41.8,11.4 41.8,14.2 40,16 L37.5,18.5 L30.5,11.5 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="41"
+                android:endY="17"
+                android:startX="31"
+                android:startY="8"
+                android:type="linear">
+                <item
+                    android:color="#FFFB7185"
+                    android:offset="0" />
+                <item
+                    android:color="#FFE11D48"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Silver Metallic Ferrule Band -->
+    <path
+        android:fillColor="#FFE2E8F0"
+        android:pathData="M29.5,12.5 L31.8,10.2 L38.8,17.2 L36.5,19.5 Z" />
+
+    <!-- Wooden Cone -->
+    <path
+        android:fillColor="#FFFEF3C7"
+        android:pathData="M12,30 L18,36 L9.5,39.5 Z" />
+
+    <!-- Dark Ink Nib Tip -->
+    <path
+        android:fillColor="#FF1E293B"
+        android:pathData="M9.5,39.5 L12.8,37.8 L11.2,36.2 Z" />
+
+</vector>

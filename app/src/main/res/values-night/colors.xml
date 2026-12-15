@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material 3 Dark Palette -->
+    <color name="md_theme_primary">#8B5CF6</color>
+    <color name="md_theme_onPrimary">#FFFFFF</color>
+    <color name="md_theme_primaryContainer">#3B1F6E</color>
+    <color name="md_theme_onPrimaryContainer">#EDE9FE</color>
+
+    <color name="md_theme_secondary">#10B981</color>
+    <color name="md_theme_onSecondary">#FFFFFF</color>
+    <color name="md_theme_secondaryContainer">#064E3B</color>
+    <color name="md_theme_onSecondaryContainer">#D1FAE5</color>
+
+    <color name="md_theme_tertiary">#60A5FA</color>
+    <color name="md_theme_onTertiary">#062147</color>
+
+    <color name="md_theme_background">#0B1220</color>
+    <color name="md_theme_onBackground">#F1F5F9</color>
+    <color name="md_theme_surface">#131C2E</color>
+    <color name="md_theme_onSurface">#F1F5F9</color>
+    <color name="md_theme_surfaceVariant">#1E293B</color>
+    <color name="md_theme_onSurfaceVariant">#94A3B8</color>
+    <color name="md_theme_outline">#334155</color>
+    <color name="md_theme_error">#F87171</color>
+    <color name="md_theme_onError">#450A0A</color>
+
+    <!-- App Semantic Dark Overrides -->
+    <color name="brand_navy">#E2E8F0</color>
+    <color name="brand_amber">#FBBF24</color>
+    <color name="brand_purple">#7C3AED</color>
+    <color name="brand_purple_track">#2E1F54</color>
+    <color name="brand_green">#10B981</color>
+    <color name="bookmark_btn_bg">#1E293B</color>
+    <color name="bookmark_icon_inactive">#94A3B8</color>
+    <color name="bookmark_icon_active">#A78BFA</color>
+
+    <color name="offline_card_bg">#131C2E</color>
+    <color name="offline_card_stroke">#059669</color>
+    <color name="offline_text">#34D399</color>
+    <color name="pdf_thumb_bg">#1E293B</color>
+    <color name="pdf_thumb_stroke">#334155</color>
+    <color name="pdf_thumb_tint">#A78BFA</color>
+
+    <color name="card_surface">#162136</color>
+    <color name="card_subtitle">#CBD5E1</color>
+    <color name="wave_light">#1E3A5F</color>
+    <color name="wave_start">#1D4ED8</color>
+    <color name="wave_end">#0F172A</color>
+
+    <color name="home_header_start">#25125E</color>
+    <color name="home_header_end">#5B21B6</color>
+    <color name="home_header_subtitle">#CBD5E1</color>
+
+    <color name="cat_pink_light">#F43F8E</color>
+    <color name="cat_pink_dark">#BE185D</color>
+    <color name="cat_indigo_light">#6366F1</color>
+    <color name="cat_indigo_dark">#312E81</color>
+
+    <color name="pen_btn_surface">#33FFFFFF</color>
+    <color name="pen_btn_surface_light">#1E293B</color>
+    <color name="admin_login_accent">#3B82F6</color>
+</resources>

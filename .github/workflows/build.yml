@@ -30,7 +30,7 @@ env:
 
 jobs:
   build:
-    name: Build APK (v6.0.0)
+    name: Build APK (v8.0.0)
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
