@@ -3,6 +3,9 @@ name: Build and release HSC Guide APK
 on:
   push:
     branches: [main, master, "arena/**"]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
   workflow_dispatch:
     inputs:
       publish_release:

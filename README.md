@@ -20,8 +20,8 @@
 | Package ID | `com.hasib.guide` (v7 আপডেটের package ID বজায় রাখা হয়েছে) |
 | Android | Android 7.0+ (minSdk 24) |
 | Signing | v7.0.0-এর একই repository release keystore ব্যবহার করা হয় |
-| SHA-1 সার্টিফিকেট | GitHub Actions run-এর Summary-তে `keytool -list -v` আউটপুট দেখুন |
-| SHA-256 APK | Release-এর `app-release.sha256` asset-এ প্রকাশিত হবে |
+| SHA-1 সার্টিফিকেট fingerprint | `F7:81:31:79:B7:B7:4E:33:B7:08:14:8F:EB:BF:C6:BB:C5:C8:61:36` (alias `hscguide`) |
+| SHA-256 APK | Release-এর [`app-release.sha256`](https://github.com/HasibApps/apk-05/releases/download/v8.0.0/app-release.sha256) asset-এ দেখুন |
 
 <a href="https://github.com/HasibApps/apk-05/releases/download/v8.0.0/HscGuide-v8.0.0-release.apk"><img src="https://img.shields.io/badge/⬇_ডাউনলোড-HSC_Guide_v8.0.0-16a34a?style=for-the-badge&logo=android" alt="ডাউনলোড"></a>
 
@@ -54,4 +54,4 @@ GitHub Actions `assembleRelease` চালিয়ে signed APK তৈরি �
 ./gradlew assembleRelease
 ```
 
-আউটপুট: `app/build/outputs/apk/release/app-release.apk`। প্রকাশিত APK ও fingerprint পেতে Actions workflow চালান; v8.0.0 Release GitHub-এ আপলোড হবে।
+আউটপুট: `app/build/outputs/apk/release/app-release.apk`। প্রকাশিত APK এবং certificate details: [v8.0.0 GitHub Release](https://github.com/HasibApps/apk-05/releases/tag/v8.0.0)। APK signature verification সফল হয়েছে; Actions run [#49610846540](https://github.com/HasibApps/apk-05/actions/runs/49610846540)-এ build ও upload সম্পন্ন হয়েছে।
