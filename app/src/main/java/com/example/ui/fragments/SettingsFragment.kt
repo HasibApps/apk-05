@@ -1,4 +1,4 @@
-package com.example.ui.fragments
+package com.hasib.guide.ui.fragments
 
 import android.app.Activity
 import android.content.Context
@@ -14,14 +14,14 @@ import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.example.BuildConfig
+import com.hasib.guide.BuildConfig
 import com.hasib.guide.R
-import com.example.data.BengaliFormatter
-import com.example.data.DriveBackupManager
-import com.example.data.ThemeMode
-import com.example.databinding.FragmentSettingsBinding
-import com.example.ui.DialogHelper
-import com.example.ui.MainViewModel
+import com.hasib.guide.data.BengaliFormatter
+import com.hasib.guide.data.DriveBackupManager
+import com.hasib.guide.data.ThemeMode
+import com.hasib.guide.databinding.FragmentSettingsBinding
+import com.hasib.guide.ui.DialogHelper
+import com.hasib.guide.ui.MainViewModel
 import com.google.android.gms.auth.GoogleAuthException
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions

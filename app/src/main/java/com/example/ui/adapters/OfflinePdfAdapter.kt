@@ -1,4 +1,4 @@
-package com.example.ui.adapters
+package com.hasib.guide.ui.adapters
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -7,9 +7,9 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.hasib.guide.R
-import com.example.data.BengaliFormatter
-import com.example.data.OfflinePdfEntry
-import com.example.databinding.ItemOfflinePdfCardBinding
+import com.hasib.guide.data.BengaliFormatter
+import com.hasib.guide.data.OfflinePdfEntry
+import com.hasib.guide.databinding.ItemOfflinePdfCardBinding
 
 data class OfflineCardUi(
     val entry: OfflinePdfEntry,

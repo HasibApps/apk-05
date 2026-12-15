@@ -1,4 +1,4 @@
-package com.example.ui.pdf
+package com.hasib.guide.ui.pdf
 
 import android.graphics.Bitmap
 import android.graphics.Color
@@ -24,8 +24,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.hasib.guide.R
-import com.example.data.BengaliFormatter
-import com.example.databinding.ActivityPdfBinding
+import com.hasib.guide.data.BengaliFormatter
+import com.hasib.guide.databinding.ActivityPdfBinding
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext

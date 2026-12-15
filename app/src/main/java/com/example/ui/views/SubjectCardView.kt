@@ -1,4 +1,4 @@
-package com.example.ui.views
+package com.hasib.guide.ui.views
 
 import android.content.Context
 import android.graphics.Canvas
@@ -20,7 +20,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.withTranslation
 import com.hasib.guide.R
-import com.example.data.BengaliFormatter
+import com.hasib.guide.data.BengaliFormatter
 
 /**
  * Clean minimal subject card matching the white rounded square-badge layout:

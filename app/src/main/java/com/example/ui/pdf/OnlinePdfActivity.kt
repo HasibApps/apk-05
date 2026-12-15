@@ -1,4 +1,4 @@
-package com.example.ui.pdf
+package com.hasib.guide.ui.pdf
 
 import android.annotation.SuppressLint
 import android.content.Intent
@@ -19,10 +19,10 @@ import androidx.core.view.updatePadding
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.example.HscGuideApp
+import com.hasib.guide.HscGuideApp
 import com.hasib.guide.R
-import com.example.data.BengaliFormatter
-import com.example.databinding.ActivityOnlinePdfBinding
+import com.hasib.guide.data.BengaliFormatter
+import com.hasib.guide.databinding.ActivityOnlinePdfBinding
 import kotlinx.coroutines.launch
 
 class OnlinePdfActivity : AppCompatActivity() {

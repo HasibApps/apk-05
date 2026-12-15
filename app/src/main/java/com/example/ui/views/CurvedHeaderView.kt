@@ -1,4 +1,4 @@
-package com.example.ui.views
+package com.hasib.guide.ui.views
 
 import android.content.Context
 import android.graphics.Canvas

@@ -1,4 +1,4 @@
-package com.example.ui.fragments
+package com.hasib.guide.ui.fragments
 
 import android.content.Intent
 import android.os.Bundle
@@ -14,15 +14,15 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.hasib.guide.R
-import com.example.data.BengaliFormatter
-import com.example.data.PdfThumbnailResult
-import com.example.databinding.FragmentOfflineBinding
-import com.example.ui.DialogHelper
-import com.example.ui.MainUiState
-import com.example.ui.MainViewModel
-import com.example.ui.adapters.OfflineCardUi
-import com.example.ui.adapters.OfflinePdfAdapter
-import com.example.ui.pdf.PdfActivity
+import com.hasib.guide.data.BengaliFormatter
+import com.hasib.guide.data.PdfThumbnailResult
+import com.hasib.guide.databinding.FragmentOfflineBinding
+import com.hasib.guide.ui.DialogHelper
+import com.hasib.guide.ui.MainUiState
+import com.hasib.guide.ui.MainViewModel
+import com.hasib.guide.ui.adapters.OfflineCardUi
+import com.hasib.guide.ui.adapters.OfflinePdfAdapter
+import com.hasib.guide.ui.pdf.PdfActivity
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import java.util.Locale

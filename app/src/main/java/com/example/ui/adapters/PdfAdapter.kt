@@ -1,4 +1,4 @@
-package com.example.ui.adapters
+package com.hasib.guide.ui.adapters
 
 import android.content.res.ColorStateList
 import android.view.LayoutInflater
@@ -12,11 +12,11 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.hasib.guide.R
-import com.example.data.BengaliFormatter
-import com.example.data.DownloadProgressInfo
-import com.example.data.PdfItem
-import com.example.data.PdfThumbnailResult
-import com.example.databinding.ItemPdfCardBinding
+import com.hasib.guide.data.BengaliFormatter
+import com.hasib.guide.data.DownloadProgressInfo
+import com.hasib.guide.data.PdfItem
+import com.hasib.guide.data.PdfThumbnailResult
+import com.hasib.guide.databinding.ItemPdfCardBinding
 
 data class PdfCardUi(
     val pdf: PdfItem,

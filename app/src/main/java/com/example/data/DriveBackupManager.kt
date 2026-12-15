@@ -1,4 +1,4 @@
-package com.example.data
+package com.hasib.guide.data
 
 import android.accounts.Account
 import android.content.Context

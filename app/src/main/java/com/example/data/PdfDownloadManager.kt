@@ -1,4 +1,4 @@
-package com.example.data
+package com.hasib.guide.data
 
 import android.content.Context
 import android.content.Intent
@@ -12,7 +12,7 @@ import android.net.NetworkCapabilities
 import android.net.Uri
 import android.os.ParcelFileDescriptor
 import androidx.core.content.ContextCompat
-import com.example.service.PdfDownloadService
+import com.hasib.guide.service.PdfDownloadService
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

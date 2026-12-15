@@ -1,4 +1,4 @@
-package com.example.ui.fragments
+package com.hasib.guide.ui.fragments
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -13,13 +13,13 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.GridLayoutManager
 import com.hasib.guide.R
-import com.example.data.BengaliFormatter
-import com.example.data.SubjectCardMeta
-import com.example.databinding.FragmentCategorySubjectsBinding
-import com.example.ui.DialogHelper
-import com.example.ui.MainViewModel
-import com.example.ui.adapters.SubjectGridAdapter
-import com.example.ui.adapters.SubjectGridItem
+import com.hasib.guide.data.BengaliFormatter
+import com.hasib.guide.data.SubjectCardMeta
+import com.hasib.guide.databinding.FragmentCategorySubjectsBinding
+import com.hasib.guide.ui.DialogHelper
+import com.hasib.guide.ui.MainViewModel
+import com.hasib.guide.ui.adapters.SubjectGridAdapter
+import com.hasib.guide.ui.adapters.SubjectGridItem
 import kotlinx.coroutines.launch
 
 class CategorySubjectsFragment : Fragment() {

@@ -8,7 +8,7 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
-        android:name="com.example.HscGuideApp"
+        android:name=".HscGuideApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -19,7 +19,7 @@
         android:theme="@style/Theme.Guide">
 
         <activity
-            android:name="com.example.MainActivity"
+            android:name=".MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -29,17 +29,17 @@
         </activity>
 
         <activity
-            android:name="com.example.ui.pdf.PdfActivity"
+            android:name=".ui.pdf.PdfActivity"
             android:exported="false"
             android:theme="@style/Theme.Guide.PdfViewer" />
 
         <activity
-            android:name="com.example.ui.pdf.OnlinePdfActivity"
+            android:name=".ui.pdf.OnlinePdfActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:exported="false" />
 
         <service
-            android:name="com.example.service.PdfDownloadService"
+            android:name=".service.PdfDownloadService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
     </application>

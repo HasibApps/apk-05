@@ -1,12 +1,12 @@
-package com.example.ui.adapters
+package com.hasib.guide.ui.adapters
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.example.data.SubjectCardMeta
-import com.example.databinding.ItemSubjectCardBinding
+import com.hasib.guide.data.SubjectCardMeta
+import com.hasib.guide.databinding.ItemSubjectCardBinding
 
 data class SubjectGridItem(
     val meta: SubjectCardMeta,

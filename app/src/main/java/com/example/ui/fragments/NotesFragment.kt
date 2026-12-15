@@ -1,4 +1,4 @@
-package com.example.ui.fragments
+package com.hasib.guide.ui.fragments
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -11,11 +11,11 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.hasib.guide.R
-import com.example.databinding.FragmentNotesBinding
-import com.example.ui.DialogHelper
-import com.example.ui.MainViewModel
-import com.example.ui.adapters.NoteSubjectUi
-import com.example.ui.adapters.NotesSubjectAdapter
+import com.hasib.guide.databinding.FragmentNotesBinding
+import com.hasib.guide.ui.DialogHelper
+import com.hasib.guide.ui.MainViewModel
+import com.hasib.guide.ui.adapters.NoteSubjectUi
+import com.hasib.guide.ui.adapters.NotesSubjectAdapter
 import kotlinx.coroutines.launch
 
 class NotesFragment : Fragment() {

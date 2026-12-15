@@ -1,4 +1,4 @@
-package com.example.data
+package com.hasib.guide.data
 
 import android.graphics.Bitmap
 import androidx.annotation.ColorRes

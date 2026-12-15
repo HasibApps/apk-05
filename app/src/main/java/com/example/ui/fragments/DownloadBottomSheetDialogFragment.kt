@@ -1,4 +1,4 @@
-package com.example.ui.fragments
+package com.hasib.guide.ui.fragments
 
 import android.content.res.ColorStateList
 import android.os.Bundle
@@ -13,9 +13,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.hasib.guide.R
-import com.example.data.BengaliFormatter
-import com.example.databinding.BottomSheetDownloadBinding
-import com.example.ui.MainViewModel
+import com.hasib.guide.data.BengaliFormatter
+import com.hasib.guide.databinding.BottomSheetDownloadBinding
+import com.hasib.guide.ui.MainViewModel
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch

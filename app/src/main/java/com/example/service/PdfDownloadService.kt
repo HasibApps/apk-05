@@ -1,4 +1,4 @@
-package com.example.service
+package com.hasib.guide.service
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -11,11 +11,11 @@ import android.os.Build
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
-import com.example.HscGuideApp
-import com.example.MainActivity
+import com.hasib.guide.HscGuideApp
+import com.hasib.guide.MainActivity
 import com.hasib.guide.R
-import com.example.data.BengaliFormatter
-import com.example.data.DownloadProgressInfo
+import com.hasib.guide.data.BengaliFormatter
+import com.hasib.guide.data.DownloadProgressInfo
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

@@ -1,4 +1,4 @@
-package com.example.data
+package com.hasib.guide.data
 
 import org.json.JSONArray
 import org.json.JSONObject

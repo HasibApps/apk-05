@@ -1,8 +1,8 @@
-package com.example
+package com.hasib.guide
 
 import android.app.Application
 import androidx.appcompat.app.AppCompatDelegate
-import com.example.data.GuideRepository
+import com.hasib.guide.data.GuideRepository
 
 class HscGuideApp : Application() {
 

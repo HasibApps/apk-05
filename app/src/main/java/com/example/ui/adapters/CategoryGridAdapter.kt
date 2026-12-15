@@ -1,12 +1,12 @@
-package com.example.ui.adapters
+package com.hasib.guide.ui.adapters
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.example.data.CategoryMeta
-import com.example.databinding.ItemCategoryCardBinding
+import com.hasib.guide.data.CategoryMeta
+import com.hasib.guide.databinding.ItemCategoryCardBinding
 
 class CategoryGridAdapter(
     private val onCategoryClick: (CategoryMeta) -> Unit,

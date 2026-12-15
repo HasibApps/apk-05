@@ -1,4 +1,4 @@
-package com.example.ui
+package com.hasib.guide.ui
 
 import android.content.Context
 import android.text.Editable
@@ -13,16 +13,16 @@ import androidx.lifecycle.LifecycleCoroutineScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.hasib.guide.R
-import com.example.data.CategoryMeta
-import com.example.data.RemotePdfMeta
-import com.example.data.SubjectCardMeta
-import com.example.databinding.DialogBulkInputBinding
-import com.example.databinding.DialogEditCardBinding
-import com.example.databinding.DialogEditPdfBinding
-import com.example.databinding.DialogManageCardsBinding
-import com.example.databinding.DialogSingleInputBinding
-import com.example.databinding.ItemManageCardRowBinding
-import com.example.ui.views.CategoryCardView
+import com.hasib.guide.data.CategoryMeta
+import com.hasib.guide.data.RemotePdfMeta
+import com.hasib.guide.data.SubjectCardMeta
+import com.hasib.guide.databinding.DialogBulkInputBinding
+import com.hasib.guide.databinding.DialogEditCardBinding
+import com.hasib.guide.databinding.DialogEditPdfBinding
+import com.hasib.guide.databinding.DialogManageCardsBinding
+import com.hasib.guide.databinding.DialogSingleInputBinding
+import com.hasib.guide.databinding.ItemManageCardRowBinding
+import com.hasib.guide.ui.views.CategoryCardView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -80,7 +80,7 @@ object DialogHelper {
         onWrongCredentials: () -> Unit,
         onSuccess: () -> Unit
     ) {
-        val binding = com.example.databinding.DialogAdminLoginBinding.inflate(
+        val binding = com.hasib.guide.databinding.DialogAdminLoginBinding.inflate(
             LayoutInflater.from(context)
         )
         if (!savedEmail.isNullOrBlank()) {

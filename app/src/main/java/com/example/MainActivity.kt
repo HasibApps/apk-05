@@ -1,4 +1,4 @@
-package com.example
+package com.hasib.guide
 
 import android.os.Bundle
 import android.view.View
@@ -14,16 +14,16 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.example.data.MainTab
-import com.example.databinding.ActivityMainBinding
-import com.example.ui.MainViewModel
-import com.example.ui.UiMessage
-import com.example.ui.fragments.CategorySubjectsFragment
-import com.example.ui.fragments.HomeFragment
-import com.example.ui.fragments.NotesFragment
-import com.example.ui.fragments.OfflineFragment
-import com.example.ui.fragments.SettingsFragment
-import com.example.ui.fragments.SubjectDetailFragment
+import com.hasib.guide.data.MainTab
+import com.hasib.guide.databinding.ActivityMainBinding
+import com.hasib.guide.ui.MainViewModel
+import com.hasib.guide.ui.UiMessage
+import com.hasib.guide.ui.fragments.CategorySubjectsFragment
+import com.hasib.guide.ui.fragments.HomeFragment
+import com.hasib.guide.ui.fragments.NotesFragment
+import com.hasib.guide.ui.fragments.OfflineFragment
+import com.hasib.guide.ui.fragments.SettingsFragment
+import com.hasib.guide.ui.fragments.SubjectDetailFragment
 import com.google.android.material.navigation.NavigationBarView
 import kotlinx.coroutines.launch
 
