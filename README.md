@@ -2,21 +2,21 @@
 
 <img src="docs/banner.png" alt="HSC গাইড v6.0.0 — একাদশ-দ্বাদশ শ্রেণির সম্পূর্ণ অফলাইন PDF গাইড" width="100%">
 
-# 📚 HSC গাইড · v6.0.0
+# 📚 HSC গাইড · v8.0.0
 
 **একাদশ-দ্বাদশ (HSC 26) শিক্ষার্থীদের জন্য সম্পূর্ণ গাইড — মূল বই, Test Paper ও অফলাইন PDF রিডার**
 
 [![Build & Release APK](https://github.com/HasibApps/apk-05/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/HasibApps/apk-05/actions/workflows/build.yml)
 [![Latest Release](https://img.shields.io/github/v/release/HasibApps/apk-05?label=release&color=00C875)](https://github.com/HasibApps/apk-05/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/HasibApps/apk-05/total?color=00B8D9)](https://github.com/HasibApps/apk-05/releases)
-[![APK Size](https://img.shields.io/badge/APK-2.65%20MB-00C875)](https://github.com/HasibApps/apk-05/releases/download/v6.0.0/HscGuide-v6.0.0-release.apk)
+[![APK Size](https://img.shields.io/badge/APK-6.50%20MB-00C875)](https://github.com/HasibApps/apk-05/releases/download/v8.0.0/HscGuide-v8.0.0-release.apk)
 [![Android](https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-3DDC84?logo=android&logoColor=white)](https://developer.android.com)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.0.21-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Signing](https://img.shields.io/badge/signing-same_as_v5.0.0-10B981)](#-সাইনিং--আপডেট--একই-কী)
 
-### [⬇️ APK v6.0.0 ডাউনলোড করুন](https://github.com/HasibApps/apk-05/releases/download/v6.0.0/HscGuide-v6.0.0-release.apk)
+### [⬇️ APK v8.0.0 ডাউনলোড করুন](https://github.com/HasibApps/apk-05/releases/download/v8.0.0/HscGuide-v8.0.0-release.apk)
 
-<sub>Release (সাইন করা) · 2.65 MB · Android 8.0+ · GitHub Actions-এ বিল্ড ও সাইন করা · v5.0.0 থেকে সরাসরি আপডেটযোগ্য</sub>
+<sub>Release (সাইন করা) · 6.50 MB · Android 8.0+ (API 24) · GitHub Actions-এ বিল্ড ও সাইন করা · v7.0.0 থেকে সরাসরি আপডেটযোগ্য (একই সাইনিং কী)</sub>
 
 <a href="https://github.com/HasibApps/apk-05/releases/download/v6.0.0/HscGuide-v6.0.0-release.apk"><img src="https://img.shields.io/badge/⬇_Download_APK-v6.0.0-10B981?style=for-the-badge&logo=android&logoColor=white" alt="Download APK v6.0.0" height="42"></a>
 &nbsp;
@@ -26,12 +26,12 @@
 
 ---
 
-## 📲 ডাউনলোড — v6.0.0 (সর্বশেষ)
+## 📲 ডাউনলোড — v8.0.0 (সর্বশেষ)
 
 | ধরন | ফাইল | সাইজ | বিবরণ |
 | :-- | :-- | :-- | :-- |
-| 🟢 **Release (সাইন করা)** | **[HscGuide-v6.0.0-release.apk](https://github.com/HasibApps/apk-05/releases/download/v6.0.0/HscGuide-v6.0.0-release.apk)** | **2.65 MB** | সাধারণ ব্যবহারের জন্য — **এটাই ইনস্টল করুন** |
-| 🟡 **Debug** | [HscGuide-v6.0.0-debug.apk](https://github.com/HasibApps/apk-05/releases/download/v6.0.0/HscGuide-v6.0.0-debug.apk) | 3.33 MB | টেস্টিং / ডেভেলপারদের জন্য |
+| 🟢 **Release (সাইন করা)** | **[HscGuide-v8.0.0-release.apk](https://github.com/HasibApps/apk-05/releases/download/v8.0.0/HscGuide-v8.0.0-release.apk)** | **6.50 MB** | সাধারণ ব্যবহারের জন্য — **এটাই ইনস্টল করুন** |
+| 🟡 **Debug** | [HscGuide-v8.0.0-debug.apk](https://github.com/HasibApps/apk-05/releases/download/v8.0.0/HscGuide-v8.0.0-debug.apk) | 7.92 MB | টেস্টিং / ডেভেলপারদের জন্য |
 | 🔁 **সবসময় সর্বশেষ** | [HscGuide-release.apk](https://github.com/HasibApps/apk-05/releases/latest/download/HscGuide-release.apk) | — | সর্বশেষ রিলিজের সাইন করা APK |
 | 📄 **সব ভার্সন** | [Releases পেজ](https://github.com/HasibApps/apk-05/releases) | — | পুরোনো ও নতুন সব ভার্সন |
 
@@ -56,8 +56,10 @@ APK-র লিংকটি বন্ধুকে পাঠাতে বা অ�
 <br>
 
 ```text
-https://github.com/HasibApps/apk-05/releases/download/v6.0.0/HscGuide-v6.0.0-release.apk
+https://github.com/HasibApps/apk-05/releases/download/v8.0.0/HscGuide-v8.0.0-release.apk
 ```
+
+<button onclick="navigator.clipboard.writeText('https://github.com/HasibApps/apk-05/releases/download/v8.0.0/HscGuide-v8.0.0-release.apk'); this.innerText='Copied!'; setTimeout(()=>this.innerText='📋 Copy Link',1500);">📋 Copy Link</button>
 
 </details>
 
@@ -284,6 +286,21 @@ cd apk-05
 > এনভায়রনমেন্ট ভ্যারিয়েবল দিয়ে পথ ও পাসওয়ার্ড বদলান। কী বদলালে পুরোনো ইনস্টল করা অ্যাপের
 > উপর আপডেট আর ইনস্টল হবে না — ব্যবহারকারীকে আগে আনইনস্টল করতে হবে।
 
+
+---
+
+## ✨ v8.0.0 — মূল ফিচার
+
+- 🔐 **একই সাইনিং কী** — `hscguide-release.p12` (PKCS12, alias `hscguide`) দিয়ে সাইন; v7.0.0 আনইনস্টল না করেই সরাসরি v8.0.0 আপডেট হবে; সব ডাটা (নোটস, অ্যাডমিন লিংক, `.json` ব্যাকআপ) অটুট।
+- 📚 **PDF Library v8** — নতুন অধ্যায়, গাইড বাটন, থাম্বনেইল, ডাউনলোড প্রোগ্রেস বার, পিঞ্চ-জুম (১×–৪×), পেজ নম্বর দিয়ে সরাসরি পৃষ্ঠায় যাওয়া।
+- 🛠️ **অ্যাডমিন প্যানেল** — পাসওয়ার্ড-হ্যাশ সুরক্ষা, PDF যোগ/এডিট/মুছুন, স্মার্ট লিংক ম্যাপিং (`01#_লিংক`), টাইটেল ম্যাপিং (বাল্ক) এবং নতুন অধ্যায় তৈরি।
+- 📝 **ব্যক্তিগত নোটস** — প্রতিটি বিষয়ে আলাদা নোটস; `.json` ব্যাকআপ / ইমপোর্ট / অটো-মাইগ্রেশন।
+- 📱 **অফলাইন লাইব্রেরি** — সব বিষয়ের ডাউনলোড করা PDF এক তালিকায়; কোন বিষয় › অধ্যায় › গাইড থেকে এসেছে তা লেখা; লাইভ ডাউনলোড শতাংশ দেখায়।
+- 🌐 **অনলাইন প্রিভিউ** — ডাউনলোড না করেই Google Drive PDF অ্যাপের ভেতরে দেখুন; এক ট্যাপে ডাউনলোড।
+- 🔍 **সার্চ + ফিল্টার** — যেকোনো PDF টাইটেল লিখে খোঁজা; **সব / বাকি / সম্পন্ন** ফিল্টার; তালিকা খালি করার বাটন।
+- 🔢 **বাংলা সংখ্যা** — শতাংশ, পৃষ্ঠা, তালিকা গণনা — সব জায়গায় ০-৯।
+- 🧹 **হালকা অ্যাপ** — শুধু **INTERNET** পারমিশন; অপ্রয়োজনীয় লাইব্রেরি বাদ; `minSdk 24` (Android 8.0+), `compileSdk 36`।
+- ⬆️ **আধুনিক বিল্ড** — AGP 8.7.3 + Gradle 9.3.1 + Kotlin 2.0.21; GitHub Actions-এ `apksigner` দিয়ে যাচাই করা (`v2 + v3` schema) ও রিলিজ।
 ## 🔐 সাইনিং ও আপডেট — একই কী
 
 HSC গাইডের **প্রথম রিলিজ (v1.0.0) থেকে আজ পর্যন্ত প্রতিটি APK একই সার্টিফিকেট দিয়ে সাইন করা**:
@@ -292,6 +309,7 @@ HSC গাইডের **প্রথম রিলিজ (v1.0.0) থেকে �
 | :-- | :-- |
 | **সার্টিফিকেট** | `CN=HSC Guide, O=HasibApps, C=BD` |
 | **SHA-256 fingerprint** | `4ca662acc8a1af9808848f8e685180cbe7ec37cf0e760c113f25ab6fd13a65a2` |
+| **SHA-1 fingerprint (v8.0.0)** | `F7:81:31:79:B7:B7:4E:33:B7:08:14:8F:EB:BF:C6:BB:C5:C8:61:36` |
 | **কীস্টোর** | `signing/hscguide-release.p12` — PKCS#12 · alias `hscguide` · মেয়াদ 2056 পর্যন্ত |
 | **স্কিম** | v2 + v3 — Android 8.0+ এ নিরাপদে ইনস্টল হয় (CI-তে যাচাই করা) |
 | **যাচাই** | GitHub Actions-এ প্রতিবার `apksigner verify` + আগের রিলিজের সার্টিফিকেট তুলনা |
