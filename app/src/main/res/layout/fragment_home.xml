@@ -11,7 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="108dp">
 
-        <com.example.ui.views.CurvedHeaderView
+        <com.hasib.guide.ui.views.CurvedHeaderView
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 

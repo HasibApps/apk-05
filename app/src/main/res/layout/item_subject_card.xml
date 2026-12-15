@@ -4,7 +4,7 @@
     android:layout_height="wrap_content"
     android:padding="@dimen/subject_card_margin">
 
-    <com.example.ui.views.SubjectCardView
+    <com.hasib.guide.ui.views.SubjectCardView
         android:id="@+id/subjectCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
