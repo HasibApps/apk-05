@@ -15,7 +15,6 @@
 .cxx
 local.properties
 .env
-debug.keystore
 
 # Local signing override + CI output
 signing.properties
