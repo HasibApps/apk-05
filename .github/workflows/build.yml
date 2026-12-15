@@ -48,6 +48,8 @@ jobs:
             grep -E -n '^(e: |.*error:|FAILURE:|\* What went wrong:|Caused by:|Execution failed|.* FAILED)' gradle-build.log | head -80 || tail -120 gradle-build.log
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+          DETAILS=$(grep -E -n '^(e: |.*error:|FAILURE:|\\* What went wrong:|Caused by:|Execution failed|.* FAILED)' gradle-build.log | head -12 | tr '\\n' ';' | cut -c1-5000)
+          echo "::error title=Gradle build root cause::${DETAILS:-$(tail -c 4500 gradle-build.log | tr '\\n' ';')}"
       - name: Upload Gradle diagnostics
         if: failure()
         uses: actions/upload-artifact@v4
